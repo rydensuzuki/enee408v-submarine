@@ -1,0 +1,27 @@
+{
+  "folders": [
+    {
+      "name": "ESP32 firmware",
+      "path": "firmware"
+    },
+    {
+      "name": "Test instructions",
+      "path": "docs"
+    },
+    {
+      "name": "Laptop tools",
+      "path": "tools"
+    }
+  ],
+  "settings": {
+    "files.associations": {
+      "*.h": "cpp"
+    },
+    "platformio-ide.autoOpenPlatformIOHome": false
+  },
+  "extensions": {
+    "recommendations": [
+      "platformio.platformio-ide"
+    ]
+  }
+}

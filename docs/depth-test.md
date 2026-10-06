@@ -1,0 +1,30 @@
+# Bar02 measurement procedure
+
+1. Disconnect all motor-driver signals and motor power. Assemble a sealed sensor fixture
+   with its rear dry. Wire Bar02 and ESP32 per wiring.md; upload depth_test.
+2. Confirm initialization succeeds. If it fails, check supply, SDA/SCL, connector orientation
+   and pull-ups; reconnect and send INIT. No depth is valid before ZERO completes.
+3. With the sensing face in air near the tank, send ZERO and keep it still for 25 samples
+   (~5 s). Do not zero while submerged unless intentionally defining a different reference.
+4. Measure to the sensing face, not enclosure bottom. Hold at 0.10, 0.20, 0.30 m (or other
+   ruler-measured depths supported by the fixture), each for at least 10 s.
+5. Return to air and hold 10 s. Repeat the sequence three times without re-zeroing between
+   holds; this lets you measure repeatability and drift rather than hiding them.
+6. Record known depth and time intervals in a trial note alongside CSV and serial logs.
+   Calculate mean error, spread, and return-to-zero offset for each hold. Do not invent a
+   pass tolerance: agree on the depth-control accuracy target with the team.
+7. Unplug the sensor during a dry test: expect DISCONNECTED and invalid depth. Reconnect,
+   send INIT, and zero again. No fabricated previous reading should be presented as valid.
+
+Depth positive downward, pressure mbar, temperature °C, depth meters. Formula:
+(pressure_mbar - surface_mbar) * 100 / (997 * 9.80665).
+Density 997 kg/m³ is a freshwater bench assumption; adjust for the actual fluid/temperature.
+Small negative depths in air can reflect noise or atmospheric drift; they are not clamped.
+
+valid=1 means zeroed and within broad bench plausibility bounds, with sensor I2C ACKs
+before and after the read. Upstream read() lacks transaction-error reporting, so this is
+not a full integrity check. Zero aborts on an invalid sample. If initialization fails,
+no measurement rows are emitted until INIT succeeds. The raw serial log records the error.
+
+Later interference testing requires remapping shared pins and checked sensor acquisition;
+do not use this standalone sensor program alongside connected motor drivers unchanged.
