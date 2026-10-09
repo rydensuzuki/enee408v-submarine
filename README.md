@@ -26,6 +26,10 @@ Replace `motor_test` with `depth_test` for the sensor program. If auto detection
 another board, append `--upload-port /dev/cu.YOUR_PORT` to the upload command.
 Close any other serial monitor before upload or before running the laptop logger.
 
+## Motor control GUI
+
+Double-click `Motor Controls.command` in Finder to open the USB motor controls in your browser. Close Serial Monitor first. See `docs/motor-gui.md` for setup and operation. The GUI provides continuous independent motor controls and five axis mixer presets. Upload the updated motor_test firmware once to enable its heartbeat watchdog; it reads the installed PWM limit and does not connect or upload automatically.
+
 ## Motor test: first run
 
 With a secured motor and suitable underwater test fixture, start with driver 1 channel A
@@ -48,12 +52,10 @@ MOTOR HL -0.15 1000
 STOP
 ```
 
-Available names: HL, HR, VL, VR, LAT. Default output ceiling: 0.30. Duration: 1–3000 ms.
+Available names: HL, HR, VL, VR, LAT. Current source output ceiling: 0.50 (older uploads may still report 0.30 or 0.40). Duration: 1–3000 ms.
 `STOP`/`DISARM` immediately stop all motors. Boot is disarmed. Any malformed command
 stops and disarms. HELP and STATUS do not extend pulse duration. A new valid motion
-command replaces all previous requested outputs. A bounded pulse is intentional: no
-heartbeat or laptop controller is needed for these bench tests. It continues only until
-its deadline if USB is disconnected. This is not a vehicle communication watchdog.
+command replaces all previous requested outputs. Timed MOTOR/AXIS/MIX commands stop at their deadline without a heartbeat. Continuous GUI SET commands require PING renewals and stop/disarm after 1000 ms without renewal. See docs/motor-gui.md for controls and watchdog behavior.
 
 Paired testing, after confirming each motor's physical direction:
 
@@ -141,8 +143,7 @@ battery disconnect remains the way to stop power if firmware hangs.
 
 ## Team source control
 
-This folder is ready to become one private team GitHub repository. It has not been
-published or connected to GitHub. Keep firmware and future Pi software in the same repo;
+Private team repository: https://github.com/rydensuzuki/enee408v-submarine. Keep firmware and future Pi software in the same repo;
 add `pi/vision`, `pi/missions`, and `pi/communication` when those programs are implemented.
 Use branches for motor tests, depth tests, and integration; review changes before merging.
 Record commit/revision, pin map, battery voltage, and hardware version with each test.

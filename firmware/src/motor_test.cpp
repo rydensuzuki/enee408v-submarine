@@ -4,14 +4,17 @@
 #include "board_config.h"
 MotorDriver motors[5];
 bench::LineReader lines;
-bool armed=false, ready=false, active=false;
+bool armed=false, ready=false, active=false, live=false;
+constexpr uint32_t LIVE_LEASE_MS=1000;
+uint32_t lastHeartbeat=0;
 uint32_t pulseStart=0,pulseDuration=0,lastUpdate=0;
 const char* names[]={"HL","HR","VL","VR","LAT"};
 void stopAll() {
     for (auto& m:motors) m.stop(millis());
-    active=false; armed=false;
+    active=false; armed=false; live=false;
 }
 void status() {
+    Serial.println("# CAP LIVE1 lease_ms=1000");
     Serial.printf("# armed=%d active=%d limit=%.2f\n",armed,active,BENCH_MAX_EFFORT);
     for (unsigned i=0;i<5;++i) Serial.printf("# %s actual=%.3f\n",names[i],motors[i].actual());
 }
@@ -21,6 +24,7 @@ void help() {
     Serial.println("# AXIS SURGE|SWAY|HEAVE|YAW|ROLL effort duration_ms");
     Serial.println("# MIX surge sway heave yaw roll duration_ms");
     Serial.println("# New pulse replaces ALL previous outputs. Completion disarms.");
+    Serial.println("# SET HL HR VL VR LAT: signed efforts; ARM first; PING renews 1000 ms lease");
 }
 void command(char* line) {
     if (!line) { stopAll(); Serial.println("# ERROR line too long; disarmed"); return; }
@@ -37,6 +41,25 @@ void command(char* line) {
     if (count==1 && !strcmp(tokens[0],"STATUS")) { status(); return; }
     if (count==1 && !strcmp(tokens[0],"ARM")) {
         stopAll(); armed=ready; Serial.println(armed?"# ARMED":"# ERROR driver init"); return;
+    }
+    if (count==1 && !strcmp(tokens[0],"PING")) {
+        if (armed && active && live && !bench::elapsed(millis(),lastHeartbeat,LIVE_LEASE_MS)) {
+            lastHeartbeat=millis(); Serial.println("# ALIVE");
+        } else { stopAll(); Serial.println("# ERROR live lease inactive; disarmed"); }
+        return;
+    }
+    if (count==6 && !strcmp(tokens[0],"SET")) {
+        float values[5]; bool okay=true;
+        for (unsigned i=0;i<5;++i)
+            okay=bench::number(tokens[i+1],values[i]) && fabsf(values[i])<=BENCH_MAX_EFFORT && okay;
+        if (!okay) { stopAll(); Serial.println("# ERROR command rejected; disarmed"); return; }
+        if (!armed) { Serial.println("# ERROR send ARM first"); return; }
+        if (live && bench::elapsed(millis(),lastHeartbeat,LIVE_LEASE_MS)) {
+            stopAll(); Serial.println("# ERROR live lease expired; disarmed"); return;
+        }
+        for (unsigned i=0;i<5;++i) motors[i].set(values[i]);
+        live=true; active=true; lastHeartbeat=millis();
+        Serial.println("# LIVE SET"); return;
     }
     float output[5]={0}; uint32_t ms=0; bool valid=false;
     if (count==4 && !strcmp(tokens[0],"MOTOR")) {
@@ -60,7 +83,7 @@ void command(char* line) {
     if (!valid) { stopAll(); Serial.println("# ERROR command rejected; disarmed"); return; }
     if (!armed) { Serial.println("# ERROR send ARM first"); return; }
     for (unsigned i=0;i<5;++i) motors[i].set(output[i]);
-    pulseStart=millis(); pulseDuration=ms; active=true;
+    pulseStart=millis(); pulseDuration=ms; active=true; live=false;
     Serial.printf("# PULSE %lu ms\n",static_cast<unsigned long>(ms));
 }
 void setup() {
@@ -71,13 +94,20 @@ void setup() {
 }
 void loop() {
     uint32_t now=millis();
-    if (active && bench::elapsed(now,pulseStart,pulseDuration)) {
+    if (active && live && bench::elapsed(now,lastHeartbeat,LIVE_LEASE_MS)) {
+        stopAll(); Serial.println("# LIVE TIMEOUT; disarmed");
+    }
+    if (active && !live && bench::elapsed(now,pulseStart,pulseDuration)) {
         stopAll(); Serial.println("# PULSE COMPLETE; disarmed");
     }
     // Bound serial work so flooding cannot starve pulse expiry checks.
     for (unsigned n=0;n<32 && Serial.available();++n) lines.accept(char(Serial.read()),command);
     now=millis();
-    if (active && bench::elapsed(now,pulseStart,pulseDuration)) stopAll();
+    if (active && ((live && bench::elapsed(now,lastHeartbeat,LIVE_LEASE_MS)) ||
+                   (!live && bench::elapsed(now,pulseStart,pulseDuration)))) {
+        bool expiredLive=live; stopAll();
+        if (expiredLive) Serial.println("# LIVE TIMEOUT; disarmed");
+    }
     if (bench::elapsed(now,lastUpdate,10)) {
         float dt=fminf(uint32_t(now-lastUpdate)/1000.0f,0.05f); lastUpdate=now;
         for (auto& m:motors) m.update(now,dt);

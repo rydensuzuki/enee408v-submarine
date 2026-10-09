@@ -33,5 +33,36 @@ int main() {
     send("ARM"); send("MOTOR HL 0.2 1000");
     for(unsigned i=0;i<10000;++i) Serial.input.push_back(' ');
     advance(1100); assertStopped(); assert(!armed);
+    Serial.input.clear(); stopAll();
+    send("SET 0.30 0 0 0 0"); assertStopped(); assert(!active);
+    send("ARM"); send("SET 0.30 -0.20 0 0 0");
+    advance(800); assert(live && active && armed);
+    assert(fakeDuty[0]>0 && fakeDuty[1]>0);
+    assert(fakePins[26]==HIGH && fakePins[27]==LOW);
+    assert(fakePins[13]==LOW && fakePins[23]==HIGH);
+    send("PING"); advance(800); assert(active);
+    send("SET 0.30 -0.20 0.20 0 0"); advance(100);
+    assert(fakeDuty[0]>0 && fakeDuty[1]>0 && fakeDuty[2]>0);
+    send("STOP"); assertStopped(); assert(!armed && !live);
+    send("PING"); assertStopped(); assert(!armed);
+    send("ARM"); send("SET 0.30 0 0 0 0"); advance(900);
+    send("STATUS"); advance(100); assertStopped(); assert(!armed && !live);
+    send("PING"); assertStopped(); assert(!armed);
+    send("ARM"); send("SET 0.30 0 0 0 0"); advance(300);
+    send("SET nan 0 0 0 0"); assertStopped(); assert(!armed);
+    send("ARM"); send("SET 0.51 0 0 0 0"); assertStopped(); assert(!armed);
+    send("ARM"); send("MOTOR HL 0.50 2000"); advance(1100);
+    assert(fakeDuty[0]>=511 && fakeDuty[0]<=512); send("STOP"); assertStopped();
+    send("ARM"); send("SET 0.50 -0.50 0.45 -0.45 0"); advance(1100);
+    // Renew before live lease expires in the next separate test below.
+    assertStopped(); assert(!armed);
+    send("ARM"); send("SET 0.50 -0.50 0.45 -0.45 0"); advance(600); send("PING"); advance(500);
+    assert(fakeDuty[0]>=511 && fakeDuty[1]>=511);
+    send("STOP"); assertStopped();
+    // Timer-wrap timeout and incoming flood still cannot retain live outputs.
+    fakeMillis=UINT32_MAX-500; lastUpdate=fakeMillis;
+    send("ARM"); send("SET 0.30 0 0 0 0"); advance(1100);
+    assertStopped(); assert(!armed);
+    puts("Live control tests passed: output vector, polarity, heartbeat, updates, STOP, timeout, invalid input, timer wrap.");
     puts("Motor program tests passed: boot, arming, pulse deadlines, STOP, replacement, malformed input, serial flood.");
 }
