@@ -29,5 +29,12 @@ int main() {
  heave::DepthPI pi; pi.kp=1; pi.ki=1;
  for(int i=0;i<100;++i) assert(pi.update(1,0.1f,0.2f)<=0.2f);
  assert(pi.integral==0); assert(pi.update(-1,0.1f,0.2f)<0);
+ sensorPressure=1013.25f; send("INIT"); calibrate();
+ send("ARM"); send("PULSE 0.40 1000");
+ for(int i=0;i<80;++i) tick(10);
+ assert(mode==PULSE && vertical[0].actual()>0.30f && vertical[0].actual()<=0.40f);
+ send("STOP");
+ send("ARM"); send("PULSE -0.40 1000"); tick(); assert(mode==PULSE);
+ send("STOP"); send("ARM"); send("PULSE 0.41 1000"); assert(mode==IDLE && !armed);
  puts("Heave program tests passed");
 }

@@ -25,7 +25,7 @@ class DepthController(Controller):
         super().connect(port)
 
     def _sync(self):
-        self.phase = 'syncing'; self.limit = .20
+        self.phase = 'syncing'; self.limit = .40
         self.capable = False
         self.deadline = time.monotonic() + 8
         self._write('STOP'); self._write('STATUS')
@@ -67,13 +67,13 @@ class DepthController(Controller):
                 raise ValueError('Fresh, zeroed depth readings are required.')
             duration = self.number(data, 'duration', 100, 3000 if action=='pulse' else 30000, True)
             if action == 'pulse':
-                effort = self.number(data, 'effort', -.2, .2)
+                effort = self.number(data, 'effort', -min(.4, self.limit), min(.4, self.limit))
                 command = f'PULSE {effort:.4f} {duration}'
             elif action == 'trigger':
                 direction = data.get('direction')
                 if direction not in ('ABOVE', 'BELOW'): raise ValueError('Invalid crossing direction.')
                 threshold = self.number(data, 'depth', 0, .6)
-                effort = self.number(data, 'effort', -.2, .2)
+                effort = self.number(data, 'effort', -min(.4, self.limit), min(.4, self.limit))
                 pulse = self.number(data, 'pulse_duration', 100, 3000, True)
                 command = f'TRIGGER {direction} {threshold:.4f} {effort:.4f} {pulse} {duration}'
             elif action == 'hold':

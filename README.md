@@ -16,7 +16,7 @@ Old firmware must not be used with the new wiring.
 For the new tests, upload **heave_test**, close Serial Monitor, then double-click
 **Depth Tests.command** and connect the ESP32. On the Pi, restart the updated GUI
 and open **/depth** through your existing tunnel. See [depth-gui.md](docs/depth-gui.md).
-Motor mode retains its 50% ceiling; depth/heave trials use a separate 20% ceiling.
+Motor mode retains its 50% ceiling; depth/heave trials use a separate 40% ceiling.
 These are experimental tests; physical validation and controller tuning remain.
 
 ## Quick start in VS Code

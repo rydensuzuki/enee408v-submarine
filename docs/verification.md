@@ -35,3 +35,12 @@ accuracy using the included procedures.
   firmware uploaded, or Pi deployment performed during this verification.
 - Motor-mode effort ceiling preserves main's 50%; heave_test remains limited to 20%.
 - Wiring migration is required before upload: LAT IN1/IN2 move from GPIO22/21 to GPIO5/15.
+
+## Depth/heave cap update
+
+Raised the heave firmware and GUI pulse/trigger ceiling from 20% to 40% at Ryden's
+request. P/PI output saturation uses the same 40% firmware limit. Motor mode stays at
+50%. Example commands and default form values still start below the ceiling; the cap
+is not an automatic startup boost or a minimum output. GUI validation also respects
+an older connected firmware's lower reported limit. Tests cover ±40% acceptance,
+41% rejection, and lower installed-firmware limits.

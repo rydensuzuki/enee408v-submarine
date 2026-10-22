@@ -59,7 +59,7 @@ PULSE 0.10 1000
 ```
 
 It stops and disarms after 1 second INCLUDING ramp-up. Repeat with negative effort and
-then 0.15 or 0.20 only as needed. Each trial needs a new ARM. Record motor starting
+then increase in small steps up to 0.40 as needed. Each trial needs a new ARM. Record motor starting
 threshold, voltage/current, pressure spikes, noise, resets and actual thrust direction.
 With the sensor fixed, a depth change correlated with motor operation suggests vibration,
 flow pressure at the port, electrical interference or supply problems, not vehicle motion.
@@ -71,7 +71,7 @@ Trim near neutral buoyancy, with a slack recovery tether and clear travel envelo
 Start at ~0.20–0.30 m. Repeat short positive and negative PULSE tests. Log effort and
 actual depth response, rise/fall speed and motion after power stops. The output is a
 normalized PWM request, NOT calibrated thrust. At 0.5 effort/second ramp rate, reaching
-0.20 takes ~0.4 s. A pulse below motor startup effort may produce no motion.
+0.40 takes ~0.8 s. A pulse below motor startup effort may produce no motion.
 
 ## 4. Optional one-shot depth trigger
 
@@ -116,7 +116,7 @@ not a tuned autonomous depth controller.
 ## Limits and failure tests
 
 - Boot is disarmed. STOP / DISARM immediately requests zero output. Malformed commands stop.
-- Maximum effort is ±0.20; pulse <=3 s; HOLD/trigger window <=30 s. No heartbeat is required:
+- Maximum effort is ±0.40; pulse <=3 s; HOLD/trigger window <=30 s. No heartbeat is required:
   USB loss lets the existing run finish only until its deadline; it does NOT stop immediately.
 - Fixture depth envelope is -0.05 to 0.60 m; targets 0.05 to 0.55 m. Change MAX_DEPTH in
   heave_test.cpp for measured tank clearance BEFORE testing. This is a motor-stop envelope,
@@ -163,7 +163,7 @@ Checked the Notion design/setup pages at the user's request:
   resolved by pin map v2 (LAT IN1/IN2 now GPIO5/15).
   It records propeller-on L298N tests in air where all motors hummed without starting
   at 20%, and VL/VR started at 40%. Those are historical L298N observations, not
-  DRI0041 underwater thresholds. The conservative 20% cap here may produce no motion.
+  DRI0041 underwater thresholds. The initial cap was 20%; it was raised to 40% at Ryden's request.
   Do not interpret that as a sensor or PI failure. Establish the vertical motors'
   actual DRI0041 starting efforts with restrained pulse tests before tuning PI;
   revise the cap only after characterizing that setup. No automatic minimum-effort

@@ -20,7 +20,7 @@ can run on the ESP32 at a time: motor controls use motor_test; depth/heave uses 
 Use the updated source for both so they agree on pin map v2. The original motor GUI's
 LIVE1/SET/PING firmware support was restored from the saved October 15 setup bundle;
 its one-second motor-mode heartbeat lease is separate from heave_test's timed runs.
-The motor-mode cap remains 50%; the depth/heave cap remains 20%.
+The motor-mode cap remains 50%; the depth/heave cap is 40%.
 
 ## Start on the Raspberry Pi
 
@@ -78,10 +78,10 @@ connected throughout the hold. This is a descriptive measurement, not an automat
 
 ## Limits
 
-Effort ±20%, pulse <=3 seconds, hold/crossing window <=30 seconds. Default fixture depth
+Effort ±40%, pulse <=3 seconds, hold/crossing window <=30 seconds. Default fixture depth
 bounds -5 to 60 cm, hold targets 5 to 55 cm. See heave-test.md for motor startup effort,
 physical setup and tuning details. The old L298N results do not establish DRI0041 wet
-starting effort; the 20% ceiling may yield no movement and is not a calibrated thrust limit.
+starting effort; the 40% ceiling is a command limit, not a calibrated thrust or current limit.
 
 Browser heartbeat loss requests STOP after 2 seconds while the local server and serial link
 work. USB/server loss cannot guarantee STOP delivery: heave_test then relies on sensor/depth

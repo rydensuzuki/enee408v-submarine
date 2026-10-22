@@ -19,7 +19,7 @@ uint32_t lastSample=0,lastGood=0,lastMotor=0,started=0,durationMs=0,pulseMs=0,pu
 enum Mode { IDLE,PULSE,TRIGGER,HOLD };
 Mode mode=IDLE;
 bool fired=false,above=false,previousSide=false;
-constexpr float LIMIT=0.20f,MAX_DEPTH=0.60f; // Fixture envelope; adjust to your tank before testing.
+constexpr float LIMIT=0.40f,MAX_DEPTH=0.60f; // Fixture envelope; adjust to your tank before testing.
 void stop(const char* reason) {
     for(auto& m:vertical) m.stop(millis());
     armed=false; mode=IDLE; controller.reset();
