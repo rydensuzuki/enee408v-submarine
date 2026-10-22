@@ -5,10 +5,6 @@
 #include <MotorDriver.h>
 #include <DepthControl.h>
 #include "board_config.h"
-#ifdef ENABLE_RANGES
-#include <RangeIO.h>
-RangeTelemetry ranges;
-#endif
 // Unified wiring: only VL/VR actuate; other connected motor channels are held off.
 MS5837 sensor;
 MotorDriver vertical[2];
@@ -81,11 +77,7 @@ void setup() {
     stop("boot");
     Wire.begin(DEPTH_SDA,DEPTH_SCL); Wire.setClock(100000); Wire.setTimeOut(10);
     initSensor(); lastMotor=lastSample=millis();
-#ifdef ENABLE_RANGES
-    ranges.begin();
-    Serial.println("# RANGE_CAP SEN0598 sequential UART1 115200; FRONT SIDE REAR");
-#endif
-    Serial.println("# HEAVE: unified pin map v3; only VL/VR actuate; positive effort must thrust DOWN");
+    Serial.println("# HEAVE: unified pin map v4; only VL/VR actuate; positive effort must thrust DOWN");
     Serial.println("# INIT | ZERO | STATUS | ARM | STOP | PULSE effort ms | TRIGGER ABOVE|BELOW depth_m effort pulse_ms window_ms | HOLD depth_m kp ki ms");
     Serial.println("timestamp_ms,pressure_mbar,temperature_c,depth_m,valid,mode,target_m,vl,vr");
 }
@@ -126,9 +118,6 @@ void loop() {
         }
         Serial.printf("%lu,%.3f,%.3f,%.5f,%d,%d,%.3f,%.3f,%.3f\n",(unsigned long)now,pressure,temp,depth,valid,mode,target,vertical[0].actual(),vertical[1].actual());
     }
-#ifdef ENABLE_RANGES
-    ranges.update();
-#endif
     now=millis();
     if(mode!=IDLE && (bench::elapsed(now,started,durationMs) || bench::elapsed(now,lastGood,350))) stop("deadline or stale sensor");
     if(bench::elapsed(now,lastMotor,10)) {

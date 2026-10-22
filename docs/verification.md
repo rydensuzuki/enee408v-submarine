@@ -65,3 +65,26 @@ compatibility remain hardware prerequisites, not results of these software tests
 - No physical sensor UART voltage, reset rise time, boot/upload, wet sonar, interference,
   pressure accuracy or actual motor movement/stop latency was measured here. No hardware
   upload/deployment was performed. No IMU driver or obstacle-avoidance policy was added.
+
+## Pin map v4 — distance sensing moved to Raspberry Pi 4
+
+Supersedes the earlier v3 ESP32 range-interface build and pin-budget notes.
+
+- All three distance sensors now use Pi 4 UART3/4/5; Device Tree nodes and TX/RX pins
+  checked against Raspberry Pi's BCM2711 DTS/overlay documentation. Device discovery
+  uses sysfs/of_node identity rather than assumed ttyAMA numbering.
+- ESP32 GPIO0/2/12/35/36/39 are explicitly checked unassigned at compile time.
+  GPIO5/15 remain LAT motor direction pins. Optional IMU INT remains GPIO34.
+- ESP32 range_test/heave_ranges modes, adapters and their mode-specific tests are removed.
+  Current motor_test, depth_test and heave_test all build with the pinned PlatformIO target.
+- Portable ESP32 tests pass, including motor live lease and timed heave fault/stop checks.
+- Eight Pi reader tests pass using fake serial/devices: checksum/partial frame recovery,
+  independent UART settings, CSV, no echo/out-of-range/timeout/checksum errors, stale data,
+  open/IO failure isolation, round-robin thread shutdown, model guard and device discovery.
+- Twenty-one existing GUI/controller tests pass. JavaScript syntax and local HTTP routes,
+  disabled reader/CSV state, non-Pi startup rejection and disconnected GUI rendering pass.
+- GUI range collection is independent of the ESP32 controller; its API snapshot and CSV
+  now come from the separate Pi service. It issues no motor commands. Actual concurrent
+  sensor/GUI performance on the Pi, electrical voltage compatibility, overlays/permissions,
+  wet acoustic behavior and motor stopping latency still require hardware validation.
+- No Pi boot configuration, wiring, deployment or ESP32 upload was performed here.

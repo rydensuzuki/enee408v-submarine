@@ -58,19 +58,6 @@ class Tests(unittest.TestCase):
         self.c.capable=False; self.c.phase='syncing'
         self.c._line('# armed=0 active=0 limit=0.30')
         self.assertFalse(self.c.capable); self.assertEqual(self.c.phase,'syncing')
-    def test_ranges_do_not_replace_pressure_depth_or_fault_motion(self):
-        self.fresh(); depth=self.c.telemetry['depth_m']
-        self.c._line('# RANGE,1234,FRONT,1953,1,OK')
-        self.assertTrue(self.c.snapshot()['ranges']['FRONT']['valid'])
-        self.assertEqual(self.c.telemetry['depth_m'],depth)
-        self.c.ranges['FRONT']['received_at']-=2
-        self.assertFalse(self.c.snapshot()['ranges']['FRONT']['valid'])
-        self.c._line('# RANGE,1400,SIDE,0,0,TIMEOUT')
-        self.assertFalse(self.c.snapshot()['ranges']['SIDE']['valid'])
-        self.assertEqual(self.c.phase,'ready')
-        self.c._line('# RANGE,1500,REAR,9999,1,OK')
-        self.assertNotIn('REAR',self.c.ranges)
-
     def test_requested_forty_percent_cap(self):
         for effort in (.4, -.4):
             self.c.phase='ready'; self.fresh()

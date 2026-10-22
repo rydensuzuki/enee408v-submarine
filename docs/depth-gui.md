@@ -1,13 +1,11 @@
 # Depth & Heave GUI
 
-> **Full-system update:** Use [full-pinout.md](full-pinout.md) for pin map v3,
-> including all three SEN0598 sensors. It keeps the v2 motor and I2C assignments,
-> adds separate UART wires, and requires GPIO0/2/12 reset resistors and signal-level
-> verification. The v2 motor-only pin budget did not include the range sensors.
-> Range-only testing: `range_test`; combined depth GUI: `heave_ranges`.
+**Current map: v4.** Distance sensors are read directly on Pi UART3/4/5. Use ESP32
+heave_test plus the Pi GUI's --pi-ranges option. See pi-range-setup.md and full-pinout.md.
+The old ESP32 range_test/heave_ranges build targets are superseded and removed.
 
 Added October 22, 2026. This is a new screen in the existing local motor GUI,
-not a separate service. It uses heave_test firmware and unified pin map v2.
+not a separate service. It uses heave_test firmware and unified pin map v4.
 No hardware tests, uploads or deployment to the Pi were performed during authoring.
 
 ## Start on the Mac
@@ -38,7 +36,7 @@ Do not merely refresh an old running GUI process: restart it using the updated f
 From ~/submarine-code:
 
 ```sh
-.venv/bin/python tools/motor_gui/app.py --no-browser --depth --port 8765
+.venv/bin/python tools/motor_gui/app.py --no-browser --depth --pi-ranges --port 8765
 ```
 
 Use the existing SSH tunnel/bridge to view http://127.0.0.1:8765/depth on your laptop.
@@ -106,3 +104,13 @@ visually checked. Sensor readings, actual motion and stopping latency require ha
 python3 -m unittest discover -s tools/motor_gui -p 'test_*.py'
 python3 tools/run_tests.py
 ```
+
+## Pi-owned distance readings
+
+All three distance sensors connect to the Pi header. The Mac launchers do not read the
+Pi header remotely. To see ranges alongside depth, use the Pi-hosted GUI through the
+SSH tunnel with --pi-ranges enabled. Follow pi-range-setup.md before launching it.
+The Pi reader has separate serial ports, a separate thread and its own CSV buffer, so
+ESP32 disconnect/reconnect does not erase range results. Save range CSV works before
+ESP32 connection; it includes UTC plus Pi-service elapsed milliseconds. These timestamps
+are not synchronized with ESP32 uptime. No obstacle-avoidance behavior is enabled.

@@ -2,6 +2,7 @@
 """Local-only USB motor GUI. Opening the page does not connect or command hardware."""
 import json
 import secrets
+import sys
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -10,6 +11,8 @@ from controller import Controller
 from depth_controller import DepthController, HEADER
 
 ROOT = Path(__file__).parent
+sys.path.insert(0, str(ROOT.parent))
+from range_sensors import RangeService, discover_ports, require_pi4
 
 
 def main():
@@ -17,13 +20,29 @@ def main():
     import serial.tools.list_ports
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--no-browser', action='store_true')
+    parser.add_argument('--pi-ranges', action='store_true', help='Read three SEN0598 sensors on Pi 4 UART3/4/5')
     parser.add_argument('--depth', action='store_true', help='Open the Depth & Heave screen')
     parser.add_argument('--port', type=int, default=0, help='Local HTTP port (default: choose automatically)')
     args = parser.parse_args()
     if not 0 <= args.port <= 65535:
         parser.error('--port must be between 0 and 65535')
+    range_service = None
+    if args.pi_ranges:
+        try:
+            require_pi4()
+            range_service = RangeService(discover_ports())
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
     controller = Controller()
     token = secrets.token_urlsafe(32)
+
+    def current_state():
+        state = controller.snapshot()
+        if range_service:
+            state.update(range_service.snapshot())
+        else:
+            state.update(range_source='disabled', range_capable=False, ranges={}, range_errors={}, range_running=False)
+        return state
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -53,16 +72,20 @@ def main():
                 return self.reply(200, (ROOT/'index.html').read_bytes(), 'text/html; charset=utf-8')
             if path == '/depth':
                 return self.reply(200, (ROOT/'depth.html').read_bytes(), 'text/html; charset=utf-8')
-            if path in ('/api/depth.csv', '/api/range.csv'):
+            if path == '/api/range.csv':
+                if not range_service:
+                    return self.reply(400, {'error': 'Start the Pi GUI with --pi-ranges first'})
+                return self.reply(200, range_service.csv_text().encode(), 'text/csv')
+            if path == '/api/depth.csv':
                 if not isinstance(controller, DepthController):
                     return self.reply(400, {'error': 'Connect in depth mode first'})
                 with controller.lock:
-                    data = (('timestamp_ms,sensor,distance_mm,valid,status\n'+'\n'.join(controller.range_rows)) if path.endswith('range.csv') else (HEADER+'\n'+'\n'.join(controller.csv_rows)))+'\n'
+                    data = HEADER+'\n'+'\n'.join(controller.csv_rows)+'\n'
                 return self.reply(200, data.encode(), 'text/csv')
             if path in ('/style.css', '/ui.js', '/depth.js'):
                 return self.reply(200, (ROOT/path[1:]).read_bytes(), 'text/css' if path.endswith('css') else 'text/javascript')
             if path == '/api/state':
-                return self.reply(200, controller.snapshot())
+                return self.reply(200, current_state())
             if path == '/api/config':
                 return self.reply(200, {'token': token})
             if path == '/api/ports':
@@ -118,11 +141,13 @@ def main():
                     controller.disconnect()
                 else:
                     return self.reply(404, {'error': 'Not found'})
-                self.reply(200, controller.snapshot())
+                self.reply(200, current_state())
             except Exception as exc:
                 self.reply(400, {'error': str(exc)})
 
     server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
+    if range_service:
+        range_service.start()
     authority = f'127.0.0.1:{server.server_port}'
     origin = 'http://' + authority
     print('Submarine controls: ' + origin + ('/depth' if args.depth else ''), flush=True)
@@ -135,6 +160,8 @@ def main():
         pass
     finally:
         controller.close()
+        if range_service:
+            range_service.close()
         server.server_close()
 
 

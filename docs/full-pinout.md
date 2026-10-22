@@ -1,20 +1,14 @@
-# Full system pin map v3 — 38-pin ESP32-WROOM
+# Full pinout v4 — Pi range sensors, ESP32 motor/depth control
 
-This replaces the incomplete motor/sensor pin budget in v2. Ryden confirmed a **38-pin
-board with GPIO0 exposed**. This map supports five independent 3-wire motor channels,
-three separate SEN0598 command/reply pairs, shared Bar02/BNO085 I2C, one optional IMU
-interrupt, and USB serial. No UART expansion board or second MCU is required.
+This is the current wiring. **It replaces v3's distance-sensor connections to ESP32
+GPIO0/2/12/35/36/39.** All three SEN0598s move to the Raspberry Pi 4 Model B. The ESP32
+remains the classic ESP32-WROOM without PSRAM; the team confirmed a 38-pin board.
 
-There are enough GPIOs for THIS set, but it uses all 26 normally exposed, non-flash GPIOs
-on the 38-pin WROOM board, including all five strapping pins. It has no spare direct pins
-for a leak input, a separate IMU reset output, or acoustic electronics. Those additions
-need another allocation/design (for example, omit the optional IMU interrupt and use
-polling to free GPIO34 for an input). They are not implemented by this firmware.
-Do not apply this to a 30-pin board without exposed GPIO0, WROVER/PSRAM, S3, or C3.
+## ESP32: five motors — unchanged from v2/v3
 
-## Motors — unchanged from v2
+Numbers are ESP32 GPIO labels, not physical header positions.
 
-| Motor | DRI0041 | ESP32 PWM enable | ESP32 direction 1 | ESP32 direction 2 |
+| Motor | DRI0041 channel | PWM enable | Direction 1 | Direction 2 |
 |---|---|---|---|---|
 | HL | Driver 1 A | 25 → ENA | 26 → IN1 | 27 → IN2 |
 | HR | Driver 1 B | 14 → ENB | 13 → IN3 | 23 → IN4 |
@@ -22,106 +16,94 @@ Do not apply this to a 30-pin board without exposed GPIO0, WROVER/PSRAM, S3, or 
 | VR | Driver 2 B | 19 → ENB | 16 → IN3 | 17 → IN4 |
 | LAT | Driver 3 A | 4 → ENA | 5 → IN1 | 15 → IN2 |
 
-GPIO15 belongs ONLY to LAT IN2. Disconnect any distance-sensor signal previously wired
-there and move it according to the table below. Do not parallel two outputs on that pin.
-For v1 wiring, first make the v2 LAT move from 22/21 to 5/15. See wiring.md and
-DRI0041 migration instructions for driver power, logic reference and control return.
-All motor enable inputs need external pull-downs so motors stay disabled through reset.
-GPIO5/15 are startup straps; their direction levels cannot substitute for enable low.
+GPIO15 is ONLY LAT IN2. No distance sensor remains on any ESP32 GPIO.
+GPIO5/15 still have startup-strapping functions; keep all driver PWM enables externally
+pulled low through boot/reset. Firmware cannot disable motors before it starts.
+GPIO0/2/12 are now **unassigned**; the v3 range-interface pull-up/pull-down resistors on
+those pins are no longer required. Follow wiring.md for driver reference, return and power.
 
-## Three SEN0598 sensors
+## ESP32: pressure / IMU / USB
 
-RX/TX are named from each device's viewpoint: **sensor TX goes to ESP32 RX**.
-
-| Sensor | White sensor TX → ESP32 RX | Yellow sensor RX ← ESP32 TX |
-|---|---|---|
-| FRONT | GPIO35 | GPIO0 |
-| SIDE | GPIO36 (VP) | GPIO2 |
-| REAR | GPIO39 (VN) | GPIO12 |
-
-All three sensors: red → regulated **5 V** (within manufacturer 5–24 V range),
-black → sensor supply ground / ESP32 ground. Do NOT power these range sensors from
-ESP32 3V3. Use a properly sized regulated supply, not an ESP32 GPIO or breadboard motor
-power path. Maintain the required DRI0041 control-return/isolation arrangement separately.
-
-### Electrical checks required before connecting UART wires
-
-The published SEN0598 pages give supply voltage and protocol, but do not specify UART
-VOH/VIH sufficiently to certify a direct 3.3 V ESP32 connection. **5 V sensor power does
-not establish its TX voltage.** With signals disconnected from the ESP32, measure the
-sensor TX idle-high voltage relative to its ground; use a scope/logic analyzer if available.
-Do not apply a 5 V TX signal to ESP32 GPIO35/36/39. If TX exceeds ESP32 limits, add proper
-UART level translation to 3.3 V (or a divider designed for the verified source voltage).
-Also verify that the sensor RX recognizes a 3.3 V command high; use upward translation
-if required. A common ground is necessary. Don't guess from wire colors alone for an
-extension cable; verify continuity to the sensor's white/yellow leads.
-
-No serial expansion is needed, but signal-level conditioning may still be necessary.
-The firmware cannot fix incompatible electrical levels. Keep added signal leads short.
-
-### Reset/boot straps — mandatory for this direct map
-
-Use these external resistor connections on the ESP32 side of any level translation:
-
-| ESP32 pin | External resistor / required reset level | Why |
-|---|---|---|
-| GPIO0 | 4.7 kΩ to **3V3**; high at normal boot | Low selects download mode; also connects to BOOT button |
-| GPIO2 | 10 kΩ to **GND**; low/floating for download | Must not be pulled high during serial download |
-| GPIO12 | 10 kΩ to **GND**; low at reset | High can select 1.8 V flash supply and prevent boot |
-
-These connect to sensor RECEIVING inputs, never sensor TX outputs. Verify the sensor or
-translator does not override the reset levels; choose interface circuitry with suitable
-power-off/high-impedance behavior. Check reset voltages with motor power off before
-trying uploads. GPIO0 is driven open-drain by the range adapter with the external pull-up
-providing high, so BOOT/auto-reset can pull it low without opposing a sustained push-pull
-high. Check rise time/command decoding at 115200 baud on the actual wiring. The BOOT
-button is not a motor stop; use Stop All or the physical power disconnect.
-
-## Pressure, IMU and USB
-
-| Device / signal | ESP32 |
+| Signal | ESP32 connection |
 |---|---|
-| Bar02 red | 3V3 |
-| Bar02 black | GND |
-| Bar02 white SDA | GPIO21 |
-| Bar02 green SCL | GPIO22 |
-| BNO085 SDA / SCL | Same GPIO21 / GPIO22 |
-| Optional BNO085 INT | GPIO34 (input-only; external pull-up if breakout needs one) |
-| USB serial RX / TX | GPIO3 / GPIO1 — leave attached to onboard USB bridge only |
+| Bar02 red / black | 3V3 / GND |
+| Bar02 white SDA / green SCL | GPIO21 / GPIO22 |
+| BNO085 SDA / SCL | Shared GPIO21 / GPIO22 |
+| Optional BNO085 INT | GPIO34 |
+| USB UART0 TX / RX | GPIO1 / GPIO3; leave to onboard USB bridge |
 
-BNO085 power, reset, interface-select and address must follow its actual breakout's
-instructions. No dedicated reset GPIO is allocated; this firmware does not yet read
-orientation. Bar02 uses 0x76; BNO085 needs a different address. Only one set of suitable
-I2C pull-ups is needed overall; account for resistors already fitted on both boards.
-GPIO34/35/36/39 are input-only and have no internal pull-up/down resistors.
-GPIO6–11 are flash pins and are never assigned here.
+BNO085 supply/reset/interface/address depend on the actual breakout; orientation acquisition
+is not implemented yet. No dedicated reset GPIO is assigned. Only appropriate 3.3 V I2C
+pull-ups should be present, accounting for resistors already on both breakouts. Bar02
+address is 0x76; BNO085 must use a different address. GPIO34/35/36/39 are input-only.
+GPIO35/36/39 are now spare inputs, potentially useful for a future leak circuit once its
+interface is defined. GPIO6–11 remain flash-reserved and must not be used.
 
-## Why three sensors work with one available UART
+## Raspberry Pi 4: all three SEN0598 distance sensors
 
-USB uses UART0. The reader uses **UART1**, assigning it to one of the three physical
-TX/RX pairs at a time. It sends 0x55 only on that sensor's TX command pin, waits for its
-four-byte reply, checks the checksum, then leaves quiet time before selecting the next.
-Unselected command wires remain idle high; sensor TX outputs are NEVER tied together.
-UART2 is unused. We do not use three SoftwareSerial instances or disturb USB serial.
+**BCM GPIO numbers below belong to the Pi, NOT the ESP32.** The physical pin numbers
+refer to the Pi's 40-pin header. Do not confuse these two numbering schemes.
 
-Default scheduling: 600 ms initial startup wait; one sensor slot every 200 ms; 100 ms
-reply deadline; FRONT/SIDE/REAR cycle ~600 ms, ~1.7 updates/second per sensor. This is a
-conservative bench cadence, not a validated collision-avoidance rate. Motor ramps and
-sensor reads can add scheduling jitter. The scheduler does not intentionally trigger
-simultaneous pings, but wet tests must still establish cross-talk/reverberation limits.
+| Sensor | Pi UART | White sensor TX → Pi RX | Yellow sensor RX ← Pi TX |
+|---|---|---|---|
+| FRONT | UART3 | BCM GPIO5, physical pin **29** | BCM GPIO4, physical pin **7** |
+| SIDE | UART4 | BCM GPIO9, physical pin **21** | BCM GPIO8, physical pin **24** |
+| REAR | UART5 | BCM GPIO13, physical pin **33** | BCM GPIO12, physical pin **32** |
 
-## Verification status
+All sensor red wires → a suitable regulated **5 V** rail; black wires → that supply's
+GND and Pi GND. If powering from the Pi header, pin 2 or 4 is 5 V and pin 6 is GND;
+verify supply/current headroom for the Pi, camera and sensors. Never feed motor-battery
+voltage into the Pi header. Do not power SEN0598 sensors from a GPIO or the 3V3 rail.
 
-The source checks pin uniqueness across ALL motors, range UARTs, I2C, IMU interrupt and
-USB at compile time. That proves allocation consistency, not electrical compatibility,
-board-header identification, boot behavior, sonar performance or waterproofing.
-Software tests and builds are recorded in verification.md. Physical tests remain.
+**Verify UART electrical levels before connection.** The SEN0598 pages specify 5–24 V
+power but do not sufficiently specify UART high-level voltage/threshold for a certified
+direct 3.3 V connection. Measure white TX idle-high with it disconnected from the Pi;
+use a scope if available. Pi GPIOs are not 5 V tolerant. Use appropriate downward level
+translation if sensor TX exceeds Pi limits, and upward translation if the sensor RX does
+not recognize Pi's 3.3 V command level. Do not assume a sensor powered at 5 V outputs
+5 V or 3.3 V UART. Keep added signal leads short and establish a common reference ground.
 
-## Manufacturer references
+## Pi interfaces and software
 
-- SEN0598 pin colors/power: https://wiki.dfrobot.com/sen0598/
-- Command example: https://wiki.dfrobot.com/sen0598/docs/18121
-- 115200 8N1, framing/checksum/timing: https://wiki.dfrobot.com/sen0598/docs/18120
-- ESP32 pins/straps: https://documentation.espressif.com/esp32_datasheet_en.html
-- GPIO/UART restrictions: https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32/schematic-checklist.html
-- Serial boot levels: https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html
+Enable UART3, UART4 and UART5 overlays with CTS/RTS left OFF; see pi-range-setup.md.
+These pins overlap optional Pi interfaces: GPIO4 with 1-Wire, GPIO8/9 with SPI0 and
+GPIO12/13 with PWM. Do not enable conflicting uses. CSI camera and Ethernet do not use
+these header UART pins, but check the actual camera/HAT wiring before changing overlays.
+Pi USB → ESP32 USB remains the GUI/motor-control link; no GPIO UART link is added
+between Pi and ESP32. The two boards' identically numbered GPIOs are unrelated nets.
+
+The reader discovers each actual /dev/ttyAMA device by its Device Tree hardware node;
+it never guesses that a particular ttyAMA index belongs to a particular sensor.
+Only one sensor receives the 0x55 ranging command per 200 ms slot; each gets a turn
+about every 600 ms. The three UARTs are separate electrical connections, not a shared
+TX bus. This conservative scheduling still requires wet acoustic-interference tests.
+
+## Migration from v3
+
+1. Disconnect motor power, ESP32 USB and Pi power before changing wiring.
+2. Remove all distance-sensor UART wires from ESP32 GPIO0/2/12/35/36/39 (and any older
+   GPIO15 range wiring). Remove the no-longer-required v3 reset-interface resistors.
+3. Move the three sensors' UART leads to the Pi table above, after checking voltage levels.
+4. Keep existing motor and Bar02/IMU wiring on ESP32 unchanged.
+5. Configure Pi UART overlays, reboot, and verify the device mapping as documented.
+6. Pull the updated code, upload **heave_test** on ESP32, close Serial Monitor, then
+   launch the Pi GUI with **--pi-ranges**. Do not use old heave_ranges/range_test binaries.
+
+## Pin budget and limitations
+
+The ESP32 now uses 15 motor outputs, two shared I2C pins, two onboard USB-UART pins and
+one optional IMU interrupt: 20 assigned GPIOs. GPIO0/2/12 and GPIO35/36/39 are unassigned.
+GPIO5/15 remain in use as motor direction pins: this migration reduces startup-sensitive
+connections but does not eliminate all of them. Compiler checks cover the ESP32 allocation;
+Pi header assignments are separately documented/tested against Pi 4 Device Tree nodes.
+
+No Pi setup, electrical/wet testing or firmware upload was performed during authoring.
+The reader is observational: it does not implement obstacle avoidance or stop a heave
+trial on a missing range. Depth PI remains local on ESP32; no IMU driver was added.
+
+## References
+
+- Pi 4 UART3/4/5 overlays: https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README
+- Pi UART setup: https://www.raspberrypi.com/documentation/computers/configuration.html
+- SEN0598 power, pin colors and protocol: https://wiki.dfrobot.com/sen0598/
+- ESP32 pin and strapping restrictions: https://documentation.espressif.com/esp32_datasheet_en.html

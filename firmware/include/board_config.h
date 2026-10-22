@@ -11,7 +11,7 @@ constexpr MotorPins MOTOR_PINS[5] = {
     {19, 16, 17, false}, // VR: driver 2 B; GPIO16/17 assume WROOM, no PSRAM
     {4, 5, 15, false},  // LAT: driver 3 A
 };
-// Unified pin map revision 3: GPIO21/22 reserved for shared Bar02/BNO085 I2C.
+// Unified pin map revision 4: GPIO21/22 reserved for shared Bar02/BNO085 I2C.
 // LAT direction wires moved to GPIO5/15. Both are strapping pins: see wiring.md.
 constexpr uint8_t SENSOR_SDA = 21;
 constexpr uint8_t SENSOR_SCL = 22;
@@ -19,14 +19,8 @@ constexpr uint8_t DEPTH_SDA = SENSOR_SDA;
 constexpr uint8_t DEPTH_SCL = SENSOR_SCL;
 // Optional BNO085 interrupt; input-only pin. IMU acquisition is not implemented here.
 constexpr uint8_t IMU_INT = 34;
-// Sensor TX -> ESP32 rx; sensor RX <- ESP32 tx. See full-pinout.md for
-// mandatory GPIO0 pull-up and GPIO2/12 pull-down reset levels and UART voltages.
-struct RangePins { uint8_t rx,tx; };
-constexpr RangePins RANGE_PINS[3] = {
-    {35,0},  // FRONT
-    {36,2},  // SIDE (GPIO36 may be labelled VP)
-    {39,12}, // REAR (GPIO39 may be labelled VN)
-};
+// All three SEN0598 sensors now connect to Pi 4 UART3/4/5, NOT this ESP32.
+// GPIO0/2/12 are deliberately unassigned. GPIO35/36/39 are spare inputs.
 constexpr uint8_t USB_RX=3,USB_TX=1;
 constexpr uint8_t ASSIGNED_PINS[] = {
     MOTOR_PINS[0].pwm,MOTOR_PINS[0].in1,MOTOR_PINS[0].in2,
@@ -35,16 +29,20 @@ constexpr uint8_t ASSIGNED_PINS[] = {
     MOTOR_PINS[3].pwm,MOTOR_PINS[3].in1,MOTOR_PINS[3].in2,
     MOTOR_PINS[4].pwm,MOTOR_PINS[4].in1,MOTOR_PINS[4].in2,
     SENSOR_SDA,SENSOR_SCL,IMU_INT,
-    RANGE_PINS[0].rx,RANGE_PINS[0].tx,
-    RANGE_PINS[1].rx,RANGE_PINS[1].tx,
-    RANGE_PINS[2].rx,RANGE_PINS[2].tx,USB_RX,USB_TX
+    USB_RX,USB_TX
 };
 constexpr bool uniquePins(unsigned i=0,unsigned j=1) {
     return i>=sizeof(ASSIGNED_PINS)/sizeof(ASSIGNED_PINS[0]) ? true :
         j>=sizeof(ASSIGNED_PINS)/sizeof(ASSIGNED_PINS[0]) ? uniquePins(i+1,i+2) :
         ASSIGNED_PINS[i]!=ASSIGNED_PINS[j] && uniquePins(i,j+1);
 }
-static_assert(uniquePins(), "Motor, range, I2C, USB and interrupt pins must not overlap");
+static_assert(uniquePins(), "Motor, I2C, USB and interrupt pins must not overlap");
+constexpr bool rangePinsReleased(unsigned i=0) {
+    return i>=sizeof(ASSIGNED_PINS)/sizeof(ASSIGNED_PINS[0]) ? true :
+        ASSIGNED_PINS[i]!=0 && ASSIGNED_PINS[i]!=2 && ASSIGNED_PINS[i]!=12 &&
+        ASSIGNED_PINS[i]!=35 && ASSIGNED_PINS[i]!=36 && ASSIGNED_PINS[i]!=39 && rangePinsReleased(i+1);
+}
+static_assert(rangePinsReleased(), "Former ESP32 range pins must stay unassigned in v4");
 constexpr uint32_t PWM_HZ = 1000; // DRI0041 minimum valid pulse is 5 us
 constexpr uint8_t PWM_BITS = 10;
 constexpr float BENCH_MAX_EFFORT = 0.50f;

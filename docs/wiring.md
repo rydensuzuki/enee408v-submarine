@@ -1,10 +1,8 @@
 # Bench wiring
 
-> **Full-system update:** Use [full-pinout.md](full-pinout.md) for pin map v3,
-> including all three SEN0598 sensors. It keeps the v2 motor and I2C assignments,
-> adds separate UART wires, and requires GPIO0/2/12 reset resistors and signal-level
-> verification. The v2 motor-only pin budget did not include the range sensors.
-> Range-only testing: `range_test`; combined depth GUI: `heave_ranges`.
+**Current map: v4.** All three distance sensors now connect to the Pi, not ESP32.
+See [full-pinout.md](full-pinout.md) for both boards and [pi-range-setup.md](pi-range-setup.md)
+for the Pi UART configuration.
 
 Assumption: classic ESP32-WROOM development board with exposed pins below, no PSRAM using
 GPIO16/17. Do not apply this table to an ESP32-S3 or WROVER without remapping.
@@ -40,7 +38,7 @@ The driver documentation specifies 7–24 V nominal supply, a 6.5 V lower limit,
 undervoltage lockout. Its terminal label says 9–24 V. Verify the physical revision and
 loaded 2S-pack voltage. Do not raise motor supply above the BM70 rating to satisfy a label.
 
-## Shared sensor bus (all firmware uses pin map v2)
+## Shared ESP32 sensor bus (all current firmware uses pin map v4)
 
 | Bar02 wire | ESP32 |
 |---|---|
@@ -81,7 +79,8 @@ drivers attached. GPIO16/17 still require a WROOM module without PSRAM.
 References: [ESP32 pin/strap restrictions](https://documentation.espressif.com/esp32_datasheet_en.html),
 [ROM boot logging](https://docs.espressif.com/projects/esptool/en/latest/esp32/advanced-topics/boot-mode-selection.html).
 
-All five drivers may remain signal-connected with this wiring. depth_test initializes
+All five drivers may remain signal-connected with this wiring. Distance sensors connect
+to the Pi separately; ESP32 GPIO0/2/12 are unused. depth_test initializes
 and holds all outputs off; heave_test initializes all outputs and actuates only VL/VR.
 Keep motor power off for initial sensor calibration. Full vehicle roll/IMU control remains
 future work.

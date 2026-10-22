@@ -40,7 +40,7 @@ void setup() {
     }
     Serial.begin(115200);
     Wire.begin(DEPTH_SDA,DEPTH_SCL); Wire.setClock(100000); Wire.setTimeOut(50);
-    Serial.println("# BAR02 standalone depth test; unified pin map v2; all motors held off");
+    Serial.println("# BAR02 standalone depth test; unified pin map v4; all motors held off");
     initialize();
     Serial.println("timestamp_ms,pressure_mbar,temperature_c,depth_m,valid,status");
 }

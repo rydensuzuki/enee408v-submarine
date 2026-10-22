@@ -1,10 +1,8 @@
 # Bar02 + two vertical motors: staged depth-control tests
 
-> **Full-system update:** Use [full-pinout.md](full-pinout.md) for pin map v3,
-> including all three SEN0598 sensors. It keeps the v2 motor and I2C assignments,
-> adds separate UART wires, and requires GPIO0/2/12 reset resistors and signal-level
-> verification. The v2 motor-only pin budget did not include the range sensors.
-> Range-only testing: `range_test`; combined depth GUI: `heave_ranges`.
+**Current map: v4.** Three SEN0598 sensors are read on the Pi; ESP32 pressure/heave
+uses heave_test. See full-pinout.md and pi-range-setup.md. The earlier ESP32 range
+images are superseded; no range wires should remain on ESP32 GPIO0/2/12.
 
 Prepared October 21, 2026. Assumes the existing Bar02/MS5837-02BA, classic
 ESP32-WROOM, and DRI0041 setup. Confirm labels before uploading; a Bar30 or a different
@@ -12,7 +10,7 @@ motor interface needs changes. No physical tests have been performed by this cod
 
 ## Wiring and upload
 
-Use unified pin map v2 in wiring.md. All five motors can remain signal-connected;
+Use unified pin map v4 in full-pinout.md. All five motors can remain signal-connected;
 this test initializes all channels but actuates only VL/VR. LAT direction wires must
 move to GPIO5/15 before using this firmware. Bar02/BNO085 share GPIO21/22. This is a
 heave experiment, not full vehicle/IMU control. Keep motor power off for calibration.
