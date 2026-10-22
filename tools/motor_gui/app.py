@@ -53,11 +53,11 @@ def main():
                 return self.reply(200, (ROOT/'index.html').read_bytes(), 'text/html; charset=utf-8')
             if path == '/depth':
                 return self.reply(200, (ROOT/'depth.html').read_bytes(), 'text/html; charset=utf-8')
-            if path == '/api/depth.csv':
+            if path in ('/api/depth.csv', '/api/range.csv'):
                 if not isinstance(controller, DepthController):
                     return self.reply(400, {'error': 'Connect in depth mode first'})
                 with controller.lock:
-                    data = HEADER+'\n'+'\n'.join(controller.csv_rows)+'\n'
+                    data = (('timestamp_ms,sensor,distance_mm,valid,status\n'+'\n'.join(controller.range_rows)) if path.endswith('range.csv') else (HEADER+'\n'+'\n'.join(controller.csv_rows)))+'\n'
                 return self.reply(200, data.encode(), 'text/csv')
             if path in ('/style.css', '/ui.js', '/depth.js'):
                 return self.reply(200, (ROOT/path[1:]).read_bytes(), 'text/css' if path.endswith('css') else 'text/javascript')

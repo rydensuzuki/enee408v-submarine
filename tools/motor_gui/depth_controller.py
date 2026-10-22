@@ -10,6 +10,9 @@ HEADER = 'timestamp_ms,pressure_mbar,temperature_c,depth_m,valid,mode,target_m,v
 class DepthController(Controller):
     def __init__(self, serial_factory=None):
         self.telemetry = None
+        self.ranges = {}
+        self.range_rows = deque(maxlen=36000)
+        self.range_capable = False
         self.samples = deque(maxlen=1800)
         self.csv_rows = deque(maxlen=36000)
         self.zeroed = False
@@ -22,6 +25,7 @@ class DepthController(Controller):
         # Base class supports injected serial for tests and Mac/Pi USB devices.
         self.samples.clear(); self.csv_rows.clear(); self.telemetry = None
         self.zeroed = self.zeroing = False
+        self.ranges.clear(); self.range_rows.clear(); self.range_capable=False
         super().connect(port)
 
     def _sync(self):
@@ -34,7 +38,11 @@ class DepthController(Controller):
         result = super().snapshot()
         with self.lock:
             result.update(profile='depth', telemetry=self.telemetry, samples=list(self.samples),
-                          zeroed=self.zeroed, zeroing=self.zeroing)
+                          zeroed=self.zeroed, zeroing=self.zeroing,
+                          range_capable=self.range_capable,
+                          ranges={name:dict(row,age_ms=int((time.monotonic()-row['received_at'])*1000),
+                                           valid=row['valid'] and time.monotonic()-row['received_at']<1.5)
+                                  for name,row in self.ranges.items()})
         return result
 
     @staticmethod
@@ -94,12 +102,29 @@ class DepthController(Controller):
     def _line(self, line):
         if line == HEADER:
             self.capable = True
+        if line.startswith('# RANGE_CAP '):
+            self.range_capable=True
+        if line.startswith('# RANGE,'):
+            fields=line[2:].split(',')
+            if len(fields)==6 and fields[2] in ('FRONT','SIDE','REAR'):
+                try:
+                    timestamp=int(fields[1]);mm=int(fields[3]);valid=int(fields[4])
+                    if timestamp<0 or mm<0 or valid not in (0,1): return
+                    if valid and not 20<=mm<=3000: return
+                    self.range_capable=True
+                    self.ranges[fields[2]]=dict(timestamp_ms=timestamp,distance_mm=mm,
+                                               valid=bool(valid),status=fields[5],received_at=time.monotonic())
+                    self.range_rows.append(','.join(fields[1:]))
+                except ValueError:
+                    pass
+            return
         if line.startswith('#'):
             self.log('← '+line)
         if line.startswith('# HEAVE:'):
             self.command_pending = None
             self.zeroed = self.zeroing = False
             self.telemetry = None
+            self.ranges.clear(); self.range_capable=False
             self.capable = True
             self._sync(); self.capable = True
         elif line.startswith('# ERROR'):

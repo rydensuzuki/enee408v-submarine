@@ -1,5 +1,11 @@
 # Bench wiring
 
+> **Full-system update:** Use [full-pinout.md](full-pinout.md) for pin map v3,
+> including all three SEN0598 sensors. It keeps the v2 motor and I2C assignments,
+> adds separate UART wires, and requires GPIO0/2/12 reset resistors and signal-level
+> verification. The v2 motor-only pin budget did not include the range sensors.
+> Range-only testing: `range_test`; combined depth GUI: `heave_ranges`.
+
 Assumption: classic ESP32-WROOM development board with exposed pins below, no PSRAM using
 GPIO16/17. Do not apply this table to an ESP32-S3 or WROVER without remapping.
 GPIO numbers are GPIO labels, not physical header positions.

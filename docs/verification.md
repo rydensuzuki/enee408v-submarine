@@ -44,3 +44,24 @@ request. P/PI output saturation uses the same 40% firmware limit. Motor mode sta
 is not an automatic startup boost or a minimum output. GUI validation also respects
 an older connected firmware's lower reported limit. Tests cover ±40% acceptance,
 41% rejection, and lower installed-firmware limits.
+
+## Full range-sensor allocation — 38-pin WROOM
+
+Ryden confirmed a 38-pin ESP32 board with GPIO0 exposed and requested use of the existing
+ESP32 without UART expansion. Pin map v3 reserves all three SEN0598 UART pairs plus USB,
+I2C, motor controls and the optional IMU interrupt. Input/output roles and all assignments
+are checked in source/tests. GPIO0 open-drain configuration and explicit UART1 pin routing
+are covered by fake I/O tests. GPIO0/2/12 reset pull resistors and actual signal voltage
+compatibility remain hardware prerequisites, not results of these software tests.
+
+- All five PlatformIO targets build: motor_test, depth_test, heave_test, range_test,
+  heave_ranges (pinned espressif32 6.10.0 / Arduino 2.0.17).
+- Portable tests pass, including range reference frame 1953 mm, checksum/resynchronization,
+  sequential scheduling, no-echo, timeout, stale data, timer wrap and GPIO/UART routing.
+- The heave program tests also pass with range acquisition enabled and all range replies
+  absent: motor deadline/stop behavior still passes in the fake-hardware harness.
+- 22 Python GUI/controller tests pass, including range freshness/invalid-data handling
+  without overwriting pressure depth. JavaScript syntax and disconnected GUI rendering pass.
+- No physical sensor UART voltage, reset rise time, boot/upload, wet sonar, interference,
+  pressure accuracy or actual motor movement/stop latency was measured here. No hardware
+  upload/deployment was performed. No IMU driver or obstacle-avoidance policy was added.

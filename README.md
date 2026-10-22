@@ -1,6 +1,12 @@
 # Big Ole Motor Boats: ESP32 bench firmware
 
-Three independently uploadable C++/Arduino test programs for the classic ESP32 in the PDR.
+> **Full-system update:** Use [full-pinout.md](docs/full-pinout.md) for pin map v3,
+> including all three SEN0598 sensors. It keeps the v2 motor and I2C assignments,
+> adds separate UART wires, and requires GPIO0/2/12 reset resistors and signal-level
+> verification. The v2 motor-only pin budget did not include the range sensors.
+> Range-only testing: `range_test`; combined depth GUI: `heave_ranges`.
+
+Five independently uploadable C++/Arduino test programs for the classic ESP32 in the PDR.
 Target: generic ESP32 Dev Module, ESP32-WROOM, 4 MB flash. The presentation says ESP-32D,
 not an exact development-board SKU. Verify the actual board matches this classic ESP32
 assumption before upload. This is not an ESP32-S3 or PSRAM/WROVER pin assignment.
@@ -190,3 +196,11 @@ zeroing, 20-second calibration statistics, live depth/target graph, timed motor 
 one-shot depth triggers, P/PI trials, STOP ALL and CSV downloads. Instructions for Mac
 and Raspberry Pi are in [docs/depth-gui.md](docs/depth-gui.md). Firmware switching is manual;
 the app does not upload or run a test merely by opening the page.
+
+## Three distance sensors
+
+Use [the full v3 wiring map](docs/full-pinout.md), then follow
+[range-test.md](docs/range-test.md). Upload `range_test` for serial-only range tests
+with all motor outputs held off, or `heave_ranges` for front/side/rear range display
+and CSV in the depth GUI alongside pressure and bounded heave tests. No obstacle
+avoidance or IMU orientation acquisition is enabled by these additions.

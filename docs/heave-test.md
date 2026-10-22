@@ -1,5 +1,11 @@
 # Bar02 + two vertical motors: staged depth-control tests
 
+> **Full-system update:** Use [full-pinout.md](full-pinout.md) for pin map v3,
+> including all three SEN0598 sensors. It keeps the v2 motor and I2C assignments,
+> adds separate UART wires, and requires GPIO0/2/12 reset resistors and signal-level
+> verification. The v2 motor-only pin budget did not include the range sensors.
+> Range-only testing: `range_test`; combined depth GUI: `heave_ranges`.
+
 Prepared October 21, 2026. Assumes the existing Bar02/MS5837-02BA, classic
 ESP32-WROOM, and DRI0041 setup. Confirm labels before uploading; a Bar30 or a different
 motor interface needs changes. No physical tests have been performed by this code run.
