@@ -127,3 +127,14 @@ The ESP32 platform is pinned to espressif32 6.10.0 / Arduino 2.x LEDC APIs. The 
 Blue Robotics MS5837 1.1.1 library adds checked transactions and retains its MIT license.
 Keep build outputs, .venv, credentials and machine-specific settings out of Git. Record
 revision, wiring, supply voltage, conditions and CSV paths with every hardware trial.
+
+## Pressure-sensor model configuration
+
+The connected unit's calibration (C1=30486) and in-air diagnostics match the 30BA
+conversion: Bar30 gives ~1013.3 mbar; Bar02 gives an implausible ~50.7 mbar. Physical
+product-label confirmation is pending. Current DEPTH_SENSOR_MODEL in board_config.h
+is 0 (Bar30/MS5837-30BA); use 1 for an actual Bar02/MS5837-02BA. Both depth_test and
+heave_test use this setting. Do not select a model merely to hide an invalid reading;
+confirm hardware and validate against a ruler-measured water depth before motor control.
+The I2C wiring and air-zero procedure are the same. Changing model requires rebuild,
+upload, reconnect and a fresh air zero. Depth/temperature compensation must match the sensor.

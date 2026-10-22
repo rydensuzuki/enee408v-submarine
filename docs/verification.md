@@ -88,3 +88,29 @@ Supersedes the earlier v3 ESP32 range-interface build and pin-budget notes.
   sensor/GUI performance on the Pi, electrical voltage compatibility, overlays/permissions,
   wet acoustic behavior and motor stopping latency still require hardware validation.
 - No Pi boot configuration, wiring, deployment or ESP32 upload was performed here.
+
+## Initial live pressure connection — October 22, 2026
+
+User confirmed Mac USB connected, motor power OFF, pressure sensor in air, LAT direction
+pins 5/15, sensor SDA/SCL 21/22. Board enumerated as CP2102 at /dev/cu.usbserial-0001.
+Existing motor_test reported all five outputs zero. Uploaded heave_test; Bar02 conversion
+reported ~50.56 mbar and correctly latched the sensor fault with vertical outputs zero.
+A temporary sensor-only diagnostic (no motion commands) verified calibration CRC/PROM:
+C0=24577, C1=30486, C2=29567, C3=18858, C4=19084, C5=28653, C6=26841. Bar30 conversion
+reported 1013.3–1013.4 mbar in air; Bar02 reported 50.65–50.68 mbar. This supports using
+30BA conversion; physical product labeling and ruler-depth validation remain pending.
+
+Current default model is explicit in board_config.h and shared by both pressure programs.
+Also widened the Bar30 warm-temperature dT square to 64-bit before multiplication;
+a CRC-valid PROM fixture with synthetic warm ADC data now tests 45.50 °C compensation.
+Portable firmware tests passed, and the corrected heave image was uploaded successfully.
+Air ZERO completed through the GUI; a later ~25-sample window had mean -1.207 cm and
+standard deviation 0.236 cm relative to that zero. This is an initial air observation,
+not validated water-depth accuracy. No motor actuation or wet calibration was performed
+in this initial connection step. The latest user-confirmed motor power state was OFF.
+
+At a later idle observation the reported depth was -3.75 cm relative to the earlier zero,
+with vertical outputs 0/0. Sensor position/handling was not reconfirmed for that observation.
+The reference therefore needs rechecking after thermal/handling stabilization and against
+known water depths before treating the depth scale or drift as validated. Firmware and
+GUI software checks pass; this does not constitute successful closed-loop or motor testing.

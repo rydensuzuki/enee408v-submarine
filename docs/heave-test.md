@@ -182,3 +182,14 @@ physical checks; the Notion design does not establish those as-built facts.
 These tests are now available through the existing motor GUI's **Depth & heave tests**
 screen. Use **Depth Tests.command**, upload heave_test, then connect from the screen.
 See depth-gui.md for the full GUI workflow, calibration statistics and CSV downloads.
+
+## Pressure-sensor model configuration
+
+The connected unit's calibration (C1=30486) and in-air diagnostics match the 30BA
+conversion: Bar30 gives ~1013.3 mbar; Bar02 gives an implausible ~50.7 mbar. Physical
+product-label confirmation is pending. Current DEPTH_SENSOR_MODEL in board_config.h
+is 0 (Bar30/MS5837-30BA); use 1 for an actual Bar02/MS5837-02BA. Both depth_test and
+heave_test use this setting. Do not select a model merely to hide an invalid reading;
+confirm hardware and validate against a ruler-measured water depth before motor control.
+The I2C wiring and air-zero procedure are the same. Changing model requires rebuild,
+upload, reconnect and a fresh air zero. Depth/temperature compensation must match the sensor.

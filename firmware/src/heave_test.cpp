@@ -28,7 +28,8 @@ void stop(const char* reason) {
 void initSensor() {
     stop("INIT"); zeroed=zeroing=valid=false;
     ready=sensor.init();
-    if(ready) { sensor.setModel(MS5837::MS5837_02BA); sensor.setFluidDensity(WATER_DENSITY); }
+    if(ready) { sensor.setModel(DEPTH_SENSOR_MODEL); sensor.setFluidDensity(WATER_DENSITY); }
+    Serial.println(DEPTH_SENSOR_MODEL==0?"# SENSOR MODEL BAR30 / MS5837-30BA":"# SENSOR MODEL BAR02 / MS5837-02BA");
     Serial.println(ready?"# SENSOR READY; ZERO in air":"# ERROR sensor init");
 }
 void command(char* line) {

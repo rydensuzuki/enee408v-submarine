@@ -13,5 +13,16 @@ int main() {
  }
  Wire=CheckedFakeWire{}; Wire.failEnd=1; assert(!sensor.init());
  Wire=CheckedFakeWire{}; Wire.shortRequest=1; assert(!sensor.init());
+ // Live calibration PROM fixture (CRC checked) with a synthetic warm D2.
+ Wire=CheckedFakeWire{};
+ const unsigned prom[]={24577,30486,29567,18858,19084,28653,26841};
+ for(unsigned value:prom) { Wire.input.push_back(value>>8);Wire.input.push_back(value&255); }
+ assert(sensor.init());sensor.setModel(MS5837::MS5837_30BA);
+ for(unsigned value:{4300000u,28653u*256u+800000u}) {
+  Wire.input.push_back((value>>16)&255);Wire.input.push_back((value>>8)&255);Wire.input.push_back(value&255);
+ }
+ assert(sensor.read());
+ // First-order temp=45.59 C, second-order correction=0.09 C.
+ assert(fabs(sensor.temperature()-45.50f)<0.001f);
  puts("Checked sensor tests passed: failed writes and short PROM/ADC reads");
 }

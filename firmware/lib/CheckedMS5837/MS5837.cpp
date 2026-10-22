@@ -142,7 +142,7 @@ void MS5837::calculate() {
 			}
 		}
 		else if((TEMP/100)>=20){    //High temp
-			Ti = 2*(dT*dT)/(137438953472LL);
+			Ti = 2*(int64_t(dT)*int64_t(dT))/(137438953472LL);
 			OFFi = (1*(TEMP-2000)*(TEMP-2000))/16;
 			SENSi = 0;
 		}

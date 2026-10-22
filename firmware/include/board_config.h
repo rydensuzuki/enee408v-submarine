@@ -49,6 +49,10 @@ constexpr float BENCH_MAX_EFFORT = 0.50f;
 constexpr uint32_t MAX_PULSE_MS = 3000;
 constexpr uint32_t REVERSE_PAUSE_MS = 150;
 constexpr float RAMP_PER_SECOND = 0.5f;
+// Connected sensor C1=30486 and air-pressure diagnostics match MS5837-30BA.
+// 0 = Bar30 / MS5837-30BA; 1 = Bar02 / MS5837-02BA. Set for actual hardware.
+constexpr uint8_t DEPTH_SENSOR_MODEL=0;
+static_assert(DEPTH_SENSOR_MODEL<=1, "Depth model must be 0 (Bar30) or 1 (Bar02)");
 constexpr float WATER_DENSITY = 997.0f;
 constexpr uint32_t DEPTH_INTERVAL_MS = 200;
 constexpr unsigned ZERO_SAMPLES = 25;

@@ -16,7 +16,8 @@ bool present() { Wire.beginTransmission(0x76); return Wire.endTransmission()==0;
 void initialize() {
     ready=present() && sensor.init();
     zeroed=false; zeroing=false;
-    if (ready) { sensor.setModel(MS5837::MS5837_02BA); sensor.setFluidDensity(WATER_DENSITY); }
+    if (ready) { sensor.setModel(DEPTH_SENSOR_MODEL); sensor.setFluidDensity(WATER_DENSITY); }
+    Serial.println(DEPTH_SENSOR_MODEL==0?"# SENSOR MODEL BAR30 / MS5837-30BA":"# SENSOR MODEL BAR02 / MS5837-02BA");
     Serial.println(ready?"# SENSOR READY; place face in air and send ZERO":"# ERROR sensor init; check wiring then send INIT");
 }
 void command(char* line) {
@@ -40,7 +41,7 @@ void setup() {
     }
     Serial.begin(115200);
     Wire.begin(DEPTH_SDA,DEPTH_SCL); Wire.setClock(100000); Wire.setTimeOut(50);
-    Serial.println("# BAR02 standalone depth test; unified pin map v4; all motors held off");
+    Serial.println("# PRESSURE standalone depth test; unified pin map v4; all motors held off");
     initialize();
     Serial.println("timestamp_ms,pressure_mbar,temperature_c,depth_m,valid,status");
 }
