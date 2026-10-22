@@ -2,8 +2,10 @@
 #include <Wire.h>
 #include <MS5837.h>
 #include <BenchCore.h>
+#include <MotorDriver.h>
 #include "board_config.h"
 MS5837 sensor;
+MotorDriver disabledMotors[5];
 bench::LineReader lines;
 bool ready=false, zeroing=false, zeroed=false;
 unsigned samples=0;
@@ -31,10 +33,14 @@ void command(char* line) {
     else Serial.println("# ERROR unknown command or sensor not ready");
 }
 void setup() {
-    // This firmware never initializes motor GPIO. Disconnect motor drivers.
+    // Unified wiring: explicitly disable every connected motor channel.
+    for (unsigned i=0;i<5;++i) {
+        disabledMotors[i].begin(MOTOR_PINS[i],i);
+        disabledMotors[i].stop(millis());
+    }
     Serial.begin(115200);
     Wire.begin(DEPTH_SDA,DEPTH_SCL); Wire.setClock(100000); Wire.setTimeOut(50);
-    Serial.println("# BAR02 standalone depth test; motors must be disconnected");
+    Serial.println("# BAR02 standalone depth test; unified pin map v2; all motors held off");
     initialize();
     Serial.println("timestamp_ms,pressure_mbar,temperature_c,depth_m,valid,status");
 }

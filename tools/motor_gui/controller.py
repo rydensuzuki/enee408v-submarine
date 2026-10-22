@@ -69,8 +69,8 @@ class Controller:
         with self.lock:
             if self.device:
                 raise ValueError('Disconnect before changing ports.')
-            if not isinstance(port,str) or not port.startswith('/dev/cu.'):
-                raise ValueError('Select a Mac serial port.')
+            if not isinstance(port,str) or not port.startswith(('/dev/cu.', '/dev/ttyUSB', '/dev/ttyACM')):
+                raise ValueError('Select a Mac or Raspberry Pi USB serial port.')
             if self.factory is None:
                 import serial
                 self.factory=serial.Serial

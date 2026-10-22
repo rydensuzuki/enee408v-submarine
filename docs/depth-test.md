@@ -1,6 +1,6 @@
 # Bar02 measurement procedure
 
-1. Disconnect all motor-driver signals and motor power. Assemble a sealed sensor fixture
+1. Use unified pin map v2 in wiring.md; keep motor power off. Assemble a sealed sensor fixture
    with its rear dry. Wire Bar02 and ESP32 per wiring.md; upload depth_test.
 2. Confirm initialization succeeds. If it fails, check supply, SDA/SCL, connector orientation
    and pull-ups; reconnect and send INIT. No depth is valid before ZERO completes.
@@ -26,5 +26,5 @@ before and after the read. Upstream read() lacks transaction-error reporting, so
 not a full integrity check. Zero aborts on an invalid sample. If initialization fails,
 no measurement rows are emitted until INIT succeeds. The raw serial log records the error.
 
-Later interference testing requires remapping shared pins and checked sensor acquisition;
-do not use this standalone sensor program alongside connected motor drivers unchanged.
+Unified pin map v2 removes shared motor/sensor pins. All motor outputs are initialized
+and held off in this program. Use heave_test for checked acquisition and motor interference tests.

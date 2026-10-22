@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 from controller import Controller
+from depth_controller import DepthController, HEADER
 
 ROOT = Path(__file__).parent
 
@@ -16,7 +17,11 @@ def main():
     import serial.tools.list_ports
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--no-browser', action='store_true')
+    parser.add_argument('--depth', action='store_true', help='Open the Depth & Heave screen')
+    parser.add_argument('--port', type=int, default=0, help='Local HTTP port (default: choose automatically)')
     args = parser.parse_args()
+    if not 0 <= args.port <= 65535:
+        parser.error('--port must be between 0 and 65535')
     controller = Controller()
     token = secrets.token_urlsafe(32)
 
@@ -46,17 +51,26 @@ def main():
             path = urlsplit(self.path).path
             if path == '/':
                 return self.reply(200, (ROOT/'index.html').read_bytes(), 'text/html; charset=utf-8')
-            if path in ('/style.css', '/ui.js'):
+            if path == '/depth':
+                return self.reply(200, (ROOT/'depth.html').read_bytes(), 'text/html; charset=utf-8')
+            if path == '/api/depth.csv':
+                if not isinstance(controller, DepthController):
+                    return self.reply(400, {'error': 'Connect in depth mode first'})
+                with controller.lock:
+                    data = HEADER+'\n'+'\n'.join(controller.csv_rows)+'\n'
+                return self.reply(200, data.encode(), 'text/csv')
+            if path in ('/style.css', '/ui.js', '/depth.js'):
                 return self.reply(200, (ROOT/path[1:]).read_bytes(), 'text/css' if path.endswith('css') else 'text/javascript')
             if path == '/api/state':
                 return self.reply(200, controller.snapshot())
             if path == '/api/config':
                 return self.reply(200, {'token': token})
             if path == '/api/ports':
-                return self.reply(200, [{'port': p.device, 'label': p.description} for p in serial.tools.list_ports.comports() if p.device.startswith('/dev/cu.')])
+                return self.reply(200, [{'port': p.device, 'label': p.description} for p in serial.tools.list_ports.comports() if p.device.startswith(('/dev/cu.', '/dev/ttyUSB', '/dev/ttyACM'))])
             self.reply(404, {'error': 'Not found'})
 
         def do_POST(self):
+            nonlocal controller
             if not self.valid_host() or self.headers.get('Origin') != origin or self.headers.get('X-Bench-Token') != token:
                 return self.reply(403, {'error': 'Request must come from this local app.'})
             try:
@@ -70,7 +84,22 @@ def main():
                     allowed = {p.device for p in serial.tools.list_ports.comports()}
                     if data.get('port') not in allowed:
                         raise ValueError('Selected serial port is unavailable. Refresh ports.')
+                    if controller.device:
+                        raise ValueError('Disconnect before changing mode or port.')
+                    requested = data.get('profile', 'motor')
+                    if requested not in ('motor', 'depth'):
+                        raise ValueError('Unknown firmware profile.')
+                    cls = DepthController if requested == 'depth' else Controller
+                    if type(controller) is not cls:
+                        controller.close()
+                        controller = cls()
                     controller.connect(data['port'])
+                elif isinstance(controller, DepthController) and self.path not in ('/api/depth', '/api/heartbeat', '/api/stop', '/api/disconnect'):
+                    raise ValueError('Motor controls are unavailable in depth-test mode.')
+                elif self.path == '/api/depth':
+                    if not isinstance(controller, DepthController):
+                        raise ValueError('Connect in depth-test mode first.')
+                    controller.depth_action(data)
                 elif self.path == '/api/heartbeat':
                     controller.heartbeat()
                 elif self.path == '/api/show':
@@ -93,13 +122,13 @@ def main():
             except Exception as exc:
                 self.reply(400, {'error': str(exc)})
 
-    server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
+    server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
     authority = f'127.0.0.1:{server.server_port}'
     origin = 'http://' + authority
-    print('Motor controls: ' + origin, flush=True)
+    print('Submarine controls: ' + origin + ('/depth' if args.depth else ''), flush=True)
     print('Close Serial Monitor before Connect. Ctrl+C quits and requests STOP.', flush=True)
     if not args.no_browser:
-        webbrowser.open(origin)
+        webbrowser.open(origin + ('/depth' if args.depth else ''))
     try:
         server.serve_forever(poll_interval=0.2)
     except KeyboardInterrupt:

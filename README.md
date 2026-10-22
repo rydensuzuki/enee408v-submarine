@@ -1,9 +1,23 @@
 # Big Ole Motor Boats: ESP32 bench firmware
 
-Two independently uploadable C++/Arduino test programs for the classic ESP32 in the PDR.
+Three independently uploadable C++/Arduino test programs for the classic ESP32 in the PDR.
 Target: generic ESP32 Dev Module, ESP32-WROOM, 4 MB flash. The presentation says ESP-32D,
 not an exact development-board SKU. Verify the actual board matches this classic ESP32
 assumption before upload. This is not an ESP32-S3 or PSRAM/WROVER pin assignment.
+
+## Update for the team — depth GUI and pin map v2
+
+**Before uploading the updated firmware:** with USB and motor power disconnected,
+move lateral driver IN1 from GPIO22 to **GPIO5** and IN2 from GPIO21 to **GPIO15**.
+Leave LAT PWM on GPIO4; other motor wiring stays unchanged. GPIO21/22 are now the
+shared sensor bus. Read [wiring.md](docs/wiring.md) for startup-pin requirements.
+Old firmware must not be used with the new wiring.
+
+For the new tests, upload **heave_test**, close Serial Monitor, then double-click
+**Depth Tests.command** and connect the ESP32. On the Pi, restart the updated GUI
+and open **/depth** through your existing tunnel. See [depth-gui.md](docs/depth-gui.md).
+Motor mode retains its 50% ceiling; depth/heave trials use a separate 20% ceiling.
+These are experimental tests; physical validation and controller tuning remain.
 
 ## Quick start in VS Code
 
@@ -11,7 +25,7 @@ assumption before upload. This is not an ESP32-S3 or PSRAM/WROVER pin assignment
 2. Open `Submarine.code-workspace` in VS Code. The firmware, instructions, and laptop tools appear as separate folders.
 3. Review `firmware/include/board_config.h` and wire according to `docs/wiring.md`.
 4. Connect the ESP32 by a USB data cable. Keep motor battery disconnected during upload.
-5. Under Project Tasks select `motor_test` or `depth_test`, then Build and Upload.
+5. Under Project Tasks select `motor_test`, `depth_test`, or `heave_test`, then Build and Upload.
 6. Open Monitor at 115200 baud. Commands are uppercase and must end with newline.
 
 Equivalent terminal commands, from `firmware/`:
@@ -75,8 +89,8 @@ commands ramp at 0.5 effort/second. Reversal ramps to zero and waits at least 15
 
 ## Depth test: first run
 
-Disconnect motor power AND driver signal wiring first: standalone depth I2C pins overlap
-motor direction pins. Mount Bar02 correctly with its rear kept dry. Upload `depth_test`.
+Use unified pin map v2 in docs/wiring.md; keep motor power off initially.
+The sensor firmware initializes all five motor channels and holds them off. Mount Bar02 correctly with its rear kept dry. Upload `depth_test`.
 The program streams pressure/temperature with depth `nan` until you explicitly zero it.
 With the sensing face in air, send:
 
@@ -109,7 +123,7 @@ It prompts you to place the sensor in air before sending ZERO. Ctrl+C ends loggi
   pressure-to-depth conversion, bounded serial line parsing.
 - `MotorDriver`: DRI0041 GPIO/PWM adapter.
 - `motor_test.cpp`: bounded command-driven test program; no sensor dependencies.
-- `depth_test.cpp`: Bar02 library adapter and standalone zero/log test; no motor driver.
+- `depth_test.cpp`: Bar02 zero/log test; all motor channels held off.
 - `firmware/test`: desktop tests without a connected ESP32.
 - `tools`: laptop logging utilities.
 - `docs`: wiring and repeatable test procedures.
@@ -135,7 +149,8 @@ The upstream sensor library blocks about 40 ms and does not return per-read I2C 
 This program checks address acknowledgement and broad bench plausibility, but cannot
 prove every conversion was received intact. Do not connect this unchanged logger to a
 closed-loop controller. Future integrated firmware needs checked transactions, bounded
-sensor scheduling, stale-data handling, distinct pins, and a mission/fault policy.
+sensor scheduling, stale-data handling and a mission/fault policy. The new heave_test program implements
+checked acquisition and bounded experimental control; pin map v2 removes the overlap.
 
 Motor outputs depend on MCU execution. Add suitable pull-downs on driver inputs so reset
 and boot cannot float them; verify their effect with the electrical team. The physical
@@ -157,3 +172,21 @@ or machine-specific serial-port settings.
 - [DRI0041 direction/brake example](https://wiki.dfrobot.com/dri0041/docs/18958)
 - [Bar02 wiring and sealing](https://bluerobotics.com/store/sensors-cameras/sensors/bar-depth-pressure-sensor/)
 - [Blue Robotics MS5837 library](https://github.com/bluerobotics/BlueRobotics_MS5837_Library)
+
+## Combined sensor + vertical motor tests (October 21)
+
+Use the new `heave_test` environment for checked Bar02 acquisition, two-motor pulses,
+one-shot depth triggers, and bounded PI trials. Start with [the staged procedure](docs/heave-test.md).
+Unified pin map v2 allows all motor signals to stay connected; only VL/VR actuate.
+Move LAT IN1/IN2 to GPIO5/15; GPIO21/22 are shared sensor I2C. See docs/wiring.md.
+`tools/heave_console.py` saves the combined stream and allows manual commands.
+The local checked MS5837 1.1.1 library replaces the registry dependency for sensor builds.
+
+## Depth & Heave GUI
+
+Double-click **Depth Tests.command**, or open the motor GUI and choose **Depth & heave tests**.
+Upload `heave_test` first, then select the ESP32 port and connect. The screen offers air
+zeroing, 20-second calibration statistics, live depth/target graph, timed motor pulses,
+one-shot depth triggers, P/PI trials, STOP ALL and CSV downloads. Instructions for Mac
+and Raspberry Pi are in [docs/depth-gui.md](docs/depth-gui.md). Firmware switching is manual;
+the app does not upload or run a test merely by opening the page.
