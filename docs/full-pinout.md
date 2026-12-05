@@ -1,3 +1,5 @@
+> Current sensor workflows and firmware compatibility: [team testing guide](team-testing-workflows.md). SEN0140 replaced LSM9DS1; older sensor examples elsewhere are historical.
+
 # Full pinout v4 — Pi range sensors, ESP32 motor/depth control
 
 This is the current wiring. **It replaces v3's distance-sensor connections to ESP32
@@ -26,16 +28,27 @@ those pins are no longer required. Follow wiring.md for driver reference, return
 
 | Signal | ESP32 connection |
 |---|---|
-| Bar02 red / black | 3V3 / GND |
-| Bar02 white SDA / green SCL | GPIO21 / GPIO22 |
-| BNO085 SDA / SCL | Shared GPIO21 / GPIO22 |
-| Optional BNO085 INT | GPIO34 |
+| Bar30 red / black | 3V3 / GND |
+| Bar30 white SDA / green SCL | GPIO21 / GPIO22 |
+| SEN0140 power / GND | 3V3 / GND (follow board labels) |
+| SEN0140 SDA / SCL | Shared GPIO21 / GPIO22 |
+| SEN0140 other pins | Not used in the current raw accel/gyro test |
 | USB UART0 TX / RX | GPIO1 / GPIO3; leave to onboard USB bridge |
 
-BNO085 supply/reset/interface/address depend on the actual breakout; orientation acquisition
-is not implemented yet. No dedicated reset GPIO is assigned. Only appropriate 3.3 V I2C
-pull-ups should be present, accounting for resistors already on both breakouts. Bar02
-address is 0x76; BNO085 must use a different address. GPIO34/35/36/39 are input-only.
+The actual IMU is the **Adafruit LSM9DS1 STEMMA QT** (replacing the previously
+planned BNO085). VIN goes to ESP32 3V3; 3Vo is a regulator output, not the power
+input. Default IMU I2C addresses are 0x1E (magnetometer) and 0x6B
+(accelerometer/gyro), separate from the pressure sensor at 0x76. Share SDA/SCL
+with the pressure sensor. Only 3.3 V I2C pull-ups should be present, accounting for
+resistors already on both breakouts. GPIO34 remains reserved but is not needed
+for basic LSM9DS1 polling. IMU acquisition is not implemented in current firmware.
+GPIO34/35/36/39 are input-only.
+
+**Temporary firmware conflict:** `distance_motor_test` uses GPIO21/22 for UART,
+with all I2C devices disconnected. Do not attach the IMU or pressure sensor to those
+pins while that temporary profile is in use. Restore an I2C-compatible firmware
+profile before reading the IMU; existing profiles still need an LSM9DS1 driver.
+
 GPIO35/36/39 are now spare inputs, potentially useful for a future leak circuit once its
 interface is defined. GPIO6–11 remain flash-reserved and must not be used.
 
@@ -84,7 +97,7 @@ TX bus. This conservative scheduling still requires wet acoustic-interference te
 2. Remove all distance-sensor UART wires from ESP32 GPIO0/2/12/35/36/39 (and any older
    GPIO15 range wiring). Remove the no-longer-required v3 reset-interface resistors.
 3. Move the three sensors' UART leads to the Pi table above, after checking voltage levels.
-4. Keep existing motor and Bar02/IMU wiring on ESP32 unchanged.
+4. Keep existing motor and Bar30/IMU wiring on ESP32 unchanged.
 5. Configure Pi UART overlays, reboot, and verify the device mapping as documented.
 6. Pull the updated code, upload **heave_test** on ESP32, close Serial Monitor, then
    launch the Pi GUI with **--pi-ranges**. Do not use old heave_ranges/range_test binaries.
@@ -111,9 +124,9 @@ trial on a missing range. Depth PI remains local on ESP32; no IMU driver was add
 ## Pressure-sensor model configuration
 
 The connected unit's calibration (C1=30486) and in-air diagnostics match the 30BA
-conversion: Bar30 gives ~1013.3 mbar; Bar02 gives an implausible ~50.7 mbar. Physical
+conversion: Bar30 gives ~1013.3 mbar; Bar30 gives an implausible ~50.7 mbar. Physical
 product-label confirmation is pending. Current DEPTH_SENSOR_MODEL in board_config.h
-is 0 (Bar30/MS5837-30BA); use 1 for an actual Bar02/MS5837-02BA. Both depth_test and
+is 0 (Bar30/MS5837-30BA); use 1 for an actual Bar30/MS5837-02BA. Both depth_test and
 heave_test use this setting. Do not select a model merely to hide an invalid reading;
 confirm hardware and validate against a ruler-measured water depth before motor control.
 The I2C wiring and air-zero procedure are the same. Changing model requires rebuild,

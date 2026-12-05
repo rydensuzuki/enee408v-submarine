@@ -1,3 +1,5 @@
+> For the current SEN0140 replacement hardware, start with [team testing workflows](team-testing-workflows.md). This older guide does not establish combined SEN0140 motor/sensor support.
+
 # Bar02 + two vertical motors: staged depth-control tests
 
 **Current map: v4.** Three SEN0598 sensors are read on the Pi; ESP32 pressure/heave

@@ -1,3 +1,5 @@
+> For the current SEN0140 replacement hardware, start with [team testing workflows](team-testing-workflows.md). This older guide does not establish combined SEN0140 motor/sensor support.
+
 # Depth & Heave GUI
 
 **Current map: v4.** Distance sensors are read directly on Pi UART3/4/5. Use ESP32

@@ -6,3 +6,9 @@ __pycache__/
 *.bin
 *.elf
 .env
+
+.platformio/
+*.pyc
+*.log
+sensor-runs/
+submarine-test-runs/

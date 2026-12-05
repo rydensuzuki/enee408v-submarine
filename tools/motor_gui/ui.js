@@ -44,6 +44,7 @@ function render(){
   $('off-'+m).disabled=!usable||busy||!state.targets?.[m];
  }
  $('show-effort').max=cap;$('show-value').textContent=$('show-effort').value+'%';
+ $('pulse-run').disabled=state.phase!=='ready'||!state.capable||!$('confirm').checked||busy||!!state.show?.active;
  $('show-start').disabled=state.phase!=='ready'||!state.capable||!$('confirm').checked||busy||!!state.show?.active;
  $('show-stop').disabled=!state.show?.active;
  $('show-status').textContent=state.show?.active?`${state.show.step}/${state.show.total} · ${state.show.label}`:(state.show?.label||'Not started');
@@ -76,3 +77,5 @@ window.addEventListener('pagehide',()=>{if(state.connected)fetch('/api/stop',{me
 (async()=>{token=(await(await fetch('/api/config')).json()).token;await ports();setInterval(async()=>{if(polling)return;polling=true;try{if(state.connected)await post('/api/heartbeat');state=await(await fetch('/api/state')).json();render();}catch(e){state.connected=false;state.phase='disconnected';state.error='Local app unavailable. Firmware watchdog will stop live outputs; check physical motor.';render();}finally{polling=false;}},250);})();
 
 $("depth-link").onclick=async e=>{e.preventDefault();try{if(state.connected){await post("/api/stop");await post("/api/disconnect");}location.href="/depth";}catch(e){$("error").textContent=e.message;}};
+
+$('pulse-form').onsubmit=e=>{e.preventDefault();command('/api/run',{motor:$('pulse-motor').value,effort:$('pulse-effort').valueAsNumber/100,duration:$('pulse-duration').valueAsNumber});};

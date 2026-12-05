@@ -38,6 +38,15 @@ bool MS5837::init() {
 		C[i] = (Wire.read() << 8) | Wire.read();
 	}
 
+	// CRC alone accepts an all-zero block. Reject uniform invalid calibration
+	// responses rather than treating a faulty bus/device as a calibrated sensor.
+	bool allZero = true, allOnes = true;
+	for (uint8_t i = 1; i <= 6; ++i) {
+		allZero = allZero && C[i] == 0;
+		allOnes = allOnes && C[i] == 0xFFFF;
+	}
+	if (allZero || allOnes) return false;
+
 	// Verify that data is correct with CRC
 	uint8_t crcRead = C[0] >> 12;
 	uint8_t crcCalculated = crc4(C);

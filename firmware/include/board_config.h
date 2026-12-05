@@ -11,6 +11,7 @@ constexpr MotorPins MOTOR_PINS[5] = {
     {19, 16, 17, false}, // VR: driver 2 B; GPIO16/17 assume WROOM, no PSRAM
     {4, 5, 15, false},  // LAT: driver 3 A
 };
+// Temporary distance_motor_test reuses 21/22 as UART RX/TX with ALL I2C devices disconnected.
 // Unified pin map revision 4: GPIO21/22 reserved for shared Bar02/BNO085 I2C.
 // LAT direction wires moved to GPIO5/15. Both are strapping pins: see wiring.md.
 constexpr uint8_t SENSOR_SDA = 21;

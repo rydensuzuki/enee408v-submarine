@@ -1,3 +1,17 @@
+# Team testing — SEN0140 + Bar30 and motors
+
+**Start with [the bench and water test workflows](docs/team-testing-workflows.md).** They contain setup, wiring, firmware selection, Pi/USB instructions, manual motor checks and a finite disconnected sensor-recording test.
+
+Current replacement IMU is **DFRobot SEN0140**. Older LSM9DS1 examples and `/integration` GUI are legacy and are not compatible with this replacement. Use `sen0140_bar30_test` plus `tools/sensor_checkout.py` for sensors, and `motor_test` plus the motor GUI for manual propulsion. Switch firmware between phases; combined SEN0140 motor control and closed-loop water tests remain pending.
+
+## Earlier project reference
+
+## Battery checkout and tank hold (November 3)
+
+Use **Battery and Tank Tests.command** with the new `integration_test` firmware.
+One USB GUI combines LSM9DS1 + Bar30 readings, selected motor pulses, and timed
+P/PI depth holding. [Setup and test instructions](docs/battery-and-tank-tests.md).
+
 # Big Ole Motor Boats — ESP32 control and Pi sensor tests
 
 Private team repository: https://github.com/rydensuzuki/enee408v-submarine

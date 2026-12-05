@@ -114,3 +114,15 @@ with vertical outputs 0/0. Sensor position/handling was not reconfirmed for that
 The reference therefore needs rechecking after thermal/handling stabilization and against
 known water depths before treating the depth scale or drift as validated. Firmware and
 GUI software checks pass; this does not constitute successful closed-loop or motor testing.
+
+## October 27, 2026 — temporary single-sensor ESP32 distance/motor tests
+
+- Added isolated distance_motor_test profile: SEN0598 UART2 RX21/TX22 replaces I2C only for this fixture; existing motor assignments and normal Pi range architecture retained.
+- Compiled ESP32 firmware successfully with pinned PlatformIO toolchain.
+- Portable firmware harness passes for boot disarm, selected outputs, linear mapping/clamping, trigger crossing/no initial fire, malformed/over-limit input rejection, no automatic resume, sensor checksum/no-echo/timeout/stale stops, independent command lease, deadline and timer wrap.
+- 26 GUI/controller unit tests pass, including wrong-firmware rejection, fresh-range/setup requirements, acknowledged start, pending-command cancellation and heartbeat behavior.
+- JavaScript syntax and HTTP route/authentication/wrong-profile/unavailable-port smoke checks pass. Disconnected UI visually inspected; motion buttons disabled.
+- Firmware uses 40% cap, 750ms command lease, 350ms range freshness bound and 30s maximum run; these checks do not measure physical stop latency or validate wet ranging or motor response.
+- See distance-motor-tests.md for wiring, procedures and restoring normal Bar02/Pi wiring.
+
+Live follow-up: upload succeeded after user confirmed motor power off; USB GUI reached stopped/disarmed Ready and all five outputs zero. No valid range at handoff and no motors run. Added bounded STATUS retry regression; final GUI/controller suite: 27 tests passed.

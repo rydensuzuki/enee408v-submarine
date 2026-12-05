@@ -37,3 +37,15 @@ with tempfile.TemporaryDirectory(prefix="enee408v-test-") as tmp:
                     str(root / "firmware/test/checked_sensor_test.cpp"),
                     str(root / "firmware/lib/CheckedMS5837/MS5837.cpp"), "-o", str(exe)], check=True)
     subprocess.run([str(exe)], check=True)
+
+    exe = Path(tmp) / "distance-program-test"
+    subprocess.run([compiler, "-std=c++11", "-Wall", "-Wextra", "-Werror",
+                    *["-I" + str(root / p) for p in ["firmware/test/fakes", "firmware/include", "firmware/lib/BenchCore", "firmware/lib/MotorDriver"]],
+                    str(root / "firmware/test/distance_program_test.cpp"), "-o", str(exe)], check=True)
+    subprocess.run([str(exe)], check=True)
+
+    exe = Path(tmp) / "integration-program-test"
+    subprocess.run([compiler, "-std=c++11", "-Wall", "-Wextra", "-Werror",
+                    *["-I" + str(root / p) for p in ["firmware/test/integration_fakes", "firmware/test/fakes", "firmware/include", "firmware/lib/BenchCore", "firmware/lib/MotorDriver", "firmware/lib/DepthControl"]],
+                    str(root / "firmware/test/integration_program_test.cpp"), "-o", str(exe)], check=True)
+    subprocess.run([str(exe)], check=True)
