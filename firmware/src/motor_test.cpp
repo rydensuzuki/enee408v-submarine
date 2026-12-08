@@ -34,6 +34,19 @@ void command(char* line) {
         tokens[count++]=t;
     }
     if (!count) return;
+#ifdef MOTOR_QUICK_DIAGNOSTIC
+    if (count==2 && !strcmp(tokens[0],"SNAP")) {
+        uint32_t tag=0;
+        if (!bench::duration(tokens[1],999,tag)) {
+            stopAll(); Serial.println("# ERROR invalid status tag"); return;
+        }
+        int duty[5];
+        for (unsigned i=0;i<5;++i) duty[i]=int(lroundf(100*motors[i].actual()));
+        Serial.printf("@%lu %d %d %d %d %d %d %d\n",static_cast<unsigned long>(tag),armed,active,
+                      duty[0],duty[1],duty[2],duty[3],duty[4]);
+        return;
+    }
+#endif
     if (count==1 && (!strcmp(tokens[0],"STOP")||!strcmp(tokens[0],"DISARM"))) {
         stopAll(); Serial.println("# STOPPED and disarmed"); return;
     }

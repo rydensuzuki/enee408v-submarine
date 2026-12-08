@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Submarine water test</title>
+  <link rel="stylesheet" href="/panel.css">
+  <script src="/panel.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Submarine water test</h1>
+      <p>Big Ole Motor Boats</p>
+    </header>
+    <section aria-label="Test controls">
+      <div class="status" id="status" role="status">Connecting to the Pi…</div>
+      <p id="instructions">Connect checks the Bar30 with the motors off.</p>
+      <label class="confirm"><input type="checkbox" id="air"> Bar30 sensing face is in air and the sub is level</label>
+      <div class="actions">
+        <button id="reconnect" hidden>Reconnect Pi</button>
+        <button id="connect">Connect</button>
+        <button id="start" class="primary" disabled>Start 20 cm test</button>
+        <button id="stop" class="danger" hidden>Stop test</button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <section aria-labelledby="results-title">
+      <div class="results-header">
+        <h2 id="results-title">Results</h2>
+        <button id="refresh">Refresh</button>
+      </div>
+      <label for="run" class="sr-only">Test run</label>
+      <select id="run" disabled><option value="">No test runs yet</option></select>
+      <p id="summary">Retrieve the sub and reconnect to see the saved results.</p>
+      <canvas id="graph" aria-label="Depth and target depth over the course of the selected run" role="img" hidden></canvas>
+      <a id="download" hidden>Download CSV</a>
+    </section>
+  </main>
+</body>
+</html>
