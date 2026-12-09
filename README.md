@@ -1,5 +1,7 @@
 # Team testing — SEN0140 + Bar30 and motors
 
+**New teammate or coding agent? Start with [SUBMARINE_HANDOFF_START_HERE.md](SUBMARINE_HANDOFF_START_HERE.md).**
+
 **Start with [the bench and water test workflows](docs/team-testing-workflows.md).** They contain setup, wiring, firmware selection, Pi/USB instructions, manual motor checks and a finite disconnected sensor-recording test.
 
 Current replacement IMU is **DFRobot SEN0140**. Older LSM9DS1 examples and `/integration` GUI are legacy and are not compatible with this replacement. Use `sen0140_bar30_test` plus `tools/sensor_checkout.py` for sensors, and `motor_test` plus the motor GUI for manual propulsion. Switch firmware between phases; combined SEN0140 motor control and closed-loop water tests remain pending.

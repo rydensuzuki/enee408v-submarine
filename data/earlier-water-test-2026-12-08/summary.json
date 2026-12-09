@@ -1,0 +1,12 @@
+{
+  "status": "aborted",
+  "run": true,
+  "max_depth_m": 0.3,
+  "min_depth_m": 0.05,
+  "passive_samples": 20,
+  "pressure_median_mbar": 1031.2,
+  "temperature_median_c": 20.6,
+  "pressure_only": true,
+  "air_zero_mbar": 1031.10391089202,
+  "error": "Invalid sensor or depth outside 5\u201330 cm during settle"
+}

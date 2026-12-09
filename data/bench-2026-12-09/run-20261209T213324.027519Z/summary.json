@@ -1,0 +1,40 @@
+{
+  "status": "completed",
+  "run": true,
+  "test": "bench",
+  "motor_direction": {
+    "HL": 1,
+    "HR": 1,
+    "VL": 1,
+    "VR": 1,
+    "LAT": 1
+  },
+  "configuration": {},
+  "run_settings": {
+    "target_cm": 20.0,
+    "hold_seconds": 30,
+    "bench_effort": 0.5,
+    "bench_pulse_ms": 1000,
+    "bench_limit_ms": 3000,
+    "bench_limit_power_pct": 50,
+    "direction_effort": 0.25,
+    "hold_effort": 0.5
+  },
+  "motor_pulses": [
+    {
+      "motor": "HL",
+      "requested": 0.5,
+      "reported": 0.48,
+      "samples": 12,
+      "pulse_ms": 1000
+    }
+  ],
+  "error": null,
+  "peak_reported_effort": {
+    "VL": 0,
+    "VR": 0,
+    "HL": 0.48,
+    "HR": 0,
+    "LAT": 0
+  }
+}

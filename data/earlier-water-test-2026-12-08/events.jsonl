@@ -1,0 +1,5 @@
+{"t": 6.020866482000031, "event": "command", "command": "STOP"}
+{"t": 6.2507395400000405, "event": "command", "command": "ZERO"}
+{"t": 11.261476354000024, "event": "AIR ZERO COMPLETE: place level vehicle at 4\u20136 inches SENSOR depth; 35 seconds until checks"}
+{"t": 52.263163951000024, "event": "command", "command": "STOP"}
+{"t": 52.263397318000045, "event": "finished", "status": "aborted", "run": true, "max_depth_m": 0.3, "min_depth_m": 0.05, "passive_samples": 20, "pressure_median_mbar": 1031.2, "temperature_median_c": 20.6, "pressure_only": true, "air_zero_mbar": 1031.10391089202, "error": "Invalid sensor or depth outside 5\u201330 cm during settle"}

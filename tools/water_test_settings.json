@@ -1,0 +1,13 @@
+{
+  "motor_direction": { "HL": 1, "HR": 1, "VL": 1, "VR": 1, "LAT": 1 },
+  "bench_effort": 0.25,
+  "direction_effort": 0.25,
+  "hold_effort": 0.25,
+  "travel_effort": 0.50,
+  "target_cm": 20,
+  "deadband_cm": 2,
+  "hold_seconds": 30,
+  "upper_stop_cm": 8,
+  "lower_stop_cm": 38,
+  "travel_seconds": 5
+}

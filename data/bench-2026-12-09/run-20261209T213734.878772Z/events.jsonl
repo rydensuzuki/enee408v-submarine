@@ -1,0 +1,5 @@
+{"t": 4.027075546999981, "event": "command", "command": "STOP"}
+{"t": 4.337822681999967, "event": "command", "command": "BENCH HR 0.500 3000"}
+{"t": 7.396604826999976, "event": "bench_result", "motor": "HR", "requested": 0.5, "reported": 0.5, "samples": 32, "pulse_ms": 3000}
+{"t": 8.421381604999965, "event": "command", "command": "STOP"}
+{"t": 8.421639378999998, "event": "finished", "status": "completed", "run": true, "test": "bench", "motor_direction": {"HL": 1, "HR": 1, "VL": 1, "VR": 1, "LAT": 1}, "configuration": {}, "run_settings": {"target_cm": 20.0, "hold_seconds": 30, "bench_effort": 0.5, "bench_pulse_ms": 3000, "bench_limit_ms": 3000, "bench_limit_power_pct": 50, "direction_effort": 0.25, "hold_effort": 0.5}, "motor_pulses": [{"motor": "HR", "requested": 0.5, "reported": 0.5, "samples": 32, "pulse_ms": 3000}], "error": null, "peak_reported_effort": {"VL": 0, "VR": 0, "HL": 0, "HR": 0.5, "LAT": 0}}

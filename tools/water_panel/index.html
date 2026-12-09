@@ -3,38 +3,104 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Submarine water test</title>
+  <title>Submarine Control</title>
   <link rel="stylesheet" href="/panel.css">
   <script src="/panel.js" defer></script>
 </head>
 <body>
   <main>
-    <header>
-      <h1>Submarine water test</h1>
-      <p>Big Ole Motor Boats</p>
-    </header>
-    <section aria-label="Test controls">
-      <div class="status" id="status" role="status">Connecting to the Pi…</div>
-      <p id="instructions">Connect checks the Bar30 with the motors off.</p>
-      <label class="confirm"><input type="checkbox" id="air"> Bar30 sensing face is in air and the sub is level</label>
-      <div class="actions">
-        <button id="reconnect" hidden>Reconnect Pi</button>
-        <button id="connect">Connect</button>
-        <button id="start" class="primary" disabled>Start 20 cm test</button>
-        <button id="stop" class="danger" hidden>Stop test</button>
-      </div>
-      <p id="error" role="alert" hidden></p>
+    <header><h1>Submarine Control</h1><p id="status" role="status">Pi disconnected</p></header>
+    <section aria-label="Pi connection">
+      <label for="pi">Pi SSH address</label>
+      <div class="row"><input id="pi" type="text" name="pi" placeholder="user@pi-host" spellcheck="false" autocomplete="off">
+        <button id="connect">Connect</button><button id="reconnect">Force reconnect</button></div>
+      <details><summary>Reset and firmware</summary>
+        <div class="row"><button data-maint="restart">Restart Pi panel</button><button data-maint="reset-esp">Reset ESP32</button>
+          <button data-maint="firmware">Build &amp; install ESP32 firmware</button></div>
+        <label class="check"><input id="upload-settings" type="checkbox"> Include motor-direction settings from the Mac on upload</label>
+        <p>Disconnect motor-driver power before resetting or flashing the ESP32.</p>
+      </details>
+      <p id="notice" aria-live="polite"></p>
+      <p id="error" role="alert"></p>
     </section>
-    <section aria-labelledby="results-title">
-      <div class="results-header">
-        <h2 id="results-title">Results</h2>
-        <button id="refresh">Refresh</button>
+    <section aria-label="Run configuration">
+      <details class="configuration"><summary>Run notes and weight</summary>
+        <div class="fields">
+          <label>Configuration label<input id="setup-label" maxlength="48" placeholder="e.g. ballast B"></label>
+          <label>Total vehicle mass (g)<input id="setup-mass" type="number" min="0" max="50000" step=".001"></label>
+          <label>Ballast installed (g)<input id="setup-ballast" type="number" min="0" max="50000" step=".001"></label>
+        </div>
+        <label class="notes">Notes<input id="setup-notes" maxlength="240" placeholder="Ballast location, propeller changes, or anything that affected the run"></label>
+        <p>Optional. These details are saved with each run. Update them when the setup changes.</p>
+      </details>
+    </section>
+    <nav class="tabs" aria-label="Tests">
+      <button data-page="motors" aria-current="page">Manual Motors</button>
+      <button data-page="sensors">Live Sensors</button>
+      <button data-page="heave">Depth Hold</button>
+    </nav>
+    <section id="motors" aria-labelledby="motors-title">
+      <div class="top"><h2 id="motors-title">Manual motors</h2><button data-maint="upload">Upload Pi code</button></div>
+      <p>Use on the bench with the sub secured and the propellers removed.</p>
+      <form id="motor-form">
+        <div class="fields">
+          <label>Motor<select id="motor"><option>HL</option><option>HR</option><option>VL</option><option>VR</option><option>LAT</option><option value="all">All, one at a time</option></select></label>
+          <label>Direction<select id="sign"><option value="1">Forward</option><option value="-1">Reverse</option></select></label>
+          <label>Power (%)<input id="bench-power" type="number" min="5" max="50" value="25" required></label>
+          <label>Pulse (ms)<input id="pulse" type="number" min="300" max="3000" step="1" value="900" required></label>
+        </div>
+        <details>
+          <summary>Bench limits</summary>
+          <div class="fields">
+            <label>Maximum power (%)<input id="bench-max-power" type="number" min="5" max="50" value="50" required></label>
+            <label>Maximum pulse (ms)<input id="bench-max-pulse" type="number" min="300" max="3000" value="900" required></label>
+          </div>
+        </details>
+        <label class="check"><input id="bench-ready" type="checkbox"> Startup enable verified, propellers removed and everyone clear</label>
+        <button class="primary" id="pulse-button" disabled>Pulse motor</button>
+      </form>
+    </section>
+    <section id="sensors" aria-labelledby="sensors-title" hidden>
+      <div class="top"><h2 id="sensors-title">Live sensors</h2><button data-maint="upload">Upload Pi code</button></div>
+      <dl class="metrics">
+        <div><dt>Bar30 pressure</dt><dd id="pressure">—</dd></div>
+        <div><dt>Temperature</dt><dd id="temperature">—</dd></div>
+        <div><dt>Depth</dt><dd id="sensor-depth">—</dd></div>
+      </dl>
+      <div class="row"><button class="primary" id="read-sensors" disabled>Start live readings</button>
+        <button id="zero" disabled>Zero in air</button></div>
+      <p>Zero the sensing face in air to display relative depth. Live readings keep the motors off.</p>
+    </section>
+    <section id="heave" aria-labelledby="heave-title" hidden>
+      <div class="top"><h2 id="heave-title">Depth hold</h2><button data-maint="upload">Upload Pi code</button></div>
+      <form id="heave-form">
+        <div class="fields">
+          <label>Target depth (cm)<input id="depth" type="number" min="8" max="45" value="20" required></label>
+          <label>Hold time (seconds)<input id="duration" type="number" min="5" max="120" value="30" required></label>
+          <label>Max motor power (%)<input id="power" type="number" min="5" max="50" value="25" required></label>
+        </div>
+        <label class="check"><input type="checkbox" id="continuous"> Hold until surfacing or Stop</label>
+        <label class="check"><input type="checkbox" id="wet-ready"> Startup enable verified, Bar30 in air, sub level and everyone clear</label>
+        <div class="row"><button id="start-hold" class="primary" disabled>Start depth hold</button>
+          <button id="direction" type="button" disabled>Check thrust direction only</button></div>
+      </form>
+      <p>Depth is measured from the surface to the Bar30 sensing face.</p>
+    </section>
+    <section id="activity" aria-labelledby="activity-title">
+      <div class="top"><h2 id="activity-title">Test status</h2><button id="stop" class="danger" disabled>Stop current test</button></div>
+      <p id="run-status" role="status">No test running.</p>
+      <p id="live-output"></p>
+      <div class="row"><label for="runs">Saved run</label><select id="runs" disabled><option>No results yet</option></select></div>
+      <p id="summary"></p>
+      <canvas id="chart" role="img" aria-label="Depth over time" hidden></canvas>
+      <div id="motor-result" hidden>
+        <label for="result-motor">Motor output chart</label>
+        <select id="result-motor"><option>VL</option><option>VR</option><option>HL</option><option>HR</option><option>LAT</option></select>
+        <canvas id="motor-chart" role="img" aria-label="Commanded and reported motor output over time"></canvas>
       </div>
-      <label for="run" class="sr-only">Test run</label>
-      <select id="run" disabled><option value="">No test runs yet</option></select>
-      <p id="summary">Retrieve the sub and reconnect to see the saved results.</p>
-      <canvas id="graph" aria-label="Depth and target depth over the course of the selected run" role="img" hidden></canvas>
-      <a id="download" hidden>Download CSV</a>
+      <div class="row"><a id="csv" hidden>Download CSV</a><a id="events" hidden>Events</a>
+        <a id="serial" hidden>Raw serial</a><a id="configuration" hidden>Configuration</a>
+        <a id="summary-file" hidden>Summary JSON</a></div>
     </section>
   </main>
 </body>

@@ -1,0 +1,4 @@
+{"t": 6.1280413019999855, "event": "command", "command": "STOP"}
+{"t": 6.357733536000012, "event": "command", "command": "ZERO"}
+{"t": 11.37370338400001, "event": "command", "command": "STOP"}
+{"t": 11.373978790000024, "event": "finished", "status": "aborted", "run": true, "test": "continuous", "motor_direction": {"HL": 1, "HR": 1, "VL": 1, "VR": 1, "LAT": 1}, "configuration": {}, "run_settings": {"target_cm": 20.0, "hold_seconds": 30, "bench_effort": 0.3, "bench_pulse_ms": 900, "bench_limit_ms": 3000, "bench_limit_power_pct": 50, "direction_effort": 0.25, "hold_effort": 0.3}, "passive_samples": 20, "pressure_median_mbar": 1017.8, "temperature_median_c": 21.3, "pressure_only": true, "max_motor_effort": 0.5, "error": "Air-zero readings were unstable", "peak_reported_effort": {"VL": 0, "VR": 0, "HL": 0, "HR": 0, "LAT": 0}}

@@ -1,0 +1,25 @@
+{
+  "status": "aborted",
+  "run": true,
+  "test": "bench",
+  "motor_direction": {
+    "HL": 1,
+    "HR": 1,
+    "VL": 1,
+    "VR": 1,
+    "LAT": 1
+  },
+  "configuration": {},
+  "run_settings": {
+    "target_cm": 20.0,
+    "hold_seconds": 30,
+    "bench_effort": 0.3,
+    "bench_pulse_ms": 900,
+    "bench_limit_ms": 900,
+    "bench_limit_power_pct": 50,
+    "direction_effort": 0.25,
+    "hold_effort": 0.3
+  },
+  "error": "Bar30 firmware not detected",
+  "peak_reported_effort": {}
+}

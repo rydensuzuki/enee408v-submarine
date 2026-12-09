@@ -16,8 +16,17 @@ import time
 from datetime import datetime, timezone
 from urllib.parse import parse_qs, urlsplit
 
-RUN_NAME = re.compile(r'(?:run|check)-\d{8}T\d{6}Z')
+RUN_NAME = re.compile(r'(?:run|check)-\d{8}T\d{6}(?:\.\d{6})?Z')
 AIR_ZERO = 'AIR ZERO COMPLETE'
+RUN_FILES = {
+    'events': ('events.jsonl','application/x-ndjson'),
+    'serial': ('serial.log','text/plain'),
+    'configuration': ('configuration.json','application/json'),
+    'summary': ('summary.json','application/json'),
+}
+CHANNEL_ORDER = ('hl','hr','vl','vr','lat')
+TESTS = {'bench', 'log', 'direction', 'rise', 'dive', 'hold', 'continuous', 'sensors'}
+MOTORS = {'all', 'HL', 'HR', 'VL', 'VR', 'LAT'}
 FILES = {'/': ('index.html', 'text/html'), '/panel.js': ('panel.js', 'text/javascript'),
          '/panel.css': ('panel.css', 'text/css')}
 
@@ -32,9 +41,89 @@ def read_summary(directory):
 def read_rows(directory):
     try:
         with (directory / 'samples.csv').open(newline='') as source:
-            return [row for row in csv.DictReader(source) if row.get('vr') is not None]
+            yield from (row for row in csv.DictReader(source) if row.get('vr') is not None)
     except FileNotFoundError:
-        return []
+        return
+
+
+def latest_sample(directory):
+    try:
+        with (directory / 'samples.csv').open('rb') as f:
+            f.seek(max(0, f.seek(0, 2)-4096))
+            lines = f.read().decode('utf8', errors='ignore').splitlines()
+        for line in reversed(lines):
+            fields = line.split(',')
+            if len(fields)>13 and fields[0].replace('.','',1).isdigit():
+                return fields
+
+    except FileNotFoundError:
+        pass
+    return None
+
+
+def telemetry(fields):
+    if not fields:
+        return None
+    try:
+        values = {'pressure': float(fields[7]), 'temperature': float(fields[8]),
+                  'depth_cm': 100*float(fields[9]) if fields[10]=='1' else None,
+                  't':float(fields[0])}
+    except ValueError:
+        return None
+    if any(value is not None and not math.isfinite(value) for value in values.values()):
+        return None
+    return values
+
+
+def motor_outputs(fields):
+    if not fields:
+        return None
+    return {channel:finite(fields[i]) if len(fields)>i else None
+            for channel,i in zip(CHANNEL_ORDER,(15,16,13,14,17))}
+
+
+def finite(value):
+    try:
+        number=float(value)
+        return number if math.isfinite(number) else None
+    except (ValueError, TypeError):
+        return None
+
+
+def options_for(test, query):
+    ranges = {
+        'bench': {'power': (5,50), 'pulse': (300,3000), 'max_power': (5,50), 'max_pulse': (300,3000)},
+        'hold': {'power': (5,50), 'depth': (8,45), 'duration': (5,120)},
+        'continuous': {'power': (5,50), 'depth': (8,45)},
+        'direction': {'power': (5,50)},
+    }
+    names = {'power':'--power-pct','pulse':'--pulse-ms','depth':'--depth-cm','duration':'--duration-s','max_power':'--bench-limit-power','max_pulse':'--bench-limit-ms'}
+    output = []
+    numbers = {}
+    for key,(low,high) in ranges.get(test,{}).items():
+        if key not in query:
+            continue
+        raw = query[key][0]
+        if not re.fullmatch(r'[0-9]{1,4}',raw) or not low<=int(raw)<=high:
+            raise ValueError(f'{key.capitalize()} must be between {low} and {high}.')
+        numbers[key]=int(raw)
+        output.extend((names[key],str(numbers[key])))
+    if test=='bench' and (numbers.get('power',25)>numbers.get('max_power',50) or
+                          numbers.get('pulse',900)>numbers.get('max_pulse',3000)):
+        raise ValueError('Pulse power or length is greater than your bench limit.')
+    for key,arg in [('mass','--vehicle-mass-g'),('ballast','--ballast-g')]:
+        raw=query.get(key,[''])[0].strip()
+        if raw:
+            if not re.fullmatch(r'[0-9]{1,5}(?:\.[0-9]{1,3})?',raw) or float(raw)>50000:
+                raise ValueError('Vehicle mass and ballast must be between 0 and 50000 g.')
+            output.extend((arg,raw))
+    for key,arg,limit in [('label','--label',48),('notes','--notes',240)]:
+        raw=query.get(key,[''])[0].strip()
+        if len(raw)>limit or any(ord(c)<32 for c in raw):
+            raise ValueError(f'{key.capitalize()} is limited to {limit} characters on one line.')
+        if raw:
+            output.append(arg+'='+raw)
+    return output
 
 
 class Panel:
@@ -46,6 +135,7 @@ class Panel:
         self.lock = threading.Lock()
         self.job = None
         self.connected = False
+        self.settings = base / 'test-settings.json'
 
     def active(self):
         return self.job is not None and self.job['process'].poll() is None
@@ -58,23 +148,44 @@ class Panel:
                 return True
         return False
 
-    def launch(self, run):
+    def stop_sensors(self):
+        if self.active() and self.job['test']=='sensors':
+            self.job['process'].terminate()
+            try:
+                self.job['process'].wait(timeout=2)
+            except subprocess.TimeoutExpired as error:
+                raise ValueError('Sensor reader is still shutting down. Try again.') from error
+
+    def launch(self, run, test="hold", motor="all", sign="1", options=None):
+        options = options or []
+        if test!='sensors':
+            self.stop_sensors()
         if self.active() or self.serial_busy():
             raise ValueError('A check or test is already using the ESP32.')
         if not self.port.exists():
             self.connected = False
             raise ValueError('The ESP32 USB device is missing. Plug it in, then click Connect.')
-        if run and not self.connected:
-            raise ValueError('Click Connect and wait for the sensor check first.')
-        name = ('run-' if run else 'check-') + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+        suite = self.settings.is_file()
+        if test not in TESTS or motor not in MOTORS or sign not in ('1','-1'):
+            raise ValueError('Unknown test or motor selection.')
+        if test not in ('hold','sensors') and not suite:
+            raise ValueError('Install the classroom test suite first.')
+        name = ('run-' if run else 'check-') + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
         runner = self.base / 'current' / 'water_test.py'
         cmd = [sys.executable, str(runner), '--port', str(self.port), '--output', str(self.results / name)]
+        if suite:
+            cmd += ['--settings', str(self.settings)]
         if run:
-            cmd += ['--run', '--confirm-zero-in-air']
+            cmd += ['--run', '--test', test]
+            if test=='bench':
+                cmd += ['--confirm-bench-clear', '--motor', motor, '--sign='+sign]
+            elif test!='sensors':
+                cmd += ['--confirm-zero-in-air']
+            cmd += options
         with (self.results / (name + '.console.log')).open('x') as log:
             process = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                                        start_new_session=True, close_fds=True)
-        self.job = {'name': name, 'run': run, 'process': process, 'started': time.monotonic()}
+        self.job = {'name': name, 'run': run, 'test': test if run else 'check', 'process': process, 'started': time.monotonic()}
         if not run:
             self.connected = False
 
@@ -82,12 +193,14 @@ class Panel:
         live = self.active()
         job = self.job
         result = {'connected': self.connected, 'active': live, 'run': None,
-                  'phase': 'idle', 'seconds': None, 'summary': None}
+                  'phase': 'idle', 'seconds': None, 'summary': None,
+                  'test': None, 'suite': self.settings.is_file(),
+                  'console': 2, 'usb': self.port.exists(), 'telemetry': None}
         if job:
             name = job['name']
             directory = self.results / name
             summary = read_summary(directory)
-            result.update(run=name, summary=summary)
+            result.update(run=name, summary=summary, test=job.get("test"))
             if not live and summary is None:
                 console = (self.results / (name + '.console.log')).read_text(errors='replace').splitlines()
                 result['summary'] = {'status': 'aborted', 'error': console[-1] if console else 'Runner exited before recording data.'}
@@ -95,10 +208,13 @@ class Panel:
                 self.connected = bool(summary and summary.get('status') == 'completed')
                 job['check_read'] = True
             if live:
-                rows = read_rows(directory)
-                phase = rows[-1]['phase'] if rows else 'startup'
+                fields=latest_sample(directory)
+                phase=fields[1] if fields else 'startup'
+                result['telemetry']=telemetry(fields)
+                result['motor_outputs']=motor_outputs(fields)
+                result['elapsed_s']=max(0, int(time.monotonic()-job['started']))
                 result['phase'] = phase if job['run'] else 'checking'
-                if job['run']:
+                if job['run'] and job.get('test') not in ('bench','sensors') and phase in ('startup','passive_check','air_zero','launch_delay'):
                     try:
                         for line in (directory / 'events.jsonl').read_text().splitlines():
                             event = json.loads(line)
@@ -107,6 +223,8 @@ class Panel:
                                 break
                     except (FileNotFoundError, ValueError):
                         pass
+                elif job['run']:
+                    result['seconds']=0
         if not self.port.exists():
             self.connected = False
         result['connected'] = self.connected
@@ -124,16 +242,32 @@ class Panel:
         return directory
 
     def result(self, directory):
-        points = []
+        points=[]
+        motor_points=[]
+        pressure_range=[None,None]
+        stride,index=1,0
         for row in read_rows(directory):
-            try:
-                t, d = float(row['pi_monotonic_s']), float(row['depth_m'])
-                target = float(row['host_target_m']) if row['host_target_m'] else None
-            except (KeyError, ValueError):
+            t=finite(row.get('pi_monotonic_s'))
+            if t is None:
                 continue
-            if row['valid'] == '1' and math.isfinite(t) and math.isfinite(d):
-                points.append([t, d, target if target is not None and math.isfinite(target) else None])
-        return {'summary': read_summary(directory), 'points': points}
+            p=finite(row.get('pressure_mbar'))
+            if p is not None:
+                pressure_range[0]=p if pressure_range[0] is None else min(p,pressure_range[0])
+                pressure_range[1]=p if pressure_range[1] is None else max(p,pressure_range[1])
+            if index%stride==0:
+                depth=finite(row.get('depth_m')) if row.get('valid')=='1' else None
+                target=finite(row.get('host_target_m'))
+                points.append([t,depth,target])
+                motor_points.append([t,[finite(row.get(c)) for c in CHANNEL_ORDER],
+                                     [finite(row.get('cmd_'+c)) for c in CHANNEL_ORDER]])
+                if len(points)>=3000:
+                    points=points[::2]
+                    motor_points=motor_points[::2]
+                    stride*=2
+            index+=1
+        files=[key for key,(name,_) in RUN_FILES.items() if (directory/name).is_file()]
+        return {'summary':read_summary(directory),'points':points,'motor_points':motor_points,
+                'sample_count':index,'pressure_range':pressure_range,'files':files}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -172,12 +306,19 @@ class Handler(BaseHTTPRequestHandler):
                 status = panel.status()
             self.json(status)
             return
-        if url.path in ('/api/result', '/csv'):
+        if url.path in ('/api/result', '/csv','/run-file'):
             try:
                 directory = panel.result_directory(parse_qs(url.query).get('run', [''])[0])
                 if url.path == '/csv':
                     self.send((directory / 'samples.csv').read_bytes(), 'text/csv; charset=utf-8',
                               filename=directory.name + '.csv')
+                elif url.path=='/run-file':
+                    key=parse_qs(url.query).get('file',[''])[0]
+                    if key not in RUN_FILES:
+                        raise ValueError('Unknown result file.')
+                    name,media=RUN_FILES[key]
+                    self.send((directory/name).read_bytes(),media+'; charset=utf-8',
+                              filename=directory.name+'-'+name)
                 else:
                     self.json(panel.result(directory))
             except (OSError, ValueError) as err:
@@ -190,20 +331,32 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed_host() or origin != 'http://' + self.headers.get('Host', ''):
             self.json({'error': 'Open the panel through its local SSH tunnel.'}, HTTPStatus.FORBIDDEN)
             return
-        if self.path not in ('/api/connect', '/api/start', '/api/stop'):
+        url = urlsplit(self.path)
+        if url.path not in ('/api/connect', '/api/start', '/api/stop', '/api/sensors/zero'):
             self.json({'error': 'Action not found.'}, HTTPStatus.NOT_FOUND)
             return
-        if self.path == '/api/start' and self.headers.get('X-Air-Zero') != 'confirmed':
-            self.json({'error': 'Confirm that the sensor is dry and the sub is level.'}, HTTPStatus.BAD_REQUEST)
+        options = parse_qs(url.query)
+        test = options.get('test',['hold'])[0]
+        needs_confirmation = url.path=='/api/sensors/zero' or (url.path=='/api/start' and test!='sensors')
+        if needs_confirmation and self.headers.get('X-Air-Zero') != 'confirmed':
+            self.json({'error': 'Confirm the selected test setup before starting.'}, HTTPStatus.BAD_REQUEST)
             return
         panel = self.server.panel
         try:
             with panel.lock:
-                if self.path == '/api/stop':
+                if url.path == '/api/stop':
                     if panel.active() and panel.job['run']:
                         panel.job['process'].terminate()
+                elif url.path=='/api/sensors/zero':
+                    if not (panel.active() and panel.job['test']=='sensors'):
+                        raise ValueError('Start Live Sensors before zeroing the Bar30.')
+                    request=panel.results/panel.job['name']/'zero.request'
+                    request.touch()
                 else:
-                    panel.launch(run=self.path == '/api/start')
+                    run = url.path == '/api/start'
+                    panel.launch(run, test=test if run else 'hold',
+                                 motor=options.get('motor',['all'])[0], sign=options.get('sign',['1'])[0],
+                                 options=options_for(test,options) if run else [])
                 response = panel.status()
             self.json(response)
         except (OSError, ValueError) as err:
