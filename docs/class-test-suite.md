@@ -32,10 +32,10 @@ moving between the bench and tank requires different preparation.
 | --- | --- | --- |
 | **Bench motor check** | Secure the sub out of water and remove propellers. After the startup fault is resolved, select an individual motor or All, choose a direction, and Start. | Everything is pulsed separately for 0.9 s. Watch for actual rotation. The reported output alone only verifies the controller's command. |
 | **Bar30 log · motors off** | Zero in air. Lower to a ruler mark and release on the countdown. For a drift check, leave it alone for the full 30 s. | Checks the pressure trace and whether the sub drifts toward the surface or floor without thrust. If it drifts quickly, adjust ballast before interpreting a powered run. |
-| **Vertical thrust direction** | Start level in air, lower around 20 cm measured at the sensor face, then release with 10 seconds left. Keep hands and the retrieval line off the sub during the pulses. | The Pi checks two pairs of opposite pulses and records the sign only when both pairs agree. If the result is inconclusive, review the plotted response, check propulsion and trim, or adjust the direction pulse effort and repeat. |
-| **Timed depth hold** | Repeat the air-zero and hands-off launch. Leave it alone for the default 30-second hold. | Plots depth versus 20 cm and reports RMS error and fraction within the deadband. Use this first to tune one setting at a time. |
+| **Vertical thrust direction (standalone)** | Start level in air, lower around 20 cm measured at the sensor face, then release with 10 seconds left. Keep hands and the retrieval line off the sub during the pulses. | The Pi checks two pairs of opposite pulses and records the sign only when both pairs agree. Rise and Dive require this result. |
+| **Timed depth hold** | Start with air zero and a hands-off launch. Leave it alone for the default 30-second hold. | Uses the installed polarity (forward VL/VR raises the sub). A two-second motors-off baseline accepts steady drift. Reports RMS error and fraction within the deadband. |
 | **Continuous depth hold** | Use the same launch when the timed response looks good. Leave a slack retrieval line. | The Pi keeps correcting while submerged. Use Stop when reachable, or bring the Bar30 sensing face above the water using the line. The ESP32 stops all outputs at about 1.5 cm measured depth and stays disarmed. |
-| **Rise to upper mark / Dive to lower mark** | Run Direction successfully first. Set upper and lower marks with real hull/propeller clearance. Start near the middle. | Uses the configured travel effort, up to the existing 50% driver ceiling. Stops at the mark or after 5 s by default. Coast can carry the sub past the mark. |
+| **Rise to upper mark / Dive to lower mark** | Run Direction successfully first. Set upper and lower marks with real hull/propeller clearance. Start near the middle. | Uses the configured travel effort, 50% by default and up to 100% with updated firmware. Stops at the mark or after 5 s by default. Coast can carry the sub past the mark. |
 
 The Bar30 measures depth at its own sensing face. It cannot tell whether a propeller is
 still immersed or whether the hull has touched the floor. Use marked depths with
@@ -67,9 +67,10 @@ Save the file and run:
 ./"Class Tests.command" settings
 ```
 
-The next run reads and validates it. The panel can reuse a successful Direction check
-from the previous eight hours when the configured motor signs match. Rerun Direction
-after changing wiring, propellers, or loading before relying on the earlier sign.
+The next run reads and validates it. Rise and Dive reuse a successful Direction
+check from the previous eight hours when motor signs and run configuration match.
+Before using Depth Hold after a propulsion change, confirm the configured forward
+direction still raises the sub.
 
 For code changes, [water_test.py](../tools/water_test.py) owns the test sequence and
 [water_class_suite.cpp](../firmware/src/water_class_suite.cpp) owns motor and pressure

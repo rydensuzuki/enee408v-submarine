@@ -47,6 +47,7 @@ static_assert(rangePinsReleased(), "Former ESP32 range pins must stay unassigned
 constexpr uint32_t PWM_HZ = 1000; // DRI0041 minimum valid pulse is 5 us
 constexpr uint8_t PWM_BITS = 10;
 constexpr float BENCH_MAX_EFFORT = 0.50f;
+constexpr float WATER_MAX_EFFORT = 1.0f;
 constexpr uint32_t MAX_PULSE_MS = 3000;
 constexpr uint32_t REVERSE_PAUSE_MS = 150;
 constexpr float RAMP_PER_SECOND = 0.5f;

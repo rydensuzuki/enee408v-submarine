@@ -25,17 +25,23 @@ RUN_FILES = {
     'summary': ('summary.json','application/json'),
 }
 CHANNEL_ORDER = ('hl','hr','vl','vr','lat')
-TESTS = {'bench', 'log', 'direction', 'rise', 'dive', 'hold', 'continuous', 'sensors'}
+TESTS = {'bench', 'log', 'direction', 'rise', 'dive', 'hold', 'continuous', 'hold_ascent', 'sensors'}
+DEPTH_HOLD_MAX_POWER_PCT = 100
+BENCH_MAX_POWER_PCT = 100
 MOTORS = {'all', 'HL', 'HR', 'VL', 'VR', 'LAT'}
 FILES = {'/': ('index.html', 'text/html'), '/panel.js': ('panel.js', 'text/javascript'),
          '/panel.css': ('panel.css', 'text/css')}
 
 
-def read_summary(directory):
+def read_json(path):
     try:
-        return json.loads((directory / 'summary.json').read_text())
+        return json.loads(path.read_text())
     except (OSError, ValueError):
         return None
+
+
+def read_summary(directory):
+    return read_json(directory / 'summary.json')
 
 
 def read_rows(directory):
@@ -91,11 +97,15 @@ def finite(value):
 
 
 def options_for(test, query):
+    if test=='camera_hold':
+        test='hold_ascent'
     ranges = {
-        'bench': {'power': (5,50), 'pulse': (300,3000), 'max_power': (5,50), 'max_pulse': (300,3000)},
-        'hold': {'power': (5,50), 'depth': (8,45), 'duration': (5,120)},
-        'continuous': {'power': (5,50), 'depth': (8,45)},
-        'direction': {'power': (5,50)},
+        'bench': {'power': (5,BENCH_MAX_POWER_PCT), 'pulse': (300,3000),
+                  'max_power': (5,BENCH_MAX_POWER_PCT), 'max_pulse': (300,3000)},
+        'hold': {'power': (5,DEPTH_HOLD_MAX_POWER_PCT), 'depth': (8,45), 'duration': (5,120)},
+        'continuous': {'power': (5,DEPTH_HOLD_MAX_POWER_PCT), 'depth': (8,45)},
+        'hold_ascent': {'power': (5,DEPTH_HOLD_MAX_POWER_PCT), 'depth': (8,45)},
+        'direction': {'power': (5,DEPTH_HOLD_MAX_POWER_PCT)},
     }
     names = {'power':'--power-pct','pulse':'--pulse-ms','depth':'--depth-cm','duration':'--duration-s','max_power':'--bench-limit-power','max_pulse':'--bench-limit-ms'}
     output = []
@@ -108,7 +118,7 @@ def options_for(test, query):
             raise ValueError(f'{key.capitalize()} must be between {low} and {high}.')
         numbers[key]=int(raw)
         output.extend((names[key],str(numbers[key])))
-    if test=='bench' and (numbers.get('power',25)>numbers.get('max_power',50) or
+    if test=='bench' and (numbers.get('power',25)>numbers.get('max_power',BENCH_MAX_POWER_PCT) or
                           numbers.get('pulse',900)>numbers.get('max_pulse',3000)):
         raise ValueError('Pulse power or length is greater than your bench limit.')
     for key,arg in [('mass','--vehicle-mass-g'),('ballast','--ballast-g')]:
@@ -158,17 +168,20 @@ class Panel:
 
     def launch(self, run, test="hold", motor="all", sign="1", options=None):
         options = options or []
-        if test!='sensors':
+        with_camera = test=='camera_hold'
+        if with_camera:
+            test='hold_ascent'
+        if test not in ('sensors','camera'):
             self.stop_sensors()
         if self.active() or self.serial_busy():
             raise ValueError('A check or test is already using the ESP32.')
-        if not self.port.exists():
+        if test!='camera' and not self.port.exists():
             self.connected = False
             raise ValueError('The ESP32 USB device is missing. Plug it in, then click Connect.')
         suite = self.settings.is_file()
-        if test not in TESTS or motor not in MOTORS or sign not in ('1','-1'):
+        if test not in TESTS | {'camera'} or motor not in MOTORS or sign not in ('1','-1'):
             raise ValueError('Unknown test or motor selection.')
-        if test not in ('hold','sensors') and not suite:
+        if test not in ('hold','sensors','camera') and not suite:
             raise ValueError('Install the classroom test suite first.')
         name = ('run-' if run else 'check-') + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ')
         runner = self.base / 'current' / 'water_test.py'
@@ -182,6 +195,10 @@ class Panel:
             elif test!='sensors':
                 cmd += ['--confirm-zero-in-air']
             cmd += options
+        if with_camera:
+            cmd.append('--record-camera')
+        if test=='camera':
+            cmd=[sys.executable, str(runner.with_name('camera_record.py')), str(self.results / name), '--dry']
         with (self.results / (name + '.console.log')).open('x') as log:
             process = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                                        start_new_session=True, close_fds=True)
@@ -192,14 +209,20 @@ class Panel:
     def status(self):
         live = self.active()
         job = self.job
+        suite = self.settings.is_file()
         result = {'connected': self.connected, 'active': live, 'run': None,
                   'phase': 'idle', 'seconds': None, 'summary': None,
-                  'test': None, 'suite': self.settings.is_file(),
+                  'test': None, 'suite': suite, 'hold_ascent_available': suite,
+                  'depth_hold_max_power_pct': DEPTH_HOLD_MAX_POWER_PCT,
+                  'bench_max_power_pct': BENCH_MAX_POWER_PCT,
+                  'camera_available': (self.base / 'current/camera_record.py').is_file(),
                   'console': 2, 'usb': self.port.exists(), 'telemetry': None}
         if job:
             name = job['name']
             directory = self.results / name
             summary = read_summary(directory)
+            result['camera']=read_json(directory / 'camera.json')
+            result['preview_available']=(directory / 'preview.jpg').is_file()
             result.update(run=name, summary=summary, test=job.get("test"))
             if not live and summary is None:
                 console = (self.results / (name + '.console.log')).read_text(errors='replace').splitlines()
@@ -214,7 +237,9 @@ class Panel:
                 result['motor_outputs']=motor_outputs(fields)
                 result['elapsed_s']=max(0, int(time.monotonic()-job['started']))
                 result['phase'] = phase if job['run'] else 'checking'
-                if job['run'] and job.get('test') not in ('bench','sensors') and phase in ('startup','passive_check','air_zero','launch_delay'):
+                if job.get('test')=='hold_ascent':
+                    result['seconds']=None if phase in ('startup','passive_check','air_zero') else 0
+                elif job['run'] and job.get('test') not in ('bench','sensors') and phase in ('startup','passive_check','air_zero','launch_delay'):
                     try:
                         for line in (directory / 'events.jsonl').read_text().splitlines():
                             event = json.loads(line)
@@ -266,7 +291,12 @@ class Panel:
                     stride*=2
             index+=1
         files=[key for key,(name,_) in RUN_FILES.items() if (directory/name).is_file()]
-        return {'summary':read_summary(directory),'points':points,'motor_points':motor_points,
+        camera=read_json(directory / 'camera.json') or {}
+        config=read_json(directory / 'configuration.json') or {}
+        if 'first_frame_monotonic' in camera and 'start_monotonic' in config:
+            camera['runner_start_in_video_s']=config['start_monotonic']-camera['first_frame_monotonic']
+        return {'camera':camera, 'video':(directory / 'camera.mp4').is_file(),
+                'summary':read_summary(directory),'points':points,'motor_points':motor_points,
                 'sample_count':index,'pressure_range':pressure_range,'files':files}
 
 
@@ -283,6 +313,40 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Content-Disposition', f'attachment; filename="{filename}"')
         self.end_headers()
         self.wfile.write(data)
+
+    def video(self, directory):
+        with (directory / 'camera.mp4').open('rb') as clip:
+            size = clip.seek(0, 2)
+            start, end = 0, size-1
+            requested = self.headers.get('Range')
+            if requested:
+                match = re.fullmatch(r'bytes=(\d*)-(\d*)', requested)
+                if match and any(match.groups()):
+                    left, right = match.groups()
+                    start = int(left) if left else max(0, size-int(right))
+                    end = min(end, int(right)) if left and right else end
+                else:
+                    start = size
+                if start > end:
+                    self.send_response(416)
+                    self.send_header('Content-Range', f'bytes */{size}')
+                    self.end_headers()
+                    return
+            self.send_response(206 if requested else 200)
+            self.send_header('Content-Type', 'video/mp4')
+            self.send_header('Accept-Ranges', 'bytes')
+            self.send_header('Content-Length', str(end-start+1))
+            if requested:
+                self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+            self.end_headers()
+            clip.seek(start)
+            remaining = end-start+1
+            while remaining:
+                chunk = clip.read(min(65536, remaining))
+                if not chunk:
+                    break
+                self.wfile.write(chunk)
+                remaining -= len(chunk)
 
     def json(self, value, status=HTTPStatus.OK):
         self.send(json.dumps(value), 'application/json; charset=utf-8', status)
@@ -306,10 +370,14 @@ class Handler(BaseHTTPRequestHandler):
                 status = panel.status()
             self.json(status)
             return
-        if url.path in ('/api/result', '/csv','/run-file'):
+        if url.path in ('/api/result', '/csv','/run-file','/camera.mp4','/preview.jpg'):
             try:
                 directory = panel.result_directory(parse_qs(url.query).get('run', [''])[0])
-                if url.path == '/csv':
+                if url.path=='/camera.mp4':
+                    self.video(directory)
+                elif url.path=='/preview.jpg':
+                    self.send((directory/'preview.jpg').read_bytes(), 'image/jpeg')
+                elif url.path == '/csv':
                     self.send((directory / 'samples.csv').read_bytes(), 'text/csv; charset=utf-8',
                               filename=directory.name + '.csv')
                 elif url.path=='/run-file':
@@ -321,6 +389,8 @@ class Handler(BaseHTTPRequestHandler):
                               filename=directory.name+'-'+name)
                 else:
                     self.json(panel.result(directory))
+            except (BrokenPipeError, ConnectionResetError):
+                pass
             except (OSError, ValueError) as err:
                 self.json({'error': str(err)}, HTTPStatus.NOT_FOUND)
             return
@@ -337,7 +407,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         options = parse_qs(url.query)
         test = options.get('test',['hold'])[0]
-        needs_confirmation = url.path=='/api/sensors/zero' or (url.path=='/api/start' and test!='sensors')
+        needs_confirmation = url.path=='/api/sensors/zero' or (url.path=='/api/start' and test not in ('sensors','camera'))
         if needs_confirmation and self.headers.get('X-Air-Zero') != 'confirmed':
             self.json({'error': 'Confirm the selected test setup before starting.'}, HTTPStatus.BAD_REQUEST)
             return

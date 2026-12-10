@@ -1,0 +1,37 @@
+{
+  "status": "aborted",
+  "run": true,
+  "test": "continuous",
+  "motor_direction": {
+    "HL": 1,
+    "HR": 1,
+    "VL": 1,
+    "VR": 1,
+    "LAT": 1
+  },
+  "configuration": {},
+  "run_settings": {
+    "target_cm": 20.0,
+    "hold_seconds": 30,
+    "bench_effort": 0.5,
+    "bench_pulse_ms": 900,
+    "bench_limit_ms": 3000,
+    "bench_limit_power_pct": 50,
+    "direction_effort": 0.25,
+    "hold_effort": 0.5
+  },
+  "passive_samples": 20,
+  "pressure_median_mbar": 1033.3,
+  "temperature_median_c": 22.79,
+  "pressure_only": true,
+  "max_motor_effort": 0.5,
+  "air_zero_mbar": 1033.29608910798,
+  "error": "Sub did not settle: too much depth noise or rise/sink speed",
+  "peak_reported_effort": {
+    "VL": 0,
+    "VR": 0,
+    "HL": 0,
+    "HR": 0,
+    "LAT": 0
+  }
+}

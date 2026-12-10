@@ -1,0 +1,54 @@
+{
+  "status": "aborted",
+  "run": true,
+  "test": "hold_ascent",
+  "motor_direction": {
+    "HL": 1,
+    "HR": 1,
+    "VL": 1,
+    "VR": 1,
+    "LAT": 1
+  },
+  "configuration": {},
+  "run_settings": {
+    "target_cm": 20.0,
+    "hold_seconds": 10,
+    "bench_effort": 0.5,
+    "bench_pulse_ms": 900,
+    "bench_limit_ms": 3000,
+    "bench_limit_power_pct": 50,
+    "direction_effort": 0.25,
+    "hold_effort": 0.5,
+    "ascent_limit_s": 5
+  },
+  "passive_samples": 20,
+  "pressure_median_mbar": 1033.15,
+  "temperature_median_c": 20.26,
+  "pressure_only": true,
+  "max_motor_effort": 0.5,
+  "air_zero_mbar": 1033.20418314551,
+  "target_m": 0.2,
+  "hold_effort": 0.5,
+  "direction_effort": 0.25,
+  "start_depth_m": 0.19122,
+  "noise_m": 0.0031853138078007624,
+  "initial_drift_m_s": 0.0010291831064184608,
+  "direction_checks_m": [
+    {
+      "1": 0.025295593406596067,
+      "-1": 0.027270357142853693
+    },
+    {
+      "-1": -0.0029948681318684445,
+      "1": -0.043270362637360824
+    }
+  ],
+  "error": "Direction check inconclusive: both hands-off pairs must agree before depth hold",
+  "peak_reported_effort": {
+    "VL": 0.25,
+    "VR": 0.25,
+    "HL": 0,
+    "HR": 0,
+    "LAT": 0
+  }
+}

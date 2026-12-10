@@ -157,7 +157,7 @@ class Maintenance:
         return self.project/'firmware/.pio/build/water_class_suite/firmware.bin'
 
     def archive(self, image):
-        paths=['water_test.py','test_suite_settings.py','water_test_settings.json']
+        paths=['water_test.py','camera_record.py','test_suite_settings.py','water_test_settings.json']
         panel=['server.py','index.html','panel.js','panel.css']
         stream=io.BytesIO()
         with tarfile.open(fileobj=stream,mode='w:gz') as package:
@@ -221,7 +221,9 @@ class MacHandler(Handler):
             self.send(Path(__file__).with_name(name).read_bytes(), content_type + '; charset=utf-8')
         elif path == '/local/status':
             self.json({'pi':self.server.tunnel.pi,**self.server.maintenance.snapshot()})
-        elif path in ('/api/status', '/api/result', '/csv','/run-file'):
+        elif path=='/camera.mp4':
+            self.proxy_video()
+        elif path in ('/api/status', '/api/result', '/csv','/run-file','/preview.jpg'):
             self.proxy()
         else:
             self.json({'error': 'Page not found.'}, 404)
@@ -255,12 +257,42 @@ class MacHandler(Handler):
         except (OSError, HTTPException) as error:
             self.json({'error': str(error)},503)
 
+    def proxy_video(self):
+        link = HTTPConnection('127.0.0.1', self.server.tunnel.port, timeout=12)
+        headers = {'Host':REMOTE_HOST}
+        if self.headers.get('Range'):
+            headers['Range'] = self.headers['Range']
+        try:
+            link.request('GET', self.path, headers=headers)
+            response = link.getresponse()
+        except (OSError, HTTPException):
+            link.close()
+            self.json({'error':'Reconnect to the Pi to play this recording.'}, 503)
+            return
+        try:
+            self.send_response(response.status)
+            for name in ('Content-Type','Content-Length','Content-Range','Accept-Ranges'):
+                if response.getheader(name):
+                    self.send_header(name, response.getheader(name))
+            self.end_headers()
+            shutil.copyfileobj(response, self.wfile, length=65536)
+        except (OSError, HTTPException):
+            self.close_connection = True
+        finally:
+            link.close()
+
     def proxy(self):
         try:
             status, content_type, body = self.server.tunnel.forward(
                 self.command, self.path, self.headers.get('X-Air-Zero') == 'confirmed')
         except (OSError, HTTPException):
-            self.json({'error': 'Connection to the Pi lost. Click Reconnect Pi when the sub is back above water.'}, 503)
+            path=urlsplit(self.path).path
+            message='Connection to the Pi lost. Reconnect when the sub is above water.'
+            if self.command=='POST' and path=='/api/start':
+                message='Start could not be confirmed. The test may be running on the Pi. Reconnect and check run status before another Start.'
+            elif self.command=='POST' and path=='/api/stop':
+                message='Stop could not be confirmed. Treat the motors as active until disarm is verified.'
+            self.json({'error':message}, 503)
             return
         run = urlsplit(self.path)
         filename = None

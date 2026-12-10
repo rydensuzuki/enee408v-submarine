@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """One-shot Bar30 depth experiment. Defaults to passive check; --run requires explicit air-zero confirmation."""
+from contextlib import ExitStack
 import argparse
 import csv
 from collections import deque
@@ -14,21 +15,39 @@ import statistics
 import time
 from time import time as wall_time
 
-from test_suite_settings import MOTORS, TESTS, load_settings
+from test_suite_settings import MAX_BENCH_EFFORT, MAX_EFFORT, MAX_WET_EFFORT, MOTORS, TESTS, load_settings
 
 FIELDS = ['pi_monotonic_s','phase','requested_effort','host_target_m','hover_bias','filtered_velocity_m_s','esp_ms','pressure_mbar','temperature_c','depth_m','valid','mode','target_m','vl','vr','hl','hr','lat',
           'cmd_hl','cmd_hr','cmd_vl','cmd_vr','cmd_lat','observed_velocity_m_s','output_source',
           'vehicle_mass_g','ballast_g']
 SETTLE_SECONDS, SETTLE_WINDOWS = 6, 3
+HOLD_BASELINE_SECONDS = 2
 TARGET_DEPTH, HOLD_SECONDS, HOLD_DEADBAND = .20, 30, .02
+HOLD_ASCENT_SECONDS, ASCENT_LIMIT_SECONDS = 10, 5
+IMMERSION_TIMEOUT_SECONDS, RELEASE_CLEARANCE_SECONDS = 35, 10
+IMMERSION_TRIGGER_M, MIN_ARM_DEPTH_M = .04, .03
+DEPTH_HOLD_TESTS = ('hold', 'continuous', 'hold_ascent')
+# Positive effort on the installed vertical motors raises the sub.
+HOLD_DIRECTION = -1
 TEST_EFFORT = .15
-MAX_EFFORT = .50
 
 class Abort(RuntimeError):
     pass
 
 class Surfaced(Abort):
     pass
+
+def firmware_effort_limit(capabilities, mode, fallback, maximum):
+    value=re.search(rf'\b{mode}_limit=(\S+)',capabilities)
+    if value is None:
+        return fallback
+    try:
+        limit=float(value.group(1))
+    except ValueError:
+        raise Abort(f'Invalid firmware {mode} motor ceiling') from None
+    if not 0 < limit <= maximum:
+        raise Abort(f'Invalid firmware {mode} motor ceiling')
+    return limit
 
 def clamp(x, a, b):
     return max(a, min(b, x))
@@ -50,19 +69,23 @@ def identify(plus, minus, noise):
     return 1 if plus>0 else -1
 
 class Experiment:
-    def __init__(self, port, out, run=False, test="hold", settings=None, motor="all", sign=1, overrides=None, metadata=None):
+    def __init__(self, port, out, run=False, test="hold", settings=None, motor="all", sign=1, overrides=None, metadata=None, before_serial=None):
         import serial
         out.mkdir(parents=True, exist_ok=False)
         self.lock=(out.parent/'.water-test-serial.lock').open('a')
         try: fcntl.flock(self.lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError: raise Abort('Another water-test process owns the serial device')
+        if before_serial:
+            before_serial(out)
         self.test = test if run else 'check'
         self.settings = settings
         overrides = overrides or {}
         self.bench_ms = overrides.get('pulse_ms', 900)
         self.bench_limit_ms = overrides.get('bench_limit_ms', 3000)
-        self.bench_limit_power = overrides.get('bench_limit_power', 50)
+        self.bench_limit_power = overrides.get('bench_limit_power', round(100*MAX_BENCH_EFFORT))
         self.firmware_bench_max_ms = 900
+        self.firmware_bench_max_effort = MAX_EFFORT
+        self.firmware_wet_max_effort = MAX_EFFORT
         self.bench_effort = overrides.get('power', settings['bench_effort'] if settings else .25)
         self.motor = motor
         self.sign = sign
@@ -78,17 +101,25 @@ class Experiment:
         self.peaks = {}
         self.target_depth = overrides.get('depth_cm',settings['target_cm'] if settings else 100*TARGET_DEPTH)/100
         self.hold_seconds = overrides.get('duration_s',settings['hold_seconds'] if settings else HOLD_SECONDS)
+        if self.test == 'hold_ascent':
+            self.hold_seconds = HOLD_ASCENT_SECONDS
         self.deadband = settings['deadband_cm']/100 if settings else HOLD_DEADBAND
         default_direction = settings['direction_effort'] if settings else TEST_EFFORT
-        self.direction_effort = min(default_direction, overrides.get('power',MAX_EFFORT))
+        self.direction_effort = overrides.get('power',default_direction) if self.test=='direction' else default_direction
         self.hold_effort = overrides.get('power',settings['hold_effort'] if settings else TEST_EFFORT)
         self.out=out; self.run=run; self.phase='startup'; self.request=0; self.target=None; self.bias=0; self.velocity=0
         self.raw=(out/'serial.log').open('x', buffering=1)
         self.events=(out/'events.jsonl').open('x',buffering=1)
         self.csvfile=(out/'samples.csv').open('x',newline='',buffering=1)
         self.writer=csv.writer(self.csvfile); self.writer.writerow(FIELDS)
-        self.ser=serial.Serial(port,115200,timeout=.03,write_timeout=.15,exclusive=True)
+        self.ser=serial.Serial(port=None,baudrate=115200,timeout=.03,write_timeout=.15,exclusive=True)
+        # Keep the CP210x reset and boot-control lines deasserted when opening.
+        self.ser.port=port
+        self.ser.dtr=False
+        self.ser.rts=False
+        self.ser.open()
         self.start=time.monotonic(); self.last_rx=self.start; self.last_ping=0; self.last_status=0
+        camera_clock = {'start_monotonic': time.clock_gettime(time.CLOCK_MONOTONIC)} if before_serial else {}
         self.last=None; self.cap=False; self.zeroed=False; self.armed=False; self.active=False
         self.serial_fragment=b''
         self.discard_frame=False
@@ -98,9 +129,11 @@ class Experiment:
                                             'bench_effort':self.bench_effort,'bench_pulse_ms':self.bench_ms,
                                             'bench_limit_ms':self.bench_limit_ms,'bench_limit_power_pct':self.bench_limit_power,
                                             'direction_effort':self.direction_effort,'hold_effort':self.hold_effort}}
+        if self.test == 'hold_ascent':
+            self.summary['run_settings']['ascent_limit_s'] = ASCENT_LIMIT_SECONDS
         with (out/'configuration.json').open('x') as f:
             json.dump({'configuration':self.metadata,'test':self.test,'motor_direction':self.motor_signs,
-                       'settings':self.summary['run_settings']},f,indent=2)
+                       'settings':self.summary['run_settings'], **camera_clock},f,indent=2)
             f.flush()
             os.fsync(f.fileno())
     def event(self, what, **kw):
@@ -146,16 +179,20 @@ class Experiment:
         line=self.serial_fragment.decode('utf8',errors='replace').strip()
         self.serial_fragment=b''
         self.raw.write(f'{now-self.start:.4f} {line}\n')
-        if line.startswith(f'# CAP WATER4 pressure_only=1 lease_ms=750 limit={MAX_EFFORT:.2f}'):
+        capability=re.match(r'# CAP WATER4 pressure_only=1 lease_ms=750 limit=(0\.50|1\.00)(?= |$)',line)
+        if capability:
             self.cap=True
             self.suite = self.suite or 'suite=1' in line
+            fallback=float(capability.group(1))
             limit=re.search(r'bench_max_ms=(\d+)',line)
             if limit:
                 self.firmware_bench_max_ms=min(3000,int(limit.group(1)))
-        snap=re.search(r'@(\d+) ([012])'+r' (-?\d{1,2})'*5+r'(?=$|[^0-9 ])',line)
+            self.firmware_wet_max_effort=firmware_effort_limit(line,'wet',fallback,MAX_WET_EFFORT)
+            self.firmware_bench_max_effort=firmware_effort_limit(line,'bench',fallback,MAX_BENCH_EFFORT)
+        snap=re.fullmatch(r'@(\d+) ([012])'+r' (-?\d{1,3})'*5,line)
         if snap and int(snap.group(1))==self.snapshot_id:
             self.snapshot=(int(snap.group(2)),dict(zip(MOTORS,(int(v)/100 for v in snap.groups()[2:]))))
-        if '# ZERO COMPLETE' in line: self.zeroed=True
+        if line=='# ZERO COMPLETE': self.zeroed=True
         if line=='# ARMED': self.armed=True
         if line.startswith('# STOP'):
             self.armed=False
@@ -163,6 +200,8 @@ class Experiment:
                 if line.startswith('# STOP surfaced'):
                     raise Surfaced('Bar30 detected surfacing; all outputs stopped')
                 raise Abort('Firmware stopped: '+line)
+            if self.test=='hold_ascent' and self.phase in ('air_zero','await_immersion','release_clearance','settle','arming'):
+                raise Abort('Firmware stopped before the hold: '+line)
         if self.active and line.startswith('# ERROR'): raise Abort(line)
         if line.startswith('#') or not line: return None
         f=line.split(',')
@@ -170,7 +209,7 @@ class Experiment:
         try:
             ms,p,temp,d,valid,mode,target,vl,vr,*dry_outputs=map(float,f)
         except ValueError: return None
-        if not all(math.isfinite(v) and abs(v)<=MAX_EFFORT+.001 for v in dry_outputs):
+        if not all(math.isfinite(v) and abs(v)<=self.firmware_bench_max_effort+.001 for v in dry_outputs):
             raise Abort('Invalid horizontal motor telemetry')
         output={'VL':vl,'VR':vr}
         output.update(zip(('HL','HR','LAT'),dry_outputs))
@@ -183,7 +222,7 @@ class Experiment:
         if ms==self.esp_ms: return None
         self.esp_ms=ms
         self.last_rx=time.monotonic()
-        row={'t':ms/1000,'depth':d,'pressure':p,'temperature':temp,'valid':bool(valid),'vl':vl,'vr':vr}
+        row={'t':ms/1000,'depth':d,'pressure':p,'temperature':temp,'valid':bool(valid),'mode':mode,'vl':vl,'vr':vr}
         self.last=row
         observed_speed=None
         if valid:
@@ -193,8 +232,17 @@ class Experiment:
         else:
             self.depth_history.clear()
         self.append_sample(f[:7],output,'pressure_frame',observed_speed)
+        if self.suite and self.test in DEPTH_HOLD_TESTS:
+            if (self.active or (self.phase=='arming' and self.armed)) and mode!=1:
+                raise Abort('ESP32 left wet mode during the hold sequence')
+            if self.phase in ('passive_check','air_zero','launch_delay','await_immersion','release_clearance','settle'):
+                if mode!=0 or vl or vr:
+                    raise Abort('ESP32 must be idle with zero motor output before arming')
+            if self.active and max(abs(vl),abs(vr))>self.hold_effort+.001:
+                raise Abort('Reported output exceeds the selected hold power')
         if self.active and valid!=1: raise Abort('Invalid Bar30 depth data')
-        if self.active and max(abs(vl),abs(vr))>MAX_EFFORT+.001: raise Abort('Output exceeds the motor-driver ceiling')
+        if self.active and max(abs(vl),abs(vr))>self.firmware_wet_max_effort+.001:
+            raise Abort('Output exceeds the firmware wet motor ceiling')
         if self.run and self.test!='bench' and any(abs(v)>.005 for v in dry_outputs):
             raise Abort('Unexpected horizontal motor output during a wet or sensor-only test')
         return row
@@ -208,7 +256,7 @@ class Experiment:
             left=right=effort
             self.ser.write(f'DRIVE {effort:.4f}\n'.encode())
         self.commands.update(VL=left,VR=right)
-    def wait(self, seconds, drive=None):
+    def wait(self, seconds, drive=None, after_zero=False):
         end=time.monotonic()+seconds; rows=[]; last_drive=0
         while time.monotonic()<end:
             now=time.monotonic()
@@ -216,31 +264,96 @@ class Experiment:
             if drive is not None and now-last_drive>=.1:
                 self.drive(drive); last_drive=now
             row=self.tick()
-            if row: rows.append(row)
+            if row and (not after_zero or self.zeroed): rows.append(row)
         return rows
     def settle(self):
         self.phase='settle'
+        holding=self.test in DEPTH_HOLD_TESTS
+        seconds,minimum_samples=(HOLD_BASELINE_SECONDS,12) if holding else (SETTLE_SECONDS,35)
         for attempt in range(1, SETTLE_WINDOWS + 1):
-            rows=self.wait(SETTLE_SECONDS)
-            if len(rows)<35 or time.monotonic()-self.last_rx>.3:
+            rows=self.wait(seconds)
+            if len(rows)<minimum_samples or time.monotonic()-self.last_rx>.3:
                 raise Abort('Lost live Bar30 readings before arming')
             if any(row['vl'] or row['vr'] for row in rows):
                 raise Abort('Unexpected motor output during settle')
             if not all(row['valid'] for row in rows):
                 raise Abort('Invalid Bar30 reading during settle')
+            if self.test == 'hold_ascent' and any(row['depth']<MIN_ARM_DEPTH_M for row in rows):
+                raise Abort('Sub came too close to the surface during settling')
             depths=[row['depth'] for row in rows]
             depth=statistics.median(depths)
             drift=slope(rows)
             center=statistics.mean(row['t'] for row in rows)
             noise=statistics.pstdev(row['depth']-drift*(row['t']-center) for row in rows)
             reason=None
-            if noise>.008 or abs(drift)>.015:
-                reason='Sub did not settle: too much depth noise or rise/sink speed'
+            if noise>.008:
+                reason='Sub did not settle: too much depth noise'
+            elif not holding and abs(drift)>.015:
+                reason='Sub did not settle: too much rise/sink speed'
             self.event('settle_window',attempt=attempt,median_depth_m=depth,last_depth_m=depths[-1],
                        drift_m_s=drift,noise_m=noise,reason=reason)
             if reason is None:
                 return depth, drift, noise
         raise Abort(reason)
+
+    def air_zero(self):
+        self.phase='air_zero'
+        self.zeroed=False
+        self.send('ZERO')
+        # Buffered telemetry may still refer to the previous pressure zero.
+        rows=self.wait(5, after_zero=True)
+        air=[row for row in rows if row['valid']]
+        if not self.zeroed or len(air)<12: raise Abort('Air zero did not produce valid readings')
+        if max(abs(row['depth']) for row in air)>.015:
+            raise Abort('Air-zero readings were unstable')
+        self.summary['air_zero_mbar']=statistics.median(row['pressure']-row['depth']*(997*9.80665)/100 for row in air)
+
+    def autonomous_launch(self):
+        self.phase='await_immersion'
+        self.event('AIR ZERO COMPLETE: lower the level sub to the target depth, release it and keep clear',
+                   immersion_timeout_s=IMMERSION_TIMEOUT_SECONDS, clearance_seconds=RELEASE_CLEARANCE_SECONDS)
+        deadline=time.monotonic()+IMMERSION_TIMEOUT_SECONDS
+        consecutive=0
+        previous=None
+        while time.monotonic()<deadline:
+            row=self.tick()
+            if row is None:
+                continue
+            if row['vl'] or row['vr']:
+                raise Abort('Unexpected motor output while waiting for immersion')
+            if previous is not None and row['t']-previous>.4:
+                consecutive=0
+            previous=row['t']
+            consecutive=consecutive+1 if row['valid'] and row['depth']>=IMMERSION_TRIGGER_M else 0
+            if consecutive>=10:
+                break
+        else:
+            raise Abort('No sustained immersion after air zero; start the test again')
+
+        self.phase='release_clearance'
+        self.event('immersion_confirmed',depth_m=row['depth'],clearance_seconds=RELEASE_CLEARANCE_SECONDS)
+        deadline=time.monotonic()+RELEASE_CLEARANCE_SECONDS
+        while time.monotonic()<deadline:
+            if time.monotonic()-self.last_rx>.4:
+                raise Abort('Lost live Bar30 readings before arming')
+            row=self.tick()
+            if row is None:
+                continue
+            if row['vl'] or row['vr']:
+                raise Abort('Unexpected motor output during release clearance')
+            if not row['valid'] or row['depth']<MIN_ARM_DEPTH_M:
+                raise Abort('Sub came too close to the surface or lost valid depth before settling')
+
+    def timed_launch(self):
+        self.event('AIR ZERO COMPLETE: lower the level sub, release with about 10 seconds left, and keep clear',
+                   launch_seconds=35,release_at_seconds_remaining=10)
+        self.phase='launch_delay'
+        submerged_run=0
+        for row in self.wait(35):
+            submerged_run=submerged_run+1 if row['valid'] and row['depth']>=.02 else 0
+            if submerged_run>=10:
+                return
+        raise Abort('No sustained pressure increase during launch; lower the sub before the countdown expires')
 
     def begin(self):
         self.wait(4)
@@ -250,6 +363,17 @@ class Experiment:
         if self.test=='bench':
             self.bench_test()
             return
+        if self.test in DEPTH_HOLD_TESTS:
+            wet_effort=self.hold_effort
+        elif self.test=='direction':
+            wet_effort=self.direction_effort
+        elif self.test in ('rise','dive'):
+            wet_effort=self.settings['travel_effort']
+        else:
+            wet_effort=0
+        if wet_effort>self.firmware_wet_max_effort:
+            raise Abort(f'ESP32 supports up to {self.firmware_wet_max_effort:.0%} wet motor power. '
+                        'Select a lower power or install matching ESP32 firmware.')
         self.phase='passive_check'
         rows=self.wait(2)
         if len(rows)<12 or time.monotonic()-self.last_rx>.3:
@@ -259,30 +383,18 @@ class Experiment:
         pressures=[row['pressure'] for row in rows]
         self.summary.update(passive_samples=len(rows),pressure_median_mbar=statistics.median(pressures),
                             temperature_median_c=statistics.median(row['temperature'] for row in rows),
-                            pressure_only=True,max_motor_effort=MAX_EFFORT)
+                            pressure_only=True,max_motor_effort=self.firmware_wet_max_effort)
         if self.test=='sensors':
             self.sensor_live()
             return
         if not self.run:
             return
         self.send('STOP'); self.wait(.2)
-        self.phase='air_zero'; self.send('ZERO'); rows=self.wait(5)
-        air=[row for row in rows if row['valid']]
-        if not self.zeroed or len(air)<12: raise Abort('Air zero did not produce valid readings')
-        if max(abs(row['depth']) for row in air)>.015:
-            raise Abort('Air-zero readings were unstable')
-        self.summary['air_zero_mbar']=statistics.median(row['pressure']-row['depth']*(997*9.80665)/100 for row in air)
-        self.event('AIR ZERO COMPLETE: lower the level sub, release with about 10 seconds left, and keep clear',
-                   launch_seconds=35,release_at_seconds_remaining=10)
-        self.phase='launch_delay'; launch_rows=self.wait(35)
-        # Confirm the vehicle entered the water once. It can surface again later.
-        submerged_run=0
-        for row in launch_rows:
-            submerged_run=submerged_run+1 if row['valid'] and row['depth']>=.02 else 0
-            if submerged_run>=10:
-                break
+        self.air_zero()
+        if self.test == 'hold_ascent':
+            self.autonomous_launch()
         else:
-            raise Abort('No sustained pressure increase during launch; lower the sub before the countdown expires')
+            self.timed_launch()
         if self.test=='log':
             self.phase='passive_water_log'
             samples=self.wait(30)
@@ -291,34 +403,48 @@ class Experiment:
                 raise Abort('Too few valid readings during the motors-off log')
             self.summary.update(log_samples=len(depths), min_depth_m=min(depths), max_depth_m=max(depths))
             return
-        if self.test in ('rise','dive') and self.saved_direction() is None:
-            raise Abort('Run the hands-off Direction check first; rise and dive need verified polarity')
+        if self.test in ('rise','dive'):
+            direction=self.saved_direction()
+            if direction is None:
+                raise Abort('Run the hands-off Direction check first; rise and dive need verified polarity')
         depth,drift,noise=self.settle()
-        if self.test in ('hold','continuous'):
+        if self.test in DEPTH_HOLD_TESTS:
             self.target=self.target_depth
-            self.summary['target_m']=self.target
+            self.summary.update(target_m=self.target,hold_effort=self.hold_effort,
+                                positive_command_deepens=HOLD_DIRECTION==1,
+                                direction_source='installed_motor_polarity')
         self.summary.update(start_depth_m=depth,noise_m=noise,initial_drift_m_s=drift)
-        if self.test in ('hold','continuous'):
-            self.summary.update(hold_effort=self.hold_effort,direction_effort=self.direction_effort)
         self.event('baseline',**self.summary)
+        self.phase='arming'
+        self.armed=False
         self.send('ARM LIVE' if self.test=='continuous' or (self.test=='hold' and self.hold_seconds>90) else 'ARM')
         self.wait(.25)
         if not self.armed: raise Abort('ESP32 refused to arm; the Bar30 must be submerged and reporting valid depth')
         self.active=True
         try:
-            direction=self.saved_direction() if self.test in ('rise','dive','hold','continuous') and self.settings else None
-            if direction is None:
-                direction=self.verify_direction(noise)
             if self.test in ('rise','dive'):
                 self.travel(direction)
-            elif self.test in ('hold','continuous'):
+            elif self.test in DEPTH_HOLD_TESTS:
                 self.live=self.test=='continuous'
-                self.hold_depth(direction, noise)
+                self.hold_depth(HOLD_DIRECTION, noise)
+                if self.test == 'hold_ascent':
+                    self.final_ascent(HOLD_DIRECTION)
+            else:
+                self.verify_direction(noise)
         except Surfaced:
-            self.summary['end_reason']='surfaced'
-            self.event('surfaced')
+            self.summary.update(end_reason='surfaced',end_phase=self.phase)
+            self.event('surfaced',phase=self.phase)
         self.active=False; self.request=0; self.send('STOP')
-        self.phase='final_motors_off'; self.wait(3)
+        self.phase='final_motors_off'; stopped=self.wait(3)
+        if self.test == 'hold_ascent':
+            mode,outputs=self.read_motor_snapshot()
+            if (self.armed or len(stopped)<3 or time.monotonic()-self.last_rx>.3 or
+                any(row['mode'] or row['vl'] or row['vr'] for row in stopped[-3:]) or
+                mode or any(outputs.values())):
+                raise Abort('Could not confirm idle mode and zero output on all five motors')
+            self.summary['stop_verified']=True
+            if self.summary.get('end_reason')=='surfaced' and self.summary['end_phase']!='final_ascent':
+                raise Abort('Surfaced before the final ascent; the 10-second hold did not finish')
     def sensor_live(self):
         """Stream pressure with the motor path closed. The panel may request air-zero."""
         self.send('STOP')
@@ -359,6 +485,8 @@ class Experiment:
 
     def bench_sample(self):
         mode, output=self.read_motor_snapshot()
+        if any(abs(pwm)>self.firmware_bench_max_effort+.005 for pwm in output.values()):
+            raise Abort('Reported output exceeds the firmware bench motor ceiling')
         self.append_sample(['','','','','0',mode,''],output,'motor_snapshot')
         return mode,output
 
@@ -378,6 +506,10 @@ class Experiment:
             raise Abort(f'The installed ESP32 firmware allows pulses up to {self.firmware_bench_max_ms} ms. Update it for longer pulses.')
         if self.bench_ms>self.bench_limit_ms or self.bench_effort>self.bench_limit_power/100:
             raise Abort('The requested bench pulse exceeds your manual limit')
+        if self.bench_effort>self.firmware_bench_max_effort:
+            raise Abort(f'ESP32 supports up to {self.firmware_bench_max_effort:.0%} bench motor power. '
+                        'Select a lower power or install matching ESP32 firmware.')
+        self.summary['max_motor_effort']=self.firmware_bench_max_effort
         self.phase='bench'
         self.send('STOP')
         self.wait(.25)
@@ -516,6 +648,18 @@ class Experiment:
                                     hold_rmse_m=math.sqrt(sum_squares/count),hold_max_error_m=max_error,
                                     hold_fraction_in_band=in_band/count)
 
+    def final_ascent(self, direction):
+        self.phase='final_ascent'
+        self.target=None
+        effort=-direction*self.hold_effort
+        self.event('ascent_started',effort=effort,duration_limit_s=ASCENT_LIMIT_SECONDS)
+        started=time.monotonic()
+        try:
+            self.wait(ASCENT_LIMIT_SECONDS,drive=effort)
+        finally:
+            self.summary['ascent_elapsed_s']=time.monotonic()-started
+        self.summary.update(end_reason='ascent_time_limit',end_phase=self.phase)
+
     def finish(self, error=None):
         self.active=False
         try: self.send('STOP')
@@ -534,6 +678,7 @@ def main():
     p.add_argument('--port',default='/dev/ttyUSB0'); p.add_argument('--output',type=Path,required=True)
     p.add_argument('--run',action='store_true'); p.add_argument('--confirm-zero-in-air',action='store_true')
     p.add_argument('--test',choices=TESTS,default='hold')
+    p.add_argument('--record-camera',action='store_true')
     p.add_argument('--settings',type=Path)
     p.add_argument('--motor',choices=('all',*MOTORS),default='all')
     p.add_argument('--sign',type=int,choices=(-1,1),default=1)
@@ -543,12 +688,16 @@ def main():
     p.add_argument('--depth-cm',type=int,choices=range(8,46),metavar='8–45')
     p.add_argument('--pulse-ms',type=int,choices=range(300,3001),metavar='300–3000')
     p.add_argument('--bench-limit-ms',type=int,choices=range(300,3001),metavar='300–3000',default=3000)
-    p.add_argument('--bench-limit-power',type=int,choices=range(5,51),metavar='5–50',default=50)
+    max_bench_pct=int(100*MAX_BENCH_EFFORT)
+    p.add_argument('--bench-limit-power',type=int,choices=range(5,max_bench_pct+1),
+                   metavar=f'5–{max_bench_pct}',default=max_bench_pct)
     p.add_argument('--label',default='')
     p.add_argument('--notes',default='')
     p.add_argument('--vehicle-mass-g',type=float)
     p.add_argument('--ballast-g',type=float)
     a=p.parse_args()
+    if a.record_camera and not (a.run and a.test=='hold_ascent'):
+        p.error('Camera recording requires a confirmed hold-and-ascent run')
     if len(a.label)>48 or len(a.notes)>240:
         p.error('Configuration label and notes are limited to 48 and 240 characters')
     for value in (a.vehicle_mass_g,a.ballast_g):
@@ -556,11 +705,16 @@ def main():
             p.error('Mass and ballast must be between 0 and 50000 g')
     metadata={key:value for key,value in {'label':a.label.strip(),'notes':a.notes.strip(),
         'vehicle_mass_g':a.vehicle_mass_g,'ballast_g':a.ballast_g}.items() if value not in ('',None)}
-    power_limit=a.bench_limit_power if a.test=='bench' else 50
+    if a.test=='bench':
+        power_limit=a.bench_limit_power
+    else:
+        power_limit=round(100*MAX_WET_EFFORT)
     if a.test=='bench' and (a.pulse_ms or 900)>a.bench_limit_ms:
         p.error('Pulse duration exceeds your bench limit')
     if a.power_pct is not None and not 5<=a.power_pct<=power_limit:
         p.error(f'Power must be between 5 and {power_limit} percent')
+    if a.test=='hold_ascent' and a.duration_s is not None:
+        p.error('Hold and ascend has a fixed 10-second hold')
     overrides={name:value for name,value in {
         'power':a.power_pct/100 if a.power_pct is not None else None,
         'duration_s':a.duration_s,'depth_cm':a.depth_cm,'pulse_ms':a.pulse_ms,
@@ -579,9 +733,21 @@ def main():
     def terminate(signum, frame):
         raise Abort("Terminated by operator/service")
     signal.signal(signal.SIGTERM,terminate)
-    exp=Experiment(a.port,a.output,a.run,a.test,settings,a.motor,a.sign,overrides,metadata); err=None
-    try: exp.begin()
-    except BaseException as e: err=e
-    finally: exp.finish(err)
+    with ExitStack() as resources:
+        before_serial=None
+        if a.record_camera:
+            from camera_record import record_with_hold, save_json
+
+            def before_serial(directory):
+                try:
+                    resources.enter_context(record_with_hold(directory))
+                except (Abort, OSError, RuntimeError) as error:
+                    save_json(directory/'summary.json', {'status':'aborted', 'test':a.test, 'error':str(error)})
+                    raise
+        exp=Experiment(a.port,a.output,a.run,a.test,settings,a.motor,a.sign,overrides,metadata,before_serial)
+        err=None
+        try: exp.begin()
+        except BaseException as e: err=e
+        finally: exp.finish(err)
     if err: raise SystemExit(str(err))
 if __name__=='__main__': main()

@@ -30,9 +30,9 @@ int main(){
  sensorOK=true;send("INIT");zero();arm();drive();send("STOP");assert(!armed && fakeDuty[0]==0);
  sensorPressure=1013.25f;pingtick();arm();drive();send("STOP");assert(!armed && fakeDuty[0]==0);
  arm();
- for(int i=0;i<24;++i){send("DRIVE 0.50");pingtick();}
- assert(armed && vertical[0].actual()>.49f && vertical[1].actual()>.49f && vertical[0].actual()<=BENCH_MAX_EFFORT);
- send("DRIVE 0.51");assert(!armed && fakeDuty[0]==0 && fakeDuty[1]==0);
+ for(int i=0;i<45;++i){send("DRIVE 1.00");pingtick();}
+ assert(armed && fakeDuty[0]==(1u<<PWM_BITS)-1 && fakeDuty[1]==(1u<<PWM_BITS)-1);
+ send("DRIVE 1.01");assert(!armed && fakeDuty[0]==0 && fakeDuty[1]==0);
 #else
  sensorOK=true;send("INIT");zero();arm();drive();fakeAccel[0]=180;fakeAccel[2]=180;pingtick();assert(!armed && fakeDuty[0]==0); // tilt
  fakeAccel[0]=0;fakeAccel[2]=256;pingtick();arm();drive();wireOkay=false;pingtick();assert(!armed && fakeDuty[0]==0); // lost IMU

@@ -55,7 +55,7 @@ import sys
 from test_suite_settings import load_settings
 settings = Path(sys.argv[1])
 load_settings(settings)
-for filename in ('water_test.py', 'panel/server.py'):
+for filename in ('water_test.py', 'camera_record.py', 'panel/server.py'):
     source = settings.parent / filename
     ast.parse(source.read_text(), filename=str(source))
 PY

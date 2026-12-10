@@ -17,9 +17,9 @@ The new source is independent of existing pitch/heave modes. Do not use the old 
 
 - Use a slack retrieval line and keep hands clear while the motors can run.
 - Use a level starting pose. Aim for 20 cm (about 8 inches) above the sensing face.
-- The launch check requires a sustained pressure rise during lowering. After that,
-  motor pulses are permitted at any measured depth. The two direction checks must
-  agree before closed-loop hold, including if the sub settles near the surface or floor.
+- The launch check requires a sustained pressure rise during lowering. Hold uses the
+  installed vertical motor polarity: forward commands raise the sub. Confirm the
+  current setup matches this after any vertical propulsion change.
 - First perform the passive software/sensor check and a motors-disconnected rehearsal.
   Desktop tests do not establish physical motor direction or stop behavior.
 - No other process may open /dev/ttyUSB0. Opening serial can reset ESP32.
@@ -32,7 +32,7 @@ The Pi needs Python 3 with pyserial. The Mac panel uses your existing SSH key.
 ```sh
 export WATER_TEST_PI='<pi-user>@<pi-address>'
 ssh "$WATER_TEST_PI" 'mkdir -p ~/water-test/current ~/water-test/panel'
-rsync -av tools/water_test.py tools/launch_water_test.py "$WATER_TEST_PI":~/water-test/current/
+rsync -av tools/water_test.py tools/test_suite_settings.py tools/launch_water_test.py "$WATER_TEST_PI":~/water-test/current/
 rsync -av tools/water_panel/ "$WATER_TEST_PI":~/water-test/panel/
 ./"Open Water Test.command"
 ```
@@ -67,17 +67,15 @@ release with about 10 seconds left on the 35-second countdown. Keep the retrieva
 and hands clear after release. The countdown and settling checks continue if SSH drops.
 Do not disconnect Pi/ESP32 power during the experiment.
 
-Sequence: 6 s handshake, 5 s dry air zero, 35 s launch countdown and up to 18 s
-to settle with motors off. Two pairs of short ±15% pulses, with opposite ordering,
-must agree on thrust direction. Keep hands off for the entire settle, pulse and hold
-sequence. A person pushing or holding the sub invalidates the response measurements.
+Sequence: 6 s handshake, 5 s dry air zero, 35 s launch countdown and a 2 s
+motors-off baseline. The runner can retry a noisy baseline twice. Steady rise or
+sink is allowed. Keep hands off through the baseline and hold.
 The controller then holds a fixed 20 cm target for 30 s using short corrections and
 coast periods. The initial deadband is ±2 cm and can grow if measured pressure noise
-is larger. An inconclusive direction check ends the run before feedback. No thrust or
-drift estimates from the prior manually assisted run are used.
+is larger.
 
-Stop on a firmware fault, invalid/stale telemetry, ambiguous response, >8 mm baseline
-noise, or >1.5 cm/s passive drift before arming. The motor driver limits commands to ±50%, and the current test requests
+Stop on a firmware fault, invalid or stale telemetry, or persistent baseline noise
+above 8 mm. Updated firmware accepts up to ±100% PWM, and this standalone test requests
 ±15% pulses. Host DRIVE expires at 350 ms, heartbeat at 750 ms, and pressure freshness at 350 ms. ESP32 watchdog is 2 s, session
 limit 150 s, Pi overall limit 145 s. No automatic rearm after a fault, reboot, or power loss.
 The pressure-only mode does not detect excessive tilt.
@@ -95,7 +93,7 @@ Retrieve using the line after ~2 minutes. Reconnect using your Pi’s SSH destin
 Do not assume Wi-Fi will work underwater. Results live under ~/water-test/results/run-UNIQUE:
 samples.csv, serial.log, events.jsonl, summary.json. Live logs are line-flushed and fsynced
 at normal completion/handled abort; abrupt power loss can lose buffered data or corrupt storage.
-The summary reports the run status, direction checks and, when available, hold errors and fraction of readings within the deadband.
+The summary reports the run status, polarity source and, when available, hold errors and fraction of readings within the deadband.
 CSV contains raw pressure, temperature, depth, validity, reported VL/VR outputs, host command,
 host target, hover bias and filtered velocity. No battery telemetry is available in this mode.
 Serial includes firmware status. The summary includes the estimated

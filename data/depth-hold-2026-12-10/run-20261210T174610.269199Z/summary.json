@@ -1,0 +1,52 @@
+{
+  "status": "completed",
+  "run": true,
+  "test": "continuous",
+  "motor_direction": {
+    "HL": 1,
+    "HR": 1,
+    "VL": 1,
+    "VR": 1,
+    "LAT": 1
+  },
+  "configuration": {},
+  "run_settings": {
+    "target_cm": 30.0,
+    "hold_seconds": 30,
+    "bench_effort": 0.8,
+    "bench_pulse_ms": 900,
+    "bench_limit_ms": 3000,
+    "bench_limit_power_pct": 100,
+    "direction_effort": 0.25,
+    "hold_effort": 0.8
+  },
+  "passive_samples": 20,
+  "pressure_median_mbar": 1022.8,
+  "temperature_median_c": 20.19,
+  "pressure_only": true,
+  "max_motor_effort": 1.0,
+  "air_zero_mbar": 1022.83210389663,
+  "target_m": 0.3,
+  "hold_effort": 0.8,
+  "positive_command_deepens": false,
+  "direction_source": "installed_motor_polarity",
+  "start_depth_m": 0.29577,
+  "noise_m": 0.0027274626169881116,
+  "initial_drift_m_s": -0.004167443609022572,
+  "hold_samples": 2663,
+  "hold_pulses": 186,
+  "hold_deadband_m": 0.02,
+  "hold_rmse_m": 0.06329065257656447,
+  "hold_max_error_m": 0.28498999999999997,
+  "hold_fraction_in_band": 0.06533984228313931,
+  "end_reason": "surfaced",
+  "end_phase": "depth_hold",
+  "error": null,
+  "peak_reported_effort": {
+    "VL": 0.305,
+    "VR": 0.305,
+    "HL": 0,
+    "HR": 0,
+    "LAT": 0
+  }
+}

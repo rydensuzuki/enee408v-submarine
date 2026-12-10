@@ -12,6 +12,7 @@ namespace {
 enum class Mode { Idle, Wet, Bench };
 constexpr uint32_t LeaseMs = 750, DriveMs = 350, BenchMs = MAX_PULSE_MS, SessionMs = 150000;
 constexpr float ArmDepthM = .03f, SurfaceStopM = .015f;
+constexpr float WetMaxEffort = WATER_MAX_EFFORT, BenchMaxEffort = WATER_MAX_EFFORT;
 MS5837 sensor;
 MotorDriver motors[5];
 bench::LineReader reader;
@@ -38,14 +39,15 @@ void initPressure() {
 }
 
 void status() {
-    Serial.printf("# CAP WATER4 pressure_only=1 lease_ms=750 limit=%.2f suite=1 telemetry=2 bench_max_ms=%lu\n",
-                  BENCH_MAX_EFFORT, static_cast<unsigned long>(BenchMs));
+    // The legacy limit field is the fallback for runners that predate per-mode limits.
+    Serial.printf("# CAP WATER4 pressure_only=1 lease_ms=750 limit=%.2f suite=1 telemetry=2 bench_max_ms=%lu wet_limit=%.2f bench_limit=%.2f\n",
+                  BENCH_MAX_EFFORT, static_cast<unsigned long>(BenchMs), WetMaxEffort, BenchMaxEffort);
     Serial.printf("# armed=%d mode=%d zeroed=%d sensor=%d\n",
                   mode != Mode::Idle, int(mode), zeroed, sensorReady);
 }
 
-bool effort(const char* token, float& value) {
-    return bench::number(token, value) && fabsf(value) <= BENCH_MAX_EFFORT;
+bool effort(const char* token, float& value, float limit) {
+    return bench::number(token, value) && fabsf(value) <= limit;
 }
 
 void command(char* line) {
@@ -91,20 +93,21 @@ void command(char* line) {
     }
     if (mode == Mode::Wet && leased && (count == 2 || count == 3) && !strcmp(action, "DRIVE")) {
         float left, right;
-        if (!effort(tokens[1], left) || (count == 3 && !effort(tokens[2], right))) {
+        if (!effort(tokens[1], left, WetMaxEffort) || (count == 3 && !effort(tokens[2], right, WetMaxEffort))) {
             stop("invalid wet effort"); return;
         }
-        motors[2].set(left); motors[3].set(count == 3 ? right : left);
+        motors[2].set(left, WetMaxEffort);
+        motors[3].set(count == 3 ? right : left, WetMaxEffort);
         lastDrive = now; driving = true; return;
     }
     if (mode == Mode::Idle && !zeroing && driversReady && leased && count == 4 && !strcmp(action, "BENCH")) {
         const int channel = bench::motorId(tokens[1]);
         float value;
-        if (channel < 0 || !effort(tokens[2], value) || !bench::duration(tokens[3], BenchMs, pulseLength)) {
+        if (channel < 0 || !effort(tokens[2], value, BenchMaxEffort) || !bench::duration(tokens[3], BenchMs, pulseLength)) {
             stop("invalid bench pulse"); return;
         }
         mode = Mode::Bench; pulseAt = now;
-        motors[channel].set(value); return;
+        motors[channel].set(value, BenchMaxEffort); return;
     }
     stop("command refused");
 }

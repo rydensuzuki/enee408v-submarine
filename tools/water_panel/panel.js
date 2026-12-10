@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const pages = ['motors', 'sensors', 'heave'];
+const pages = ['motors', 'sensors', 'heave', 'camera'];
 let page = 'motors';
 let state;
 let local = {};
@@ -45,36 +45,61 @@ function controls() {
   $('zero').disabled = !sensor || blocked || !state?.telemetry;
   $('start-hold').disabled = !canStart || !$('wet-ready').checked;
   $('direction').disabled = $('start-hold').disabled;
+  $('hold-ascent').hidden = !state?.hold_ascent_available;
+  $('hold-ascent').disabled = $('start-hold').disabled || !state?.hold_ascent_available;
+  $('camera-dry').disabled = !state?.camera_available || state.busy || blocked;
+  $('camera-hold').disabled = $('hold-ascent').disabled || !state?.camera_available;
+  $('power').max = state?.depth_hold_max_power_pct ?? 50;
+  const benchLimit = $('bench-max-power');
+  benchLimit.max = state?.bench_max_power_pct ?? 50;
+  if (state && !benchLimit.dataset.custom) benchLimit.value = benchLimit.max;
+  applyBenchLimits();
   $('duration').disabled = $('continuous').checked;
 }
 
 function runMessage(data) {
   if (!data) return 'When the Pi is back above water, reconnect to recover results.';
   if (data.console !== 2) return 'Click Upload Pi code to enable these controls on this Pi.';
+  if (data.test==='camera') return data.active ? 'Dry camera checkout. Motors off.' :
+    (data.summary?.error || (data.summary?.end_reason==='operator_stop' ? 'Dry recording stopped.' : 'Dry camera checkout finished.'));
   if (!data.usb) return 'ESP32 USB is not detected.';
   if (!data.active) {
     const result = data.summary;
     if (!result) return 'No test running.';
     if (result.error) return 'Stopped · ' + result.error;
+    if (result.end_reason === 'surfaced' && result.end_phase?.startsWith('direction_')) {
+      return 'Surfaced during the direction check. Depth hold never started.';
+    }
     if (result.end_reason === 'surfaced') return 'Stopped and disarmed on surfacing.';
+    if (result.end_reason === 'ascent_time_limit') return 'Ascent time limit reached. Motors disarmed.';
     if (data.test === 'bench') return 'Bench pulse finished.';
     return 'Test complete.';
   }
   if (data.test === 'bench') return 'Bench pulse running · keep clear.';
   if (data.test === 'sensors') return 'Bar30 live · all motors off.';
+  if (data.phase === 'await_immersion') return 'Air zero complete. Lower the sub to the target depth, release level and keep clear.';
+  if (data.phase === 'release_clearance') return 'Immersion detected. Motors off while you release the sub and clear the tank.';
   if (data.seconds > 10) return 'Lower and hold level · ' + data.seconds + ' s until release countdown ends.';
   if (data.seconds > 0) return 'Release the sub now · ' + data.seconds + ' s remaining.';
   if (data.seconds === null) return 'Keep the Bar30 in air while it zeroes.';
-  if (data.phase === 'settle') return 'Settling with motors off.';
+  if (data.phase === 'settle') return 'Recording the motors-off baseline.';
   if (data.phase?.startsWith('direction_')) return 'Checking vertical thrust direction.';
   if (data.phase === 'depth_hold') return 'Holding target depth.';
+  if (data.phase === 'final_ascent') return 'Ascending at the selected max power.';
+  if (data.phase === 'final_motors_off') return 'Checking that motor outputs are off.';
   return 'Test running on the Pi.';
 }
 
 function display(data) {
   state = data;
+  if (!data) loaded = '';
   $('status').textContent = data ? 'Pi connected' : 'Pi disconnected';
   $('run-status').textContent = runMessage(data);
+  const camera = data?.camera;
+  $('camera-status').textContent = camera?.error || ({starting:'Starting camera…',recording:'Camera recording on Pi.',saved:'Camera recording saved.'}[camera?.status] || '');
+  const preview=$('camera-preview');
+  preview.hidden=!(page==='camera' && data?.active && data.test==='camera' && data.preview_available);
+  if (!preview.hidden) preview.src='/preview.jpg?run='+encodeURIComponent(data.run)+'&t='+Date.now();
   const live = data?.telemetry;
   const outputs = data?.motor_outputs;
   $('live-output').textContent = outputs ? 'Reported PWM · '+Object.entries(outputs)
@@ -109,6 +134,7 @@ async function poll() {
     const prior=state;
     try { display(await request('/api/status')); }
     catch { display(undefined); }
+    if (!$('runs').value) setRecording('',false);
     if ($('runs').value && ($('runs').value!==loaded || (prior?.active && !state?.active))) await result();
   } catch (error) {
     $('error').textContent=error.message;
@@ -124,7 +150,7 @@ async function action(path, values={}, headers={}) {
   $('error').textContent='';
   controls();
   try {
-    if (path==='/api/start') {
+    if (path==='/api/start' && values.test!=='camera') {
       const inputs = {label:'setup-label',mass:'setup-mass',ballast:'setup-ballast',notes:'setup-notes'};
       for (const [name,id] of Object.entries(inputs)) {
         if (!$(id).checkValidity()) {
@@ -136,10 +162,10 @@ async function action(path, values={}, headers={}) {
       }
     }
     const query = new URLSearchParams(values).toString();
+    if (path==='/api/start' && values.test!=='bench') $('wet-ready').checked=false;
     const data = await request(path+(query?'?'+query:''),'POST',headers);
     if (path==='/api/start') {
       followRun=data.run;
-      if (values.test!=='bench') $('wet-ready').checked=false;
     }
     if (path.startsWith('/api/')) display(data);
     else if (data.accepted) local.busy=true;
@@ -163,9 +189,10 @@ function maintain(name) {
   return action('/local/'+name,{pi:$('pi').value,settings:$('upload-settings').checked?'1':'0'},isolated?{'X-Motor-Power':'isolated'}:{});
 }
 
-function startHeave(directionOnly=false) {
-  if (!$('wet-ready').checked || !$('heave-form').reportValidity()) return;
-  const test=directionOnly?'direction':($('continuous').checked?'continuous':'hold');
+function startHeave(test) {
+  if (!$('wet-ready').checked || !$('depth').reportValidity() || !$('power').reportValidity()) return;
+  if (test==='hold' && !$('duration').reportValidity()) return;
+  if (test==='hold_ascent' && !state?.hold_ascent_available) return;
   const values={test, depth:$('depth').value, power:$('power').value};
   if (test==='hold') values.duration=$('duration').value;
   return action('/api/start',values,{'X-Air-Zero':'confirmed'});
@@ -219,23 +246,49 @@ function draw() {
     $('result-motor').value=motorChannels[idx];
   }
   const points=motorTrace.map(p=>[p[0],p[1][idx],p[2][idx]]);
-  trend($('motor-chart'),points,.50,-.50,[-.5,-.25,0,.25,.5],
+  const scale=points.some(([,reported,commanded])=>Math.abs(reported)>.5 || Math.abs(commanded)>.5) ? 1 : .5;
+  trend($('motor-chart'),points,scale,-scale,[-scale,-scale/2,0,scale/2,scale],
         motorChannels[idx]+' PWM · dashed: command','%');
 }
 
+let runnerStartInVideo=null;
+function setRecording(name, available, offset=null) {
+  const video=$('recording');
+  runnerStartInVideo=offset;
+  const src=available ? '/camera.mp4?run='+encodeURIComponent(name) : null;
+  if (video.getAttribute('src')!==src) {
+    if (src) video.setAttribute('src',src);
+    else video.removeAttribute('src');
+    video.load();
+  }
+  video.hidden=!src;
+  videoDepth();
+}
+
+function videoDepth() {
+  const video=$('recording');
+  const t=video.currentTime-runnerStartInVideo;
+  const row=plotted.reduce((best,p)=>Math.abs(p[0]-t)<Math.abs((best?.[0] ?? Infinity)-t) ? p : best,null);
+  $('video-depth').textContent= !video.hidden && Number.isFinite(runnerStartInVideo) && row &&
+    Math.abs(row[0]-t)<.5 && Number.isFinite(row[1]) ? 'Depth at playhead · '+(row[1]*100).toFixed(1)+' cm' : '';
+}
+$('recording').addEventListener('timeupdate',videoDepth);
+
 async function result() {
   const name=$('runs').value;
+  if (name!==loaded) setRecording('',false);
   if (!name) return;
   try {
     const data=await request('/api/result?run='+encodeURIComponent(name));
     if ($('runs').value!==name) return;
     loaded=name; plotted=data.points;
     motorTrace=data.motor_points || [];
+    setRecording(name,data.video,data.camera?.runner_start_in_video_s);
     draw();
     const s=data.summary;
     const parts=[];
-    if (!s) parts.push('Recording…');
-    else {
+    if (!s && !data.camera?.error) parts.push('Recording…');
+    if (s) {
       if (s.error) parts.push(s.error);
       if (s.motor_pulses) parts.push(s.motor_pulses.map(p=>p.motor+' '+Math.round(p.reported*100)+'% peak PWM').join(', ')+'.');
       if (Number.isFinite(s.initial_drift_m_s)) parts.push('Motors-off drift '+(100*s.initial_drift_m_s).toFixed(2)+' cm/s (positive is deeper).');
@@ -245,8 +298,12 @@ async function result() {
       if (setup.length) parts.push(setup.join(' · ')+'.');
       if (typeof s.positive_command_deepens==='boolean') parts.push('Forward thrust '+(s.positive_command_deepens?'deepens':'raises')+' the sub.');
       if (Number.isFinite(s.hold_rmse_m)) parts.push('Target '+(s.target_m*100).toFixed(1)+' cm · RMS error '+(s.hold_rmse_m*100).toFixed(1)+' cm.');
-      if (s.end_reason==='surfaced') parts.push('Stopped on surfacing.');
+      if (Number.isFinite(s.ascent_elapsed_s)) parts.push('Ascent '+s.ascent_elapsed_s.toFixed(1)+' s.');
+      if (s.end_reason==='surfaced') parts.push(s.end_phase?.startsWith('direction_')
+        ? 'Surfaced during the direction check. Depth hold never started.' : 'Stopped on surfacing.');
+      if (s.stop_verified) parts.push('Disarm and zero motor output confirmed.');
     }
+    if (data.camera?.error && data.camera.error!==s?.error) parts.push(data.camera.error);
     if (data.sample_count) parts.push(data.sample_count+' samples.');
     const range=data.pressure_range;
     if (range && Number.isFinite(range[0])) parts.push('Pressure '+range.map(p=>p.toFixed(2)).join('–')+' mbar.');
@@ -269,13 +326,20 @@ $('connect').addEventListener('click',()=>connect());
 $('reconnect').addEventListener('click',()=>connect(true));
 function applyBenchLimits() {
   for (const [limit,setting] of [['bench-max-power','bench-power'],['bench-max-pulse','pulse']]) {
-    if (!$(limit).checkValidity()) continue;
-    $(setting).max=$(limit).value;
-    if (Number($(setting).value)>Number($(limit).value)) $(setting).value=$(limit).value;
+    const maximum=$(limit).checkValidity() ? $(limit).value : $(limit).max;
+    $(setting).max=maximum;
+    if (Number($(setting).value)>Number(maximum)) $(setting).value=maximum;
   }
 }
 for (const id of ['bench-max-power','bench-max-pulse']) {
-  try { $(id).value=localStorage.getItem('submarine:'+id) || $(id).value; } catch {}
+  try {
+    const saved=localStorage.getItem('submarine:'+id);
+    if (saved) {
+      $(id).value=saved;
+      $(id).dataset.custom='1';
+    }
+  } catch {}
+  $(id).addEventListener('input',()=>{ $(id).dataset.custom='1'; });
   $(id).addEventListener('change',()=>{
     if ($(id).checkValidity()) {
       try { localStorage.setItem('submarine:'+id,$(id).value); } catch {}
@@ -292,8 +356,14 @@ $('motor-form').addEventListener('submit',event=>{
                        max_power:$('bench-max-power').value,max_pulse:$('bench-max-pulse').value},
          {'X-Air-Zero':'confirmed'});
 });
-$('heave-form').addEventListener('submit',event=>{ event.preventDefault(); startHeave(); });
-$('direction').addEventListener('click',()=>startHeave(true));
+$('heave-form').addEventListener('submit',event=>{
+  event.preventDefault();
+  startHeave($('continuous').checked ? 'continuous' : 'hold');
+});
+$('camera-dry').addEventListener('click',()=>action('/api/start',{test:'camera'}));
+$('camera-hold').addEventListener('click',()=>startHeave('camera_hold'));
+$('direction').addEventListener('click',()=>startHeave('direction'));
+$('hold-ascent').addEventListener('click',()=>startHeave('hold_ascent'));
 $('read-sensors').addEventListener('click',()=>action('/api/start',{test:'sensors'}));
 $('zero').addEventListener('click',()=>{
   if (window.confirm('Is the Bar30 sensing face in air?')) action('/api/sensors/zero',{}, {'X-Air-Zero':'confirmed'});

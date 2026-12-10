@@ -3,13 +3,15 @@ import json
 import math
 
 MOTORS = ('HL', 'HR', 'VL', 'VR', 'LAT')
-TESTS = ('bench', 'log', 'direction', 'rise', 'dive', 'hold', 'continuous', 'sensors')
+TESTS = ('bench', 'log', 'direction', 'rise', 'dive', 'hold', 'continuous', 'hold_ascent', 'sensors')
 MAX_EFFORT = .50
+MAX_WET_EFFORT = 1.0
+MAX_BENCH_EFFORT = 1.0
 RANGES = {
-    'bench_effort': (.05, .50),
-    'direction_effort': (.10, .50),
-    'hold_effort': (.10, .50),
-    'travel_effort': (.10, .50),
+    'bench_effort': (.05, MAX_BENCH_EFFORT),
+    'direction_effort': (.10, MAX_WET_EFFORT),
+    'hold_effort': (.10, MAX_WET_EFFORT),
+    'travel_effort': (.10, MAX_WET_EFFORT),
     'target_cm': (8, 45),
     'deadband_cm': (1, 5),
     'hold_seconds': (5, 60),

@@ -25,7 +25,10 @@ public:
         if (ledcSetup(channel,PWM_HZ,PWM_BITS)==0) return false;
         ledcAttachPin(pins.pwm,channel); apply(); return true;
     }
-    void set(float effort) { ramp.target=constrain(effort,-BENCH_MAX_EFFORT,BENCH_MAX_EFFORT); }
+    void set(float effort, float limit=BENCH_MAX_EFFORT) {
+        const float bound=constrain(limit,0.0f,1.0f);
+        ramp.target=constrain(effort,-bound,bound);
+    }
     void stop(uint32_t now) { ramp.stop(now); apply(); }
     void update(uint32_t now,float dt) { ramp.update(now,dt,RAMP_PER_SECOND,REVERSE_PAUSE_MS); apply(); }
     float actual() const { return ramp.actual; }

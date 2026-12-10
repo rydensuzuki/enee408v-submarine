@@ -33,7 +33,7 @@ enum Mode { IDLE,PULSE,TRIGGER,HOLD };
 Mode mode=IDLE;
 bool fired=false,above=false,previousSide=false;
 #ifdef WATER_PRESSURE_ONLY
-constexpr float LIMIT=BENCH_MAX_EFFORT;
+constexpr float LIMIT=WATER_MAX_EFFORT;
 void reportCapability() {
     Serial.printf("# CAP WATER4 pressure_only=1 lease_ms=750 limit=%.2f\n",LIMIT);
 }
@@ -145,10 +145,11 @@ void setup() {
 #endif
 #ifdef WATER_PRESSURE_ONLY
     reportCapability();
+    Serial.println("# HEAVE: only VL/VR actuate; verify the installed thrust direction");
 #else
     Serial.println("# CAP WATER1 lease_ms=750 limit=0.25 max_depth=0.35");
-#endif
     Serial.println("# HEAVE: unified pin map v4; only VL/VR actuate; positive effort must thrust DOWN");
+#endif
     Serial.println("# Commands: INIT | ZERO in AIR | STATUS | PING | ARM | STOP | DRIVE effort");
     Serial.println("timestamp_ms,pressure_mbar,temperature_c,depth_m,valid,mode,target_m,vl,vr");
 }
@@ -207,7 +208,7 @@ void loop() {
                 inactive[0].set(selectedMotor==0?u:0); inactive[1].set(selectedMotor==1?u:0); inactive[2].set(selectedMotor==4?u:0);
             } else
 #endif
-            for(auto& m:vertical) m.set(mode==IDLE?0:u);
+            for(auto& m:vertical) m.set(mode==IDLE?0:u,LIMIT);
         }
 #ifdef INTEGRATION_TEST
         Serial.printf("# OUTPUTS %.3f %.3f %.3f %.3f %.3f\n",inactive[0].actual(),inactive[1].actual(),vertical[0].actual(),vertical[1].actual(),inactive[2].actual());

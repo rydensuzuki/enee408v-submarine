@@ -38,6 +38,7 @@
       <button data-page="motors" aria-current="page">Manual Motors</button>
       <button data-page="sensors">Live Sensors</button>
       <button data-page="heave">Depth Hold</button>
+      <button data-page="camera">Camera</button>
     </nav>
     <section id="motors" aria-labelledby="motors-title">
       <div class="top"><h2 id="motors-title">Manual motors</h2><button data-maint="upload">Upload Pi code</button></div>
@@ -46,13 +47,13 @@
         <div class="fields">
           <label>Motor<select id="motor"><option>HL</option><option>HR</option><option>VL</option><option>VR</option><option>LAT</option><option value="all">All, one at a time</option></select></label>
           <label>Direction<select id="sign"><option value="1">Forward</option><option value="-1">Reverse</option></select></label>
-          <label>Power (%)<input id="bench-power" type="number" min="5" max="50" value="25" required></label>
+          <label>Power (%)<input id="bench-power" type="number" min="5" max="100" value="25" required></label>
           <label>Pulse (ms)<input id="pulse" type="number" min="300" max="3000" step="1" value="900" required></label>
         </div>
         <details>
           <summary>Bench limits</summary>
           <div class="fields">
-            <label>Maximum power (%)<input id="bench-max-power" type="number" min="5" max="50" value="50" required></label>
+            <label>Maximum power (%)<input id="bench-max-power" type="number" min="5" max="100" value="100" required></label>
             <label>Maximum pulse (ms)<input id="bench-max-pulse" type="number" min="300" max="3000" value="900" required></label>
           </div>
         </details>
@@ -77,21 +78,32 @@
         <div class="fields">
           <label>Target depth (cm)<input id="depth" type="number" min="8" max="45" value="20" required></label>
           <label>Hold time (seconds)<input id="duration" type="number" min="5" max="120" value="30" required></label>
-          <label>Max motor power (%)<input id="power" type="number" min="5" max="50" value="25" required></label>
+          <label>Max motor power (%)<input id="power" type="number" min="5" max="100" value="25" required></label>
         </div>
         <label class="check"><input type="checkbox" id="continuous"> Hold until surfacing or Stop</label>
         <label class="check"><input type="checkbox" id="wet-ready"> Startup enable verified, Bar30 in air, sub level and everyone clear</label>
         <div class="row"><button id="start-hold" class="primary" disabled>Start depth hold</button>
-          <button id="direction" type="button" disabled>Check thrust direction only</button></div>
+          <button id="direction" type="button" disabled>Check thrust direction only</button>
+          <button id="hold-ascent" type="button" hidden disabled>Hold 10 s, ascend up to 5 s</button>
+          <button id="camera-hold" type="button" disabled>Record with 10 s hold and ascent</button></div>
       </form>
       <p>Depth is measured from the surface to the Bar30 sensing face.</p>
+    </section>
+    <section id="camera" aria-labelledby="camera-title" hidden>
+      <div class="top"><h2 id="camera-title">Camera</h2><button data-maint="upload">Upload Pi code</button></div>
+      <p>Check the view through the housing while dry. The Pi saves a 10-second clip with the motors off.</p>
+      <button id="camera-dry" disabled>Preview and record 10 s</button>
+      <img id="camera-preview" alt="Current dry camera preview" hidden>
     </section>
     <section id="activity" aria-labelledby="activity-title">
       <div class="top"><h2 id="activity-title">Test status</h2><button id="stop" class="danger" disabled>Stop current test</button></div>
       <p id="run-status" role="status">No test running.</p>
+      <p id="camera-status" role="status"></p>
       <p id="live-output"></p>
       <div class="row"><label for="runs">Saved run</label><select id="runs" disabled><option>No results yet</option></select></div>
       <p id="summary"></p>
+      <video id="recording" controls playsinline preload="metadata" aria-label="Saved onboard video" hidden></video>
+      <p id="video-depth"></p>
       <canvas id="chart" role="img" aria-label="Depth over time" hidden></canvas>
       <div id="motor-result" hidden>
         <label for="result-motor">Motor output chart</label>
