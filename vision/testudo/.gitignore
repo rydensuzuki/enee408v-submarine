@@ -1,0 +1,5 @@
+/.venv/
+/runs/
+/yolo11n.pt
+/dataset/labels/*.cache
+/__pycache__/

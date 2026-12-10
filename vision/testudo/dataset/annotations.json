@@ -1,0 +1,5109 @@
+[
+  {
+    "index": 0,
+    "file": "image_20261019_231200_871483.jpg",
+    "box": [
+      371,
+      145,
+      988,
+      681
+    ],
+    "candidate_count": 4,
+    "status": "visually_corrected"
+  },
+  {
+    "index": 1,
+    "file": "image_20261019_233217_108767.jpg",
+    "box": [
+      414,
+      80,
+      837,
+      570
+    ],
+    "candidate_count": 2,
+    "status": "visually_corrected"
+  },
+  {
+    "index": 2,
+    "file": "image_20261019_233220_002450.jpg",
+    "box": [
+      479,
+      0,
+      917,
+      551
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 3,
+    "file": "image_20261019_233221_537400.jpg",
+    "box": [
+      608,
+      0,
+      1059,
+      515
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 4,
+    "file": "image_20261019_233229_992259.jpg",
+    "box": [
+      463,
+      129,
+      979,
+      693
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 5,
+    "file": "image_20261019_233231_474606.jpg",
+    "box": [
+      550,
+      177,
+      1190,
+      720
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 6,
+    "file": "image_20261019_233232_752505.jpg",
+    "box": [
+      512,
+      143,
+      1113,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 7,
+    "file": "image_20261019_233233_981327.jpg",
+    "box": [
+      456,
+      110,
+      1063,
+      714
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 8,
+    "file": "image_20261019_233235_213338.jpg",
+    "box": [
+      468,
+      132,
+      1062,
+      681
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 9,
+    "file": "image_20261019_233236_663272.jpg",
+    "box": [
+      549,
+      166,
+      1160,
+      718
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 10,
+    "file": "image_20261019_233237_787812.jpg",
+    "box": [
+      468,
+      155,
+      1088,
+      720
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 11,
+    "file": "image_20261019_233239_000684.jpg",
+    "box": [
+      407,
+      75,
+      1010,
+      645
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 12,
+    "file": "image_20261019_233240_175875.jpg",
+    "box": [
+      481,
+      51,
+      981,
+      574
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 13,
+    "file": "image_20261019_233241_204125.jpg",
+    "box": [
+      489,
+      54,
+      1060,
+      694
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 14,
+    "file": "image_20261019_233242_139496.jpg",
+    "box": [
+      555,
+      19,
+      1042,
+      693
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 15,
+    "file": "image_20261019_233243_091791.jpg",
+    "box": [
+      519,
+      0,
+      992,
+      661
+    ],
+    "candidate_count": 8,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 16,
+    "file": "image_20261019_233244_327674.jpg",
+    "box": [
+      501,
+      0,
+      1031,
+      656
+    ],
+    "candidate_count": 8,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 17,
+    "file": "image_20261019_233245_281623.jpg",
+    "box": [
+      548,
+      0,
+      1070,
+      552
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 18,
+    "file": "image_20261019_233246_516560.jpg",
+    "box": [
+      627,
+      0,
+      1036,
+      493
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 19,
+    "file": "image_20261019_233251_820396.jpg",
+    "box": [
+      491,
+      92,
+      1029,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 20,
+    "file": "image_20261019_233252_804272.jpg",
+    "box": [
+      436,
+      76,
+      1000,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 21,
+    "file": "image_20261019_233253_760594.jpg",
+    "box": [
+      436,
+      25,
+      1016,
+      641
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 22,
+    "file": "image_20261019_233254_709811.jpg",
+    "box": [
+      439,
+      0,
+      975,
+      561
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 23,
+    "file": "image_20261019_233255_635414.jpg",
+    "box": [
+      363,
+      0,
+      880,
+      537
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 24,
+    "file": "image_20261019_233256_587576.jpg",
+    "box": [
+      199,
+      0,
+      783,
+      522
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 25,
+    "file": "image_20261019_233304_275212.jpg",
+    "box": [
+      176,
+      74,
+      696,
+      673
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 26,
+    "file": "image_20261019_233305_247218.jpg",
+    "box": [
+      188,
+      38,
+      627,
+      634
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 27,
+    "file": "image_20261019_233306_090228.jpg",
+    "box": [
+      279,
+      8,
+      694,
+      604
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 28,
+    "file": "image_20261019_233308_140141.jpg",
+    "box": [
+      485,
+      87,
+      949,
+      578
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 29,
+    "file": "image_20261019_233309_052692.jpg",
+    "box": [
+      511,
+      178,
+      1000,
+      685
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 30,
+    "file": "image_20261019_233309_898683.jpg",
+    "box": [
+      373,
+      71,
+      899,
+      661
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 31,
+    "file": "image_20261019_233310_757180.jpg",
+    "box": [
+      325,
+      91,
+      802,
+      599
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 32,
+    "file": "image_20261019_233311_615480.jpg",
+    "box": [
+      130,
+      59,
+      731,
+      568
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 33,
+    "file": "image_20261019_233312_381912.jpg",
+    "box": [
+      138,
+      68,
+      702,
+      609
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 34,
+    "file": "image_20261019_233313_258125.jpg",
+    "box": [
+      209,
+      59,
+      820,
+      585
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 35,
+    "file": "image_20261019_233314_037387.jpg",
+    "box": [
+      322,
+      55,
+      809,
+      559
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 36,
+    "file": "image_20261019_233314_863705.jpg",
+    "box": [
+      372,
+      56,
+      927,
+      552
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 37,
+    "file": "image_20261019_233315_631364.jpg",
+    "box": [
+      376,
+      75,
+      966,
+      622
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 38,
+    "file": "image_20261019_233316_364692.jpg",
+    "box": [
+      328,
+      79,
+      842,
+      644
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 39,
+    "file": "image_20261019_233317_211144.jpg",
+    "box": [
+      128,
+      34,
+      676,
+      581
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 40,
+    "file": "image_20261019_233320_557620.jpg",
+    "box": [
+      234,
+      0,
+      798,
+      538
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 41,
+    "file": "image_20261019_233321_798652.jpg",
+    "box": [
+      338,
+      0,
+      863,
+      521
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 42,
+    "file": "image_20261019_233322_674486.jpg",
+    "box": [
+      298,
+      0,
+      764,
+      516
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 43,
+    "file": "image_20261019_233323_501983.jpg",
+    "box": [
+      138,
+      0,
+      709,
+      573
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 44,
+    "file": "image_20261019_233324_361669.jpg",
+    "box": [
+      115,
+      0,
+      718,
+      641
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 45,
+    "file": "image_20261019_233325_961324.jpg",
+    "box": [
+      338,
+      0,
+      924,
+      503
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 46,
+    "file": "image_20261019_233326_361122.jpg",
+    "box": [
+      403,
+      65,
+      955,
+      666
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 47,
+    "file": "image_20261019_233326_563377.jpg",
+    "box": [
+      429,
+      147,
+      980,
+      720
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 48,
+    "file": "image_20261019_233326_748629.jpg",
+    "box": [
+      418,
+      135,
+      983,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 49,
+    "file": "image_20261019_233326_922810.jpg",
+    "box": [
+      413,
+      138,
+      980,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 50,
+    "file": "image_20261019_233327_078077.jpg",
+    "box": [
+      422,
+      120,
+      983,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 51,
+    "file": "image_20261019_233327_217624.jpg",
+    "box": [
+      437,
+      107,
+      974,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 52,
+    "file": "image_20261019_233327_578546.jpg",
+    "box": [
+      431,
+      101,
+      939,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 53,
+    "file": "image_20261019_233328_336897.jpg",
+    "box": [
+      311,
+      52,
+      786,
+      699
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 54,
+    "file": "image_20261019_233328_531500.jpg",
+    "box": [
+      282,
+      59,
+      786,
+      703
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 55,
+    "file": "image_20261019_233328_731778.jpg",
+    "box": [
+      252,
+      53,
+      774,
+      701
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 56,
+    "file": "image_20261019_233328_948029.jpg",
+    "box": [
+      179,
+      58,
+      784,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 57,
+    "file": "image_20261019_233329_932792.jpg",
+    "box": [
+      259,
+      101,
+      769,
+      687
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 58,
+    "file": "image_20261019_233330_256362.jpg",
+    "box": [
+      258,
+      115,
+      770,
+      685
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 59,
+    "file": "image_20261019_233330_465904.jpg",
+    "box": [
+      257,
+      105,
+      769,
+      691
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 60,
+    "file": "image_20261019_233330_684150.jpg",
+    "box": [
+      245,
+      96,
+      768,
+      702
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 61,
+    "file": "image_20261019_233330_910973.jpg",
+    "box": [
+      145,
+      59,
+      780,
+      684
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 62,
+    "file": "image_20261019_233331_149339.jpg",
+    "box": [
+      142,
+      0,
+      790,
+      631
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 63,
+    "file": "image_20261019_233331_429489.jpg",
+    "box": [
+      194,
+      0,
+      790,
+      566
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 64,
+    "file": "image_20261019_233331_924853.jpg",
+    "box": [
+      140,
+      30,
+      748,
+      629
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 65,
+    "file": "image_20261019_233332_521815.jpg",
+    "box": [
+      108,
+      0,
+      735,
+      461
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 66,
+    "file": "image_20261019_233333_061850.jpg",
+    "box": [
+      113,
+      0,
+      696,
+      503
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 67,
+    "file": "image_20261019_233333_800625.jpg",
+    "box": [
+      38,
+      43,
+      617,
+      627
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 68,
+    "file": "image_20261019_233334_616470.jpg",
+    "box": [
+      0,
+      116,
+      549,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 69,
+    "file": "image_20261019_233335_405122.jpg",
+    "box": [
+      0,
+      24,
+      424,
+      565
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 70,
+    "file": "image_20261019_233336_010912.jpg",
+    "box": [
+      273,
+      76,
+      808,
+      583
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 71,
+    "file": "image_20261019_233336_599655.jpg",
+    "box": [
+      306,
+      70,
+      875,
+      570
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 72,
+    "file": "image_20261019_233337_134779.jpg",
+    "box": [
+      343,
+      70,
+      923,
+      609
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 73,
+    "file": "image_20261019_233337_607413.jpg",
+    "box": [
+      423,
+      87,
+      961,
+      635
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 74,
+    "file": "image_20261019_233337_922594.jpg",
+    "box": [
+      460,
+      98,
+      1036,
+      632
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 75,
+    "file": "image_20261019_233338_227061.jpg",
+    "box": [
+      497,
+      101,
+      1081,
+      617
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 76,
+    "file": "image_20261019_233338_462480.jpg",
+    "box": [
+      518,
+      97,
+      1088,
+      588
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 77,
+    "file": "image_20261019_233338_716726.jpg",
+    "box": [
+      569,
+      117,
+      1088,
+      607
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 78,
+    "file": "image_20261019_233338_921486.jpg",
+    "box": [
+      561,
+      116,
+      1064,
+      647
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 79,
+    "file": "image_20261019_233339_119046.jpg",
+    "box": [
+      546,
+      99,
+      1083,
+      665
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 80,
+    "file": "image_20261019_233339_335862.jpg",
+    "box": [
+      565,
+      103,
+      1112,
+      687
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 81,
+    "file": "image_20261019_233339_531837.jpg",
+    "box": [
+      564,
+      87,
+      1122,
+      685
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 82,
+    "file": "image_20261019_233340_059732.jpg",
+    "box": [
+      526,
+      127,
+      1048,
+      675
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 83,
+    "file": "image_20261019_233340_435058.jpg",
+    "box": [
+      527,
+      183,
+      1082,
+      655
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 84,
+    "file": "image_20261019_233340_805680.jpg",
+    "box": [
+      544,
+      165,
+      1136,
+      675
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 85,
+    "file": "image_20261019_233341_193971.jpg",
+    "box": [
+      463,
+      167,
+      1047,
+      712
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 86,
+    "file": "image_20261019_233341_566380.jpg",
+    "box": [
+      538,
+      103,
+      977,
+      603
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 87,
+    "file": "image_20261019_233341_945724.jpg",
+    "box": [
+      476,
+      17,
+      972,
+      487
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 88,
+    "file": "image_20261019_233342_331222.jpg",
+    "box": [
+      442,
+      0,
+      899,
+      329
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 89,
+    "file": "image_20261019_233342_726552.jpg",
+    "box": [
+      472,
+      0,
+      883,
+      204
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 90,
+    "file": "image_20261019_233343_118797.jpg",
+    "box": [
+      593,
+      0,
+      945,
+      128
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 91,
+    "file": "image_20261019_233343_908335.jpg",
+    "box": [
+      677,
+      0,
+      971,
+      161
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 92,
+    "file": "image_20261019_233344_294185.jpg",
+    "box": [
+      751,
+      0,
+      1040,
+      206
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 93,
+    "file": "image_20261019_233344_737821.jpg",
+    "box": [
+      758,
+      0,
+      1040,
+      230
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 94,
+    "file": "image_20261019_233345_166680.jpg",
+    "box": [
+      812,
+      0,
+      1112,
+      271
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 95,
+    "file": "image_20261019_233345_589210.jpg",
+    "box": [
+      661,
+      101,
+      965,
+      395
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 96,
+    "file": "image_20261019_233345_946951.jpg",
+    "box": [
+      648,
+      182,
+      928,
+      484
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 97,
+    "file": "image_20261019_233346_271228.jpg",
+    "box": [
+      663,
+      162,
+      940,
+      464
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 98,
+    "file": "image_20261019_233346_610018.jpg",
+    "box": [
+      700,
+      212,
+      989,
+      514
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 99,
+    "file": "image_20261019_233346_953392.jpg",
+    "box": [
+      700,
+      185,
+      962,
+      489
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 100,
+    "file": "image_20261019_233347_318671.jpg",
+    "box": [
+      668,
+      151,
+      992,
+      446
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 101,
+    "file": "image_20261019_233347_628110.jpg",
+    "box": [
+      652,
+      143,
+      996,
+      438
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 102,
+    "file": "image_20261019_233347_958791.jpg",
+    "box": [
+      615,
+      103,
+      960,
+      402
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 103,
+    "file": "image_20261019_233348_460095.jpg",
+    "box": [
+      603,
+      91,
+      957,
+      389
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 104,
+    "file": "image_20261019_233348_816601.jpg",
+    "box": [
+      593,
+      83,
+      953,
+      384
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 105,
+    "file": "image_20261019_233349_184113.jpg",
+    "box": [
+      604,
+      87,
+      967,
+      395
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 106,
+    "file": "image_20261019_233349_493292.jpg",
+    "box": [
+      599,
+      80,
+      962,
+      389
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 107,
+    "file": "image_20261019_233349_809844.jpg",
+    "box": [
+      622,
+      72,
+      988,
+      383
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 108,
+    "file": "image_20261019_233350_131578.jpg",
+    "box": [
+      633,
+      54,
+      965,
+      374
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 109,
+    "file": "image_20261019_233350_434514.jpg",
+    "box": [
+      631,
+      67,
+      978,
+      399
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 110,
+    "file": "image_20261019_233350_752890.jpg",
+    "box": [
+      624,
+      77,
+      966,
+      401
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 111,
+    "file": "image_20261019_233351_075714.jpg",
+    "box": [
+      640,
+      99,
+      953,
+      426
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 112,
+    "file": "image_20261019_233351_433704.jpg",
+    "box": [
+      577,
+      94,
+      926,
+      449
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 113,
+    "file": "image_20261019_233351_779007.jpg",
+    "box": [
+      533,
+      71,
+      898,
+      457
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 114,
+    "file": "image_20261019_233352_117011.jpg",
+    "box": [
+      526,
+      70,
+      886,
+      472
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 115,
+    "file": "image_20261019_233352_460448.jpg",
+    "box": [
+      526,
+      61,
+      895,
+      453
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 116,
+    "file": "image_20261019_233352_813069.jpg",
+    "box": [
+      618,
+      22,
+      889,
+      421
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 117,
+    "file": "image_20261019_233353_136227.jpg",
+    "box": [
+      671,
+      61,
+      956,
+      449
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 118,
+    "file": "image_20261019_233353_459408.jpg",
+    "box": [
+      660,
+      53,
+      977,
+      434
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 119,
+    "file": "image_20261019_233353_797451.jpg",
+    "box": [
+      672,
+      59,
+      1023,
+      443
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 120,
+    "file": "image_20261019_233354_136316.jpg",
+    "box": [
+      666,
+      70,
+      1033,
+      457
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 121,
+    "file": "image_20261019_233354_381097.jpg",
+    "box": [
+      684,
+      84,
+      1042,
+      460
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 122,
+    "file": "image_20261019_233354_726118.jpg",
+    "box": [
+      753,
+      90,
+      1081,
+      462
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 123,
+    "file": "image_20261019_233354_976103.jpg",
+    "box": [
+      784,
+      132,
+      1134,
+      485
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 124,
+    "file": "image_20261019_233355_316970.jpg",
+    "box": [
+      744,
+      128,
+      1116,
+      446
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 125,
+    "file": "image_20261019_233355_618938.jpg",
+    "box": [
+      714,
+      116,
+      1077,
+      422
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 126,
+    "file": "image_20261019_233355_860119.jpg",
+    "box": [
+      697,
+      91,
+      1056,
+      397
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 127,
+    "file": "image_20261019_233356_168974.jpg",
+    "box": [
+      638,
+      44,
+      996,
+      366
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 128,
+    "file": "image_20261019_233356_605624.jpg",
+    "box": [
+      604,
+      45,
+      959,
+      349
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 129,
+    "file": "image_20261019_233357_069682.jpg",
+    "box": [
+      604,
+      24,
+      924,
+      341
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 130,
+    "file": "image_20261019_233357_323563.jpg",
+    "box": [
+      597,
+      19,
+      891,
+      341
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 131,
+    "file": "image_20261019_233357_631746.jpg",
+    "box": [
+      632,
+      29,
+      910,
+      357
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 132,
+    "file": "image_20261019_233357_943110.jpg",
+    "box": [
+      625,
+      70,
+      924,
+      401
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 133,
+    "file": "image_20261019_233358_223581.jpg",
+    "box": [
+      616,
+      91,
+      995,
+      423
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 134,
+    "file": "image_20261019_233358_469590.jpg",
+    "box": [
+      614,
+      90,
+      1005,
+      433
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 135,
+    "file": "image_20261019_233358_763390.jpg",
+    "box": [
+      629,
+      86,
+      1004,
+      433
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 136,
+    "file": "image_20261019_233359_011208.jpg",
+    "box": [
+      658,
+      86,
+      971,
+      440
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 137,
+    "file": "image_20261019_233359_263204.jpg",
+    "box": [
+      622,
+      93,
+      1017,
+      433
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 138,
+    "file": "image_20261019_233359_517011.jpg",
+    "box": [
+      671,
+      96,
+      1047,
+      450
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 139,
+    "file": "image_20261019_233359_757908.jpg",
+    "box": [
+      681,
+      78,
+      1036,
+      468
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 140,
+    "file": "image_20261019_233359_981663.jpg",
+    "box": [
+      690,
+      56,
+      1075,
+      462
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 141,
+    "file": "image_20261019_233400_222178.jpg",
+    "box": [
+      715,
+      59,
+      1086,
+      464
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 142,
+    "file": "image_20261019_233400_438523.jpg",
+    "box": [
+      734,
+      42,
+      1077,
+      439
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 143,
+    "file": "image_20261019_233400_663291.jpg",
+    "box": [
+      764,
+      36,
+      1092,
+      431
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 144,
+    "file": "image_20261019_233400_909189.jpg",
+    "box": [
+      781,
+      58,
+      1083,
+      443
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 145,
+    "file": "image_20261019_233401_177340.jpg",
+    "box": [
+      798,
+      50,
+      1078,
+      437
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 146,
+    "file": "image_20261019_233401_409526.jpg",
+    "box": [
+      794,
+      65,
+      1109,
+      463
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 147,
+    "file": "image_20261019_233401_709451.jpg",
+    "box": [
+      776,
+      96,
+      1131,
+      481
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 148,
+    "file": "image_20261019_233401_952975.jpg",
+    "box": [
+      848,
+      143,
+      1203,
+      518
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 149,
+    "file": "image_20261019_233402_205594.jpg",
+    "box": [
+      890,
+      140,
+      1220,
+      502
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 150,
+    "file": "image_20261019_233402_514599.jpg",
+    "box": [
+      825,
+      144,
+      1147,
+      492
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 151,
+    "file": "image_20261019_233402_775166.jpg",
+    "box": [
+      883,
+      162,
+      1210,
+      515
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 152,
+    "file": "image_20261019_233403_083678.jpg",
+    "box": [
+      989,
+      175,
+      1280,
+      534
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 153,
+    "file": "image_20261019_233403_315007.jpg",
+    "box": [
+      744,
+      128,
+      1061,
+      471
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 154,
+    "file": "image_20261019_233406_298379.jpg",
+    "box": [
+      646,
+      0,
+      1003,
+      369
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 155,
+    "file": "image_20261019_233406_545600.jpg",
+    "box": [
+      637,
+      0,
+      1002,
+      352
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 156,
+    "file": "image_20261019_233406_763183.jpg",
+    "box": [
+      615,
+      0,
+      984,
+      339
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 157,
+    "file": "image_20261019_233407_277441.jpg",
+    "box": [
+      649,
+      0,
+      1009,
+      377
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 158,
+    "file": "image_20261019_233407_473643.jpg",
+    "box": [
+      644,
+      246,
+      1005,
+      628
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 159,
+    "file": "image_20261019_233407_663533.jpg",
+    "box": [
+      635,
+      249,
+      982,
+      623
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 160,
+    "file": "image_20261019_233407_881543.jpg",
+    "box": [
+      635,
+      224,
+      962,
+      586
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 161,
+    "file": "image_20261019_233408_116515.jpg",
+    "box": [
+      629,
+      184,
+      966,
+      542
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 162,
+    "file": "image_20261019_233408_325720.jpg",
+    "box": [
+      644,
+      147,
+      1012,
+      497
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 163,
+    "file": "image_20261019_233408_523860.jpg",
+    "box": [
+      656,
+      163,
+      1036,
+      513
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 164,
+    "file": "image_20261019_233408_739250.jpg",
+    "box": [
+      632,
+      198,
+      1020,
+      544
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 165,
+    "file": "image_20261019_233409_072708.jpg",
+    "box": [
+      661,
+      195,
+      1053,
+      532
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 166,
+    "file": "image_20261019_233409_246888.jpg",
+    "box": [
+      647,
+      179,
+      1033,
+      520
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 167,
+    "file": "image_20261019_233409_492108.jpg",
+    "box": [
+      647,
+      154,
+      1018,
+      503
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 168,
+    "file": "image_20261019_233409_810245.jpg",
+    "box": [
+      686,
+      182,
+      1037,
+      537
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 169,
+    "file": "image_20261019_233410_056296.jpg",
+    "box": [
+      661,
+      154,
+      1016,
+      510
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 170,
+    "file": "image_20261019_233410_294561.jpg",
+    "box": [
+      635,
+      165,
+      1000,
+      519
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 171,
+    "file": "image_20261019_233410_597667.jpg",
+    "box": [
+      641,
+      161,
+      991,
+      511
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 172,
+    "file": "image_20261019_233411_096504.jpg",
+    "box": [
+      658,
+      133,
+      973,
+      485
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 173,
+    "file": "image_20261019_233411_323153.jpg",
+    "box": [
+      632,
+      135,
+      1016,
+      464
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 174,
+    "file": "image_20261019_233411_533320.jpg",
+    "box": [
+      683,
+      137,
+      1001,
+      449
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 175,
+    "file": "image_20261019_233411_775880.jpg",
+    "box": [
+      729,
+      140,
+      1053,
+      459
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 176,
+    "file": "image_20261019_233412_004947.jpg",
+    "box": [
+      730,
+      153,
+      1076,
+      475
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 177,
+    "file": "image_20261019_233412_257750.jpg",
+    "box": [
+      716,
+      151,
+      1072,
+      481
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 178,
+    "file": "image_20261019_233412_496773.jpg",
+    "box": [
+      718,
+      149,
+      1075,
+      500
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 179,
+    "file": "image_20261019_233412_778988.jpg",
+    "box": [
+      687,
+      141,
+      1053,
+      537
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 180,
+    "file": "image_20261019_233413_010888.jpg",
+    "box": [
+      697,
+      139,
+      1042,
+      569
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 181,
+    "file": "image_20261019_233413_263883.jpg",
+    "box": [
+      661,
+      162,
+      1043,
+      589
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 182,
+    "file": "image_20261019_233413_523531.jpg",
+    "box": [
+      613,
+      144,
+      993,
+      568
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 183,
+    "file": "image_20261019_233413_809463.jpg",
+    "box": [
+      634,
+      132,
+      933,
+      556
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 184,
+    "file": "image_20261019_233414_065302.jpg",
+    "box": [
+      563,
+      114,
+      977,
+      509
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 185,
+    "file": "image_20261019_233414_321581.jpg",
+    "box": [
+      613,
+      94,
+      959,
+      435
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 186,
+    "file": "image_20261019_233414_557831.jpg",
+    "box": [
+      616,
+      87,
+      957,
+      399
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 187,
+    "file": "image_20261019_233414_770364.jpg",
+    "box": [
+      603,
+      84,
+      991,
+      421
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 188,
+    "file": "image_20261019_233415_044743.jpg",
+    "box": [
+      626,
+      76,
+      1024,
+      419
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 189,
+    "file": "image_20261019_233415_289990.jpg",
+    "box": [
+      656,
+      67,
+      1054,
+      410
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 190,
+    "file": "image_20261019_233415_536975.jpg",
+    "box": [
+      657,
+      74,
+      1035,
+      395
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 191,
+    "file": "image_20261019_233415_881043.jpg",
+    "box": [
+      690,
+      88,
+      996,
+      398
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 192,
+    "file": "image_20261019_233416_113297.jpg",
+    "box": [
+      727,
+      129,
+      1058,
+      461
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 193,
+    "file": "image_20261019_233416_375736.jpg",
+    "box": [
+      698,
+      137,
+      1056,
+      506
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 194,
+    "file": "image_20261019_233416_706008.jpg",
+    "box": [
+      831,
+      192,
+      1100,
+      573
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 195,
+    "file": "image_20261019_233416_943595.jpg",
+    "box": [
+      869,
+      212,
+      1172,
+      619
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 196,
+    "file": "image_20261019_233417_224352.jpg",
+    "box": [
+      851,
+      181,
+      1132,
+      584
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 197,
+    "file": "image_20261019_233417_486437.jpg",
+    "box": [
+      726,
+      191,
+      1124,
+      587
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 198,
+    "file": "image_20261019_233417_753811.jpg",
+    "box": [
+      587,
+      160,
+      944,
+      522
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 199,
+    "file": "image_20261019_233418_055816.jpg",
+    "box": [
+      546,
+      146,
+      901,
+      466
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 200,
+    "file": "image_20261019_233418_338821.jpg",
+    "box": [
+      505,
+      150,
+      911,
+      493
+    ],
+    "candidate_count": 5,
+    "status": "visually_corrected"
+  },
+  {
+    "index": 201,
+    "file": "image_20261019_233418_624545.jpg",
+    "box": [
+      499,
+      133,
+      906,
+      493
+    ],
+    "candidate_count": 5,
+    "status": "visually_corrected"
+  },
+  {
+    "index": 202,
+    "file": "image_20261019_233418_922094.jpg",
+    "box": [
+      594,
+      148,
+      953,
+      527
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 203,
+    "file": "image_20261019_233419_159356.jpg",
+    "box": [
+      573,
+      162,
+      975,
+      534
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 204,
+    "file": "image_20261019_233419_427084.jpg",
+    "box": [
+      611,
+      191,
+      1001,
+      545
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 205,
+    "file": "image_20261019_233419_666820.jpg",
+    "box": [
+      649,
+      191,
+      1001,
+      566
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 206,
+    "file": "image_20261019_233419_926540.jpg",
+    "box": [
+      623,
+      175,
+      1002,
+      581
+    ],
+    "candidate_count": 8,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 207,
+    "file": "image_20261019_233420_166938.jpg",
+    "box": [
+      624,
+      162,
+      1001,
+      592
+    ],
+    "candidate_count": 8,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 208,
+    "file": "image_20261019_233420_420735.jpg",
+    "box": [
+      656,
+      155,
+      982,
+      592
+    ],
+    "candidate_count": 8,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 209,
+    "file": "image_20261019_233420_644324.jpg",
+    "box": [
+      656,
+      164,
+      959,
+      591
+    ],
+    "candidate_count": 8,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 210,
+    "file": "image_20261019_233420_871726.jpg",
+    "box": [
+      622,
+      166,
+      970,
+      593
+    ],
+    "candidate_count": 8,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 211,
+    "file": "image_20261019_233421_109388.jpg",
+    "box": [
+      622,
+      166,
+      956,
+      601
+    ],
+    "candidate_count": 8,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 212,
+    "file": "image_20261019_233421_348097.jpg",
+    "box": [
+      622,
+      170,
+      974,
+      608
+    ],
+    "candidate_count": 8,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 213,
+    "file": "image_20261019_233446_792670.jpg",
+    "box": [
+      289,
+      31,
+      1193,
+      720
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 214,
+    "file": "image_20261019_233446_975676.jpg",
+    "box": [
+      331,
+      0,
+      1212,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 215,
+    "file": "image_20261019_233447_500571.jpg",
+    "box": [
+      563,
+      255,
+      1280,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 216,
+    "file": "image_20261019_233452_703234.jpg",
+    "box": [
+      228,
+      0,
+      1040,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 217,
+    "file": "image_20261019_233453_053378.jpg",
+    "box": [
+      222,
+      11,
+      1032,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 218,
+    "file": "image_20261019_233453_351933.jpg",
+    "box": [
+      238,
+      0,
+      1033,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 219,
+    "file": "image_20261019_233453_644446.jpg",
+    "box": [
+      230,
+      35,
+      1012,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 220,
+    "file": "image_20261019_233453_905873.jpg",
+    "box": [
+      97,
+      4,
+      878,
+      719
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 221,
+    "file": "image_20261019_233459_284815.jpg",
+    "box": [
+      0,
+      0,
+      509,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 222,
+    "file": "image_20261019_233500_987969.jpg",
+    "box": [
+      0,
+      151,
+      384,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 223,
+    "file": "image_20261019_233505_756453.jpg",
+    "box": [
+      129,
+      36,
+      1057,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 224,
+    "file": "image_20261019_233506_067722.jpg",
+    "box": [
+      143,
+      34,
+      1095,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 225,
+    "file": "image_20261019_233506_397665.jpg",
+    "box": [
+      155,
+      26,
+      1107,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 226,
+    "file": "image_20261019_233506_968884.jpg",
+    "box": [
+      131,
+      46,
+      1054,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 227,
+    "file": "image_20261019_233507_537276.jpg",
+    "box": [
+      85,
+      65,
+      975,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 228,
+    "file": "image_20261019_233507_910532.jpg",
+    "box": [
+      49,
+      55,
+      951,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 229,
+    "file": "image_20261019_233508_388014.jpg",
+    "box": [
+      72,
+      5,
+      940,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 230,
+    "file": "image_20261019_233509_584878.jpg",
+    "box": [
+      107,
+      0,
+      799,
+      709
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 231,
+    "file": "image_20261019_233510_019951.jpg",
+    "box": [
+      2,
+      0,
+      732,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 232,
+    "file": "image_20261019_233510_710502.jpg",
+    "box": [
+      0,
+      0,
+      728,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 233,
+    "file": "image_20261019_233511_341803.jpg",
+    "box": [
+      0,
+      0,
+      722,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 234,
+    "file": "image_20261019_233511_667693.jpg",
+    "box": [
+      0,
+      0,
+      717,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 235,
+    "file": "image_20261019_233512_019022.jpg",
+    "box": [
+      0,
+      0,
+      696,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 236,
+    "file": "image_20261019_233512_552834.jpg",
+    "box": [
+      0,
+      0,
+      700,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 237,
+    "file": "image_20261019_233512_870585.jpg",
+    "box": [
+      0,
+      0,
+      724,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 238,
+    "file": "image_20261019_233513_151346.jpg",
+    "box": [
+      0,
+      0,
+      797,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 239,
+    "file": "image_20261019_233513_498596.jpg",
+    "box": [
+      61,
+      0,
+      820,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 240,
+    "file": "image_20261019_233513_828144.jpg",
+    "box": [
+      240,
+      0,
+      993,
+      715
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 241,
+    "file": "image_20261019_233514_123553.jpg",
+    "box": [
+      317,
+      0,
+      1152,
+      605
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 242,
+    "file": "image_20261019_233515_537333.jpg",
+    "box": [
+      203,
+      0,
+      1102,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 243,
+    "file": "image_20261019_233515_932004.jpg",
+    "box": [
+      166,
+      0,
+      1034,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 244,
+    "file": "image_20261019_233518_385488.jpg",
+    "box": [
+      324,
+      0,
+      1173,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 245,
+    "file": "image_20261019_233518_844467.jpg",
+    "box": [
+      282,
+      0,
+      1089,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 246,
+    "file": "image_20261019_233519_800995.jpg",
+    "box": [
+      126,
+      0,
+      919,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 247,
+    "file": "image_20261019_233520_215432.jpg",
+    "box": [
+      129,
+      0,
+      964,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 248,
+    "file": "image_20261019_233520_659647.jpg",
+    "box": [
+      0,
+      303,
+      703,
+      720
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 249,
+    "file": "image_20261019_233521_103571.jpg",
+    "box": [
+      0,
+      290,
+      699,
+      720
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 250,
+    "file": "image_20261019_233521_567288.jpg",
+    "box": [
+      0,
+      251,
+      730,
+      720
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 251,
+    "file": "image_20261019_233522_082692.jpg",
+    "box": [
+      60,
+      297,
+      849,
+      720
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 252,
+    "file": "image_20261019_233522_727430.jpg",
+    "box": [
+      139,
+      240,
+      873,
+      720
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 253,
+    "file": "image_20261019_233523_255155.jpg",
+    "box": [
+      90,
+      156,
+      1013,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 254,
+    "file": "image_20261019_233523_917687.jpg",
+    "box": [
+      63,
+      302,
+      1008,
+      720
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 255,
+    "file": "image_20261019_233524_289344.jpg",
+    "box": [
+      0,
+      513,
+      883,
+      720
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 256,
+    "file": "image_20261019_233524_704231.jpg",
+    "box": [
+      69,
+      543,
+      824,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 257,
+    "file": "image_20261019_233525_148690.jpg",
+    "box": [
+      0,
+      166,
+      917,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 258,
+    "file": "image_20261019_233525_535588.jpg",
+    "box": [
+      0,
+      0,
+      966,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 259,
+    "file": "image_20261019_233525_886397.jpg",
+    "box": [
+      62,
+      0,
+      1030,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 260,
+    "file": "image_20261019_233526_233201.jpg",
+    "box": [
+      108,
+      0,
+      1015,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 261,
+    "file": "image_20261019_233526_562824.jpg",
+    "box": [
+      203,
+      0,
+      1078,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 262,
+    "file": "image_20261019_233526_887035.jpg",
+    "box": [
+      143,
+      0,
+      992,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 263,
+    "file": "image_20261019_233527_139113.jpg",
+    "box": [
+      79,
+      0,
+      1020,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 264,
+    "file": "image_20261019_233527_499079.jpg",
+    "box": [
+      15,
+      0,
+      1083,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 265,
+    "file": "image_20261019_233527_793931.jpg",
+    "box": [
+      10,
+      0,
+      1124,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 266,
+    "file": "image_20261019_233528_141253.jpg",
+    "box": [
+      62,
+      0,
+      1237,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 267,
+    "file": "image_20261019_233528_482334.jpg",
+    "box": [
+      190,
+      9,
+      1280,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 268,
+    "file": "image_20261019_233528_827994.jpg",
+    "box": [
+      339,
+      28,
+      1280,
+      720
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 269,
+    "file": "image_20261019_233529_201805.jpg",
+    "box": [
+      428,
+      3,
+      1280,
+      720
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 270,
+    "file": "image_20261019_233529_547912.jpg",
+    "box": [
+      395,
+      0,
+      1280,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 271,
+    "file": "image_20261019_233529_792135.jpg",
+    "box": [
+      423,
+      0,
+      1280,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 272,
+    "file": "image_20261019_233530_094912.jpg",
+    "box": [
+      483,
+      0,
+      1280,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 273,
+    "file": "image_20261019_233530_326733.jpg",
+    "box": [
+      446,
+      0,
+      1280,
+      720
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 274,
+    "file": "image_20261019_233530_878068.jpg",
+    "box": [
+      387,
+      0,
+      1280,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 275,
+    "file": "image_20261019_233531_326187.jpg",
+    "box": [
+      368,
+      0,
+      1280,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 276,
+    "file": "image_20261019_233531_671044.jpg",
+    "box": [
+      318,
+      0,
+      1280,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 277,
+    "file": "image_20261019_233532_070909.jpg",
+    "box": [
+      321,
+      0,
+      1280,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 278,
+    "file": "image_20261019_233532_452118.jpg",
+    "box": [
+      254,
+      0,
+      1280,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 279,
+    "file": "image_20261019_233532_789100.jpg",
+    "box": [
+      204,
+      12,
+      1276,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 280,
+    "file": "image_20261019_233533_114038.jpg",
+    "box": [
+      192,
+      0,
+      1280,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 281,
+    "file": "image_20261019_233533_373665.jpg",
+    "box": [
+      89,
+      0,
+      1216,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 282,
+    "file": "image_20261019_233533_648580.jpg",
+    "box": [
+      223,
+      0,
+      1194,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 283,
+    "file": "image_20261019_233533_999480.jpg",
+    "box": [
+      108,
+      0,
+      1020,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 284,
+    "file": "image_20261019_233534_332149.jpg",
+    "box": [
+      36,
+      0,
+      889,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 285,
+    "file": "image_20261019_233534_709874.jpg",
+    "box": [
+      0,
+      0,
+      902,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 286,
+    "file": "image_20261019_233535_646763.jpg",
+    "box": [
+      0,
+      0,
+      772,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 287,
+    "file": "image_20261019_233536_187320.jpg",
+    "box": [
+      0,
+      0,
+      837,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 288,
+    "file": "image_20261019_233536_590714.jpg",
+    "box": [
+      0,
+      0,
+      862,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 289,
+    "file": "image_20261019_233536_898370.jpg",
+    "box": [
+      0,
+      0,
+      939,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 290,
+    "file": "image_20261019_233537_194809.jpg",
+    "box": [
+      0,
+      0,
+      1060,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 291,
+    "file": "image_20261019_233537_462362.jpg",
+    "box": [
+      17,
+      0,
+      1183,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 292,
+    "file": "image_20261019_233537_998080.jpg",
+    "box": [
+      207,
+      0,
+      1236,
+      720
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 293,
+    "file": "image_20261019_233538_318638.jpg",
+    "box": [
+      180,
+      0,
+      1188,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 294,
+    "file": "image_20261019_233538_685840.jpg",
+    "box": [
+      258,
+      0,
+      1257,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 295,
+    "file": "image_20261019_233539_001438.jpg",
+    "box": [
+      351,
+      0,
+      1280,
+      694
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 296,
+    "file": "image_20261019_233539_276645.jpg",
+    "box": [
+      414,
+      0,
+      1280,
+      558
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 297,
+    "file": "image_20261019_233539_607492.jpg",
+    "box": [
+      437,
+      0,
+      1280,
+      505
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 298,
+    "file": "image_20261019_233539_916569.jpg",
+    "box": [
+      436,
+      0,
+      1280,
+      535
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 299,
+    "file": "image_20261019_233540_276179.jpg",
+    "box": [
+      385,
+      0,
+      1280,
+      622
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 300,
+    "file": "image_20261019_233540_577499.jpg",
+    "box": [
+      232,
+      0,
+      1280,
+      720
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 301,
+    "file": "image_20261019_233540_916782.jpg",
+    "box": [
+      231,
+      0,
+      1205,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 302,
+    "file": "image_20261019_233541_217532.jpg",
+    "box": [
+      210,
+      168,
+      1222,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 303,
+    "file": "image_20261019_233541_541695.jpg",
+    "box": [
+      176,
+      180,
+      1211,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 304,
+    "file": "image_20261019_233541_823019.jpg",
+    "box": [
+      181,
+      149,
+      1271,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 305,
+    "file": "image_20261019_233542_137524.jpg",
+    "box": [
+      212,
+      150,
+      1280,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 306,
+    "file": "image_20261019_233542_479176.jpg",
+    "box": [
+      302,
+      159,
+      1280,
+      720
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 307,
+    "file": "image_20261019_233542_794421.jpg",
+    "box": [
+      267,
+      74,
+      1280,
+      720
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 308,
+    "file": "image_20261019_233543_137147.jpg",
+    "box": [
+      278,
+      103,
+      1280,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 309,
+    "file": "image_20261019_233543_448992.jpg",
+    "box": [
+      350,
+      268,
+      1202,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 310,
+    "file": "image_20261019_233543_707747.jpg",
+    "box": [
+      339,
+      284,
+      1159,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 311,
+    "file": "image_20261019_233543_990733.jpg",
+    "box": [
+      292,
+      218,
+      1125,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 312,
+    "file": "image_20261019_233544_279459.jpg",
+    "box": [
+      237,
+      129,
+      1091,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 313,
+    "file": "image_20261019_233544_538796.jpg",
+    "box": [
+      219,
+      93,
+      1177,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 314,
+    "file": "image_20261019_233544_847898.jpg",
+    "box": [
+      238,
+      114,
+      1225,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 315,
+    "file": "image_20261019_233545_094752.jpg",
+    "box": [
+      261,
+      122,
+      1264,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 316,
+    "file": "image_20261019_233545_382697.jpg",
+    "box": [
+      348,
+      84,
+      1167,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 317,
+    "file": "image_20261019_233545_644299.jpg",
+    "box": [
+      303,
+      72,
+      1077,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 318,
+    "file": "image_20261019_233545_961694.jpg",
+    "box": [
+      162,
+      54,
+      1173,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 319,
+    "file": "image_20261019_233546_254859.jpg",
+    "box": [
+      181,
+      0,
+      1238,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 320,
+    "file": "image_20261019_233546_564125.jpg",
+    "box": [
+      232,
+      0,
+      1228,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 321,
+    "file": "image_20261019_233546_873573.jpg",
+    "box": [
+      216,
+      0,
+      1149,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 322,
+    "file": "image_20261019_233547_178789.jpg",
+    "box": [
+      207,
+      0,
+      1141,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 323,
+    "file": "image_20261019_233547_485559.jpg",
+    "box": [
+      217,
+      35,
+      1159,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 324,
+    "file": "image_20261019_233547_840627.jpg",
+    "box": [
+      285,
+      71,
+      1196,
+      720
+    ],
+    "candidate_count": 1,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 325,
+    "file": "image_20261019_233548_119013.jpg",
+    "box": [
+      373,
+      143,
+      1172,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 326,
+    "file": "image_20261019_233548_396024.jpg",
+    "box": [
+      369,
+      137,
+      1061,
+      720
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 327,
+    "file": "image_20261019_233548_689336.jpg",
+    "box": [
+      346,
+      101,
+      1054,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 328,
+    "file": "image_20261019_233548_987718.jpg",
+    "box": [
+      246,
+      10,
+      1008,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 329,
+    "file": "image_20261019_233549_251912.jpg",
+    "box": [
+      239,
+      0,
+      1025,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 330,
+    "file": "image_20261019_233549_596705.jpg",
+    "box": [
+      238,
+      0,
+      981,
+      720
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 331,
+    "file": "image_20261019_233550_413364.jpg",
+    "box": [
+      280,
+      0,
+      1014,
+      720
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 332,
+    "file": "image_20261019_233550_757474.jpg",
+    "box": [
+      293,
+      31,
+      1101,
+      720
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 333,
+    "file": "image_20261019_233551_131782.jpg",
+    "box": [
+      293,
+      99,
+      1148,
+      720
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 334,
+    "file": "image_20261019_233551_441826.jpg",
+    "box": [
+      211,
+      126,
+      1036,
+      720
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 335,
+    "file": "image_20261019_233551_784780.jpg",
+    "box": [
+      191,
+      136,
+      1067,
+      720
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 336,
+    "file": "image_20261019_233552_012778.jpg",
+    "box": [
+      177,
+      129,
+      1031,
+      720
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 337,
+    "file": "image_20261019_233557_267694.jpg",
+    "box": [
+      298,
+      0,
+      1234,
+      629
+    ],
+    "candidate_count": 2,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 338,
+    "file": "image_20261019_233558_041193.jpg",
+    "box": [
+      492,
+      0,
+      1280,
+      681
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 339,
+    "file": "image_20261019_233619_684041.jpg",
+    "box": [
+      696,
+      0,
+      1280,
+      342
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 340,
+    "file": "image_20261019_233620_938702.jpg",
+    "box": [
+      577,
+      0,
+      1148,
+      409
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 341,
+    "file": "image_20261019_233621_464376.jpg",
+    "box": [
+      479,
+      0,
+      1017,
+      367
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 342,
+    "file": "image_20261019_233621_943797.jpg",
+    "box": [
+      474,
+      0,
+      1022,
+      378
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 343,
+    "file": "image_20261019_233622_435043.jpg",
+    "box": [
+      493,
+      0,
+      1044,
+      389
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 344,
+    "file": "image_20261019_233622_849542.jpg",
+    "box": [
+      566,
+      0,
+      1126,
+      403
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 345,
+    "file": "image_20261019_233623_348638.jpg",
+    "box": [
+      493,
+      0,
+      1055,
+      418
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 346,
+    "file": "image_20261019_233623_758920.jpg",
+    "box": [
+      460,
+      0,
+      1049,
+      541
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 347,
+    "file": "image_20261019_233624_179216.jpg",
+    "box": [
+      390,
+      0,
+      969,
+      519
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 348,
+    "file": "image_20261019_233624_553708.jpg",
+    "box": [
+      386,
+      0,
+      934,
+      503
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 349,
+    "file": "image_20261019_233624_975634.jpg",
+    "box": [
+      423,
+      0,
+      919,
+      410
+    ],
+    "candidate_count": 6,
+    "status": "visually_corrected"
+  },
+  {
+    "index": 350,
+    "file": "image_20261019_233625_602073.jpg",
+    "box": [
+      430,
+      0,
+      991,
+      443
+    ],
+    "candidate_count": 6,
+    "status": "visually_corrected"
+  },
+  {
+    "index": 351,
+    "file": "image_20261019_233626_094599.jpg",
+    "box": [
+      419,
+      0,
+      1012,
+      469
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 352,
+    "file": "image_20261019_233626_529970.jpg",
+    "box": [
+      387,
+      0,
+      1014,
+      470
+    ],
+    "candidate_count": 5,
+    "status": "visually_corrected"
+  },
+  {
+    "index": 353,
+    "file": "image_20261019_233626_887325.jpg",
+    "box": [
+      438,
+      0,
+      988,
+      459
+    ],
+    "candidate_count": 5,
+    "status": "visually_corrected"
+  },
+  {
+    "index": 354,
+    "file": "image_20261019_233627_240532.jpg",
+    "box": [
+      470,
+      0,
+      973,
+      360
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 355,
+    "file": "image_20261019_233627_613122.jpg",
+    "box": [
+      549,
+      0,
+      1044,
+      432
+    ],
+    "candidate_count": 7,
+    "status": "visually_corrected"
+  },
+  {
+    "index": 356,
+    "file": "image_20261019_233629_111828.jpg",
+    "box": [
+      407,
+      31,
+      964,
+      476
+    ],
+    "candidate_count": 8,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 357,
+    "file": "image_20261019_233629_379207.jpg",
+    "box": [
+      459,
+      42,
+      1004,
+      474
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 358,
+    "file": "image_20261019_233629_739625.jpg",
+    "box": [
+      475,
+      31,
+      1027,
+      472
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 359,
+    "file": "image_20261019_233630_160731.jpg",
+    "box": [
+      492,
+      35,
+      1077,
+      582
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 360,
+    "file": "image_20261019_233630_531330.jpg",
+    "box": [
+      545,
+      41,
+      1137,
+      720
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 361,
+    "file": "image_20261019_233630_849344.jpg",
+    "box": [
+      624,
+      0,
+      1212,
+      720
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 362,
+    "file": "image_20261019_233631_186756.jpg",
+    "box": [
+      638,
+      0,
+      1211,
+      671
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 363,
+    "file": "image_20261019_233631_468772.jpg",
+    "box": [
+      631,
+      0,
+      1188,
+      665
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 364,
+    "file": "image_20261019_233631_870895.jpg",
+    "box": [
+      644,
+      0,
+      1141,
+      578
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 365,
+    "file": "image_20261019_233632_271429.jpg",
+    "box": [
+      623,
+      0,
+      1108,
+      528
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 366,
+    "file": "image_20261019_233632_608691.jpg",
+    "box": [
+      549,
+      0,
+      1105,
+      461
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 367,
+    "file": "image_20261019_233633_016519.jpg",
+    "box": [
+      530,
+      0,
+      1093,
+      445
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 368,
+    "file": "image_20261019_233633_389990.jpg",
+    "box": [
+      485,
+      0,
+      1041,
+      409
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 369,
+    "file": "image_20261019_233633_754274.jpg",
+    "box": [
+      446,
+      0,
+      954,
+      408
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 370,
+    "file": "image_20261019_233634_092540.jpg",
+    "box": [
+      500,
+      0,
+      1012,
+      413
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 371,
+    "file": "image_20261019_233634_508345.jpg",
+    "box": [
+      474,
+      0,
+      1036,
+      432
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 372,
+    "file": "image_20261019_233634_794938.jpg",
+    "box": [
+      427,
+      0,
+      1032,
+      468
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 373,
+    "file": "image_20261019_233635_041721.jpg",
+    "box": [
+      453,
+      0,
+      993,
+      441
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 374,
+    "file": "image_20261019_233635_209178.jpg",
+    "box": [
+      441,
+      0,
+      1007,
+      468
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 375,
+    "file": "image_20261019_233635_352930.jpg",
+    "box": [
+      410,
+      0,
+      999,
+      454
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 376,
+    "file": "image_20261019_233635_493246.jpg",
+    "box": [
+      396,
+      0,
+      974,
+      471
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 377,
+    "file": "image_20261019_233635_650233.jpg",
+    "box": [
+      378,
+      0,
+      951,
+      488
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 378,
+    "file": "image_20261019_233638_163960.jpg",
+    "box": [
+      436,
+      0,
+      877,
+      527
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 379,
+    "file": "image_20261019_233638_600265.jpg",
+    "box": [
+      331,
+      0,
+      903,
+      530
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 380,
+    "file": "image_20261019_233648_469269.jpg",
+    "box": [
+      363,
+      14,
+      863,
+      572
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 381,
+    "file": "image_20261019_233654_736510.jpg",
+    "box": [
+      450,
+      0,
+      885,
+      494
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 382,
+    "file": "image_20261019_233654_947181.jpg",
+    "box": [
+      479,
+      0,
+      912,
+      489
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 383,
+    "file": "image_20261019_233655_135399.jpg",
+    "box": [
+      483,
+      0,
+      921,
+      473
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 384,
+    "file": "image_20261019_233655_383287.jpg",
+    "box": [
+      473,
+      0,
+      911,
+      455
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 385,
+    "file": "image_20261019_233655_600702.jpg",
+    "box": [
+      467,
+      0,
+      901,
+      459
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 386,
+    "file": "image_20261019_233655_769624.jpg",
+    "box": [
+      484,
+      0,
+      921,
+      485
+    ],
+    "candidate_count": 7,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 387,
+    "file": "image_20261019_233655_937593.jpg",
+    "box": [
+      500,
+      0,
+      931,
+      488
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 388,
+    "file": "image_20261019_233656_837537.jpg",
+    "box": [
+      503,
+      0,
+      953,
+      492
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 389,
+    "file": "image_20261019_233657_006470.jpg",
+    "box": [
+      501,
+      0,
+      965,
+      480
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 390,
+    "file": "image_20261019_233658_317886.jpg",
+    "box": [
+      506,
+      0,
+      943,
+      472
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 391,
+    "file": "image_20261019_233658_511471.jpg",
+    "box": [
+      517,
+      0,
+      954,
+      471
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 392,
+    "file": "image_20261019_233658_691596.jpg",
+    "box": [
+      529,
+      0,
+      966,
+      449
+    ],
+    "candidate_count": 6,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 393,
+    "file": "image_20261019_233658_849904.jpg",
+    "box": [
+      550,
+      0,
+      988,
+      435
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 394,
+    "file": "image_20261019_233754_871319.jpg",
+    "box": [
+      600,
+      39,
+      929,
+      333
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 395,
+    "file": "image_20261019_233755_061313.jpg",
+    "box": [
+      594,
+      21,
+      916,
+      331
+    ],
+    "candidate_count": 5,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 396,
+    "file": "image_20261019_233755_265489.jpg",
+    "box": [
+      603,
+      37,
+      924,
+      350
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 397,
+    "file": "image_20261019_233755_442270.jpg",
+    "box": [
+      589,
+      53,
+      920,
+      368
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 398,
+    "file": "image_20261019_233755_626105.jpg",
+    "box": [
+      562,
+      87,
+      919,
+      398
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 399,
+    "file": "image_20261019_233755_798716.jpg",
+    "box": [
+      517,
+      78,
+      869,
+      388
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 400,
+    "file": "image_20261019_233755_988204.jpg",
+    "box": [
+      498,
+      62,
+      829,
+      382
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 401,
+    "file": "image_20261019_233756_170575.jpg",
+    "box": [
+      484,
+      86,
+      812,
+      396
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 402,
+    "file": "image_20261019_233756_354543.jpg",
+    "box": [
+      492,
+      54,
+      799,
+      357
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 403,
+    "file": "image_20261019_233756_550811.jpg",
+    "box": [
+      482,
+      30,
+      754,
+      323
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 404,
+    "file": "image_20261019_233756_748988.jpg",
+    "box": [
+      486,
+      8,
+      735,
+      308
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 405,
+    "file": "image_20261019_233757_266878.jpg",
+    "box": [
+      495,
+      30,
+      745,
+      329
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 406,
+    "file": "image_20261019_233757_491795.jpg",
+    "box": [
+      485,
+      31,
+      766,
+      324
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 407,
+    "file": "image_20261019_233757_723229.jpg",
+    "box": [
+      484,
+      0,
+      809,
+      275
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 408,
+    "file": "image_20261019_233757_892941.jpg",
+    "box": [
+      521,
+      0,
+      824,
+      275
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 409,
+    "file": "image_20261019_233758_034060.jpg",
+    "box": [
+      545,
+      0,
+      836,
+      283
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 410,
+    "file": "image_20261019_233758_191517.jpg",
+    "box": [
+      542,
+      0,
+      839,
+      238
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 411,
+    "file": "image_20261019_233758_708873.jpg",
+    "box": [
+      624,
+      0,
+      954,
+      256
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 412,
+    "file": "image_20261019_233759_059607.jpg",
+    "box": [
+      632,
+      4,
+      944,
+      296
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 413,
+    "file": "image_20261019_233759_418456.jpg",
+    "box": [
+      608,
+      45,
+      945,
+      337
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 414,
+    "file": "image_20261019_233759_671603.jpg",
+    "box": [
+      562,
+      0,
+      901,
+      297
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 415,
+    "file": "image_20261019_233759_903012.jpg",
+    "box": [
+      563,
+      34,
+      895,
+      325
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 416,
+    "file": "image_20261019_233800_190191.jpg",
+    "box": [
+      499,
+      21,
+      830,
+      301
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 417,
+    "file": "image_20261019_233800_458592.jpg",
+    "box": [
+      497,
+      38,
+      812,
+      319
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 418,
+    "file": "image_20261019_233800_999107.jpg",
+    "box": [
+      572,
+      0,
+      852,
+      283
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 419,
+    "file": "image_20261019_233801_893152.jpg",
+    "box": [
+      664,
+      0,
+      959,
+      140
+    ],
+    "candidate_count": 3,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 420,
+    "file": "image_20261019_233802_420540.jpg",
+    "box": [
+      675,
+      0,
+      926,
+      192
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 421,
+    "file": "image_20261019_233802_767041.jpg",
+    "box": [
+      650,
+      0,
+      944,
+      220
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 422,
+    "file": "image_20261019_233803_472616.jpg",
+    "box": [
+      691,
+      0,
+      973,
+      208
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 423,
+    "file": "image_20261019_233803_946204.jpg",
+    "box": [
+      710,
+      0,
+      951,
+      138
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 424,
+    "file": "image_20261019_233804_214208.jpg",
+    "box": [
+      714,
+      0,
+      941,
+      122
+    ],
+    "candidate_count": 4,
+    "status": "contact_sheet_reviewed"
+  },
+  {
+    "index": 425,
+    "file": "image_20261019_233808_402995.jpg",
+    "box": null,
+    "candidate_count": 0,
+    "status": "contact_sheet_reviewed"
+  }
+]

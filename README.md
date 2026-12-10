@@ -10,6 +10,11 @@ For current work, see [the 20 cm Bar30 depth-hold test and reconnectable Pi pane
 and [the SEN0140 pitch test](docs/pitch-test.md). Keep motor power disconnected during
 firmware uploads, and verify driver enables stay off through ESP32 startup and reset.
 
+## Testudo vision detector
+
+[Download or run the trained YOLO11 Nano Testudo detector](vision/testudo/README.md).
+The handoff includes the labeled image dataset, evaluation and camera-independent inference instructions.
+
 ## Earlier project reference
 
 ## Battery checkout and tank hold (November 3)
